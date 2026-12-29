@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Geospatial research studio for synthetic heat exploration, archived satellite comparison and hypothetical cooling scenarios.</strong><br>
-  Explore heat exposure, understand its drivers, and evaluate practical mitigation strategies.
+  Inspect surface temperature observations, model behavior and hypothetical intervention scenarios.
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@ Urban Heat Mitigation combines geospatial data, machine learning, explainability
 
 A shared **XGBoost model** analyzes grid-level heat drivers, **SHAP** explains model predictions, and a scenario engine simulates cooling interventions such as increased tree cover and reflective roofs.
 
-**Current status:** V2.0 — evidence-first research prototype.
+**Current status:** V2.1 — evidence-first research prototype with reproducible observed-data benchmarks.
 
 ## Architecture
 
@@ -64,7 +64,7 @@ SHAP-based explanations show which features contribute to heat predictions at th
 Explore hypothetical model sensitivities using synchronized before/after maps, a delta overlay, cell targeting and downloadable JSON experiments. Costs and cooling effects are illustrative, not validated impact forecasts.
 
 ### Spatial Visualization
-Deck.gl and MapLibre provide interactive map rendering, while Recharts supports analytical comparisons.
+Deck.gl and MapLibre provide interactive map rendering, with a Canvas 2D cell fallback on devices without WebGL. Recharts supports analytical comparisons.
 
 ### Temperature Context
 The application distinguishes **land surface temperature (LST)** from air temperature so displayed measurements are interpreted correctly.
@@ -77,7 +77,26 @@ Evaluation uses a **leave-cities-out split**, testing whether the model can gene
 
 SHAP provides model attribution, not causal evidence. The model is trained on generated targets. Historical synthetic CV scores are not real-world accuracy; the stored single-scene Landsat comparisons show weak spatial agreement. Preprocessing was corrected for future training, but historical weights and metrics are unchanged.
 
-### Evidence Lab
+### Real-world observed-data evaluation (V2.1)
+
+The evaluation runs on **41,431 actual archived Landsat cell observations** across 19 cities. The observed-data models are separate from the synthetic XGBoost scenario model.
+
+| Evaluation task | Baseline RMSE | Observed-data model RMSE | Relative reduction |
+| --- | ---: | ---: | ---: |
+| Buffered same-scene cell interpolation (41,398 held-out cells, 18 cities) | 4.03 °C | **3.03 °C** | 24.8% |
+| Leave-one-city-out observed scene mean (18 cities) | 5.77 °C | **5.40 °C** | 6.4% |
+
+The first task uses location-weighted interpolation of real training observations with five spatial folds, 3 km blocks and a minimum 1 km gap to training cell centers. The second predicts the held-out city's observed scene mean using other cities' observations and geographic/acquisition-date distances. The respective baselines use the training-cell mean and the other-city mean. These tasks are distinct; the values are not comparable to the original synthetic-vs-satellite disagreement as a before-and-after accuracy gain.
+
+Results, per-city metrics, exclusions, fold sizes, distance checks and source hashes are stored in [observed_validation.json](models/artifacts/observed_validation.json) and are visible in the [Evidence Lab](https://urban-heat-mitigation-mu.vercel.app/evidence). CI recomputes the benchmark from the original archived observations rather than trusting a hand-written score.
+
+```sh
+python -m models.validate_observed --verify
+```
+
+**Limits:** archived single scenes have not been reprocessed for pixel-level QA, and nearby same-scene measurements support the interpolation task. The transfer result predicts city means, not unseen-city cells. Neither task establishes temporal forecasting accuracy, real-world XGBoost accuracy, or actual intervention effectiveness.
+
+### Evidence Lab — original synthetic comparison
 
 | Stored comparison evidence | Value |
 | --- | --- |
@@ -86,7 +105,7 @@ SHAP provides model attribution, not causal evidence. The model is trained on ge
 | Unweighted mean city MAE | 5.621 °C |
 | Mean city correlation | −0.118 |
 
-The interactive Evidence Lab reports per-city scene dates, coverage, error and correlation, alongside historical synthetic cross-validation. See [research methodology and limitations](docs/RESEARCH.md).
+The interactive Evidence Lab presents source scene dates, coverage, errors, historical synthetic cross-validation and separate observed-data benchmarks. See [research methodology and limitations](docs/RESEARCH.md).
 
 ## Tech Stack
 
@@ -103,7 +122,7 @@ The interactive Evidence Lab reports per-city scene dates, coverage, error and c
 
 ## Quality checks
 
-Run `python -m unittest discover -s tests -v` and `node --test frontend/tests/*.test.js`. CI also builds the frontend.
+Run `python -m unittest discover -s tests -v`, `python -m models.validate_observed --verify` and `node --test frontend/tests/*.test.js`. CI also builds the frontend. The observed benchmark replay verifies the source data identities and complete report against the committed artifact.
 
 ## Run Locally
 

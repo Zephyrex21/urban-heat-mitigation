@@ -1,0 +1,1630 @@
+{
+  "protocol_version": "1.0",
+  "source_commit": "ef00509448fa0329b6770db18fe12d8b36fdd39a",
+  "observations": 41431,
+  "cities_with_observations": 19,
+  "parameters": {
+    "block_m": 3000,
+    "buffer_m": 1000,
+    "folds": 5,
+    "neighbors": 12,
+    "min_observations": 100,
+    "min_blocks": 5,
+    "transfer_neighbors": 5,
+    "date_km_per_day": 10
+  },
+  "spatial": {
+    "cities_tested": 18,
+    "tested_cells": 41398,
+    "metrics": {
+      "train_mean": {
+        "pooled_rmse_c": 4.0323711774246345,
+        "pooled_mae_c": 2.867040052876491,
+        "mean_city_rmse_c": 3.5744981707584347
+      },
+      "nearest": {
+        "pooled_rmse_c": 3.6181399324705934,
+        "pooled_mae_c": 2.388818984854341,
+        "mean_city_rmse_c": 3.472987320714898
+      },
+      "idw": {
+        "pooled_rmse_c": 3.0339258957542254,
+        "pooled_mae_c": 2.0285339485022758,
+        "mean_city_rmse_c": 2.89576815854165
+      }
+    }
+  },
+  "transfer": {
+    "cities_tested": 18,
+    "rows": [
+      {
+        "city_id": "ahmedabad",
+        "observed_mean_c": 49.300931524357836,
+        "train_mean_c": 42.458678405833254,
+        "geo_date_idw_c": 47.15537393020171,
+        "training_cities": 17
+      },
+      {
+        "city_id": "bengaluru",
+        "observed_mean_c": 40.2534062904142,
+        "train_mean_c": 42.99088577253582,
+        "geo_date_idw_c": 39.3345188463128,
+        "training_cities": 17
+      },
+      {
+        "city_id": "bhopal",
+        "observed_mean_c": 50.27626004646206,
+        "train_mean_c": 42.40130613982711,
+        "geo_date_idw_c": 47.52323557992533,
+        "training_cities": 17
+      },
+      {
+        "city_id": "chandigarh",
+        "observed_mean_c": 42.58227282555781,
+        "train_mean_c": 42.853893623409725,
+        "geo_date_idw_c": 46.21436519550804,
+        "training_cities": 17
+      },
+      {
+        "city_id": "chennai",
+        "observed_mean_c": 44.0790037444124,
+        "train_mean_c": 42.76585062818298,
+        "geo_date_idw_c": 40.978561551716325,
+        "training_cities": 17
+      },
+      {
+        "city_id": "coimbatore",
+        "observed_mean_c": 42.730758910216714,
+        "train_mean_c": 42.84515914784156,
+        "geo_date_idw_c": 31.86485186672259,
+        "training_cities": 17
+      },
+      {
+        "city_id": "hyderabad",
+        "observed_mean_c": 39.04996852610722,
+        "train_mean_c": 43.06167622925975,
+        "geo_date_idw_c": 43.648170089214204,
+        "training_cities": 17
+      },
+      {
+        "city_id": "jaipur",
+        "observed_mean_c": 45.06673603154574,
+        "train_mean_c": 42.70774872893985,
+        "geo_date_idw_c": 46.69337980173252,
+        "training_cities": 17
+      },
+      {
+        "city_id": "kochi",
+        "observed_mean_c": 27.45494973030303,
+        "train_mean_c": 43.74373615842471,
+        "geo_date_idw_c": 42.3927251701869,
+        "training_cities": 17
+      },
+      {
+        "city_id": "kolkata",
+        "observed_mean_c": 39.03472538861788,
+        "train_mean_c": 43.06257288440619,
+        "geo_date_idw_c": 40.367351289354055,
+        "training_cities": 17
+      },
+      {
+        "city_id": "lucknow",
+        "observed_mean_c": 42.911646205357144,
+        "train_mean_c": 42.834518718715636,
+        "geo_date_idw_c": 45.22094533898963,
+        "training_cities": 17
+      },
+      {
+        "city_id": "nagpur",
+        "observed_mean_c": 50.71889561941449,
+        "train_mean_c": 42.37526875318286,
+        "geo_date_idw_c": 44.8711139475598,
+        "training_cities": 17
+      },
+      {
+        "city_id": "new_delhi",
+        "observed_mean_c": 46.63846996408963,
+        "train_mean_c": 42.61529379173138,
+        "geo_date_idw_c": 45.08043556381916,
+        "training_cities": 17
+      },
+      {
+        "city_id": "patna",
+        "observed_mean_c": 37.71768217328212,
+        "train_mean_c": 43.14004601472006,
+        "geo_date_idw_c": 42.580539119975754,
+        "training_cities": 17
+      },
+      {
+        "city_id": "pune",
+        "observed_mean_c": 47.25356046987315,
+        "train_mean_c": 42.57911199727352,
+        "geo_date_idw_c": 44.851571293142726,
+        "training_cities": 17
+      },
+      {
+        "city_id": "surat",
+        "observed_mean_c": 45.18486107769556,
+        "train_mean_c": 42.70080019681339,
+        "geo_date_idw_c": 47.816545178545965,
+        "training_cities": 17
+      },
+      {
+        "city_id": "vijayawada",
+        "observed_mean_c": 43.57867490797546,
+        "train_mean_c": 42.795281736208686,
+        "geo_date_idw_c": 40.25358693968567,
+        "training_cities": 17
+      },
+      {
+        "city_id": "visakhapatnam",
+        "observed_mean_c": 37.265660987840675,
+        "train_mean_c": 43.16663549621662,
+        "geo_date_idw_c": 43.02541330864378,
+        "training_cities": 17
+      }
+    ],
+    "metrics": {
+      "train_mean": {
+        "rmse_c": 5.77354773308122,
+        "mae_c": 4.308353388274977,
+        "bias_c": -5.921189464667501e-16
+      },
+      "geo_date_idw": {
+        "rmse_c": 5.401299607996625,
+        "mae_c": 4.144869083554084,
+        "bias_c": 0.48745664376187925
+      }
+    },
+    "excluded_cities": [
+      "guwahati",
+      "mumbai"
+    ]
+  },
+  "cities": [
+    {
+      "city_id": "ahmedabad",
+      "city": "Ahmedabad",
+      "center": [
+        72.58,
+        23.02
+      ],
+      "date": "2026-05-15",
+      "scene_id": "LC08_L2SP_148044_20260515_02_T1",
+      "observations": 2258,
+      "total_cells": 2288,
+      "observed_mean_c": 49.300931524357836,
+      "source_git_blob": "d49b8f124a7fcce85ade33952dafc0014265b91c",
+      "normalized_observations_sha256": "bdeb016cdaab6465e3e75c14dbe2ec2da928c98fdb782fdf8beef58a8ef2d791",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 2258,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 1175,
+            "test_cells": 451,
+            "min_train_distance_m": 1000.0064087088044,
+            "median_train_distance_m": 1498.8656252827643
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 1182,
+            "test_cells": 449,
+            "min_train_distance_m": 1000.0018502611849,
+            "median_train_distance_m": 1499.1323760435732
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 1164,
+            "test_cells": 456,
+            "min_train_distance_m": 1000.0170549381925,
+            "median_train_distance_m": 1498.9515407004112
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 1202,
+            "test_cells": 436,
+            "min_train_distance_m": 1000.0044666692867,
+            "median_train_distance_m": 1499.004324071876
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 1155,
+            "test_cells": 466,
+            "min_train_distance_m": 1000.0009305467399,
+            "median_train_distance_m": 1499.2255138244966
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 2.2642972089170876,
+            "mae_c": 1.7840917143117663,
+            "bias_c": -0.010190095646351134
+          },
+          "nearest": {
+            "rmse_c": 2.575567402447472,
+            "mae_c": 1.9613760039858283,
+            "bias_c": -0.09500859123117807
+          },
+          "idw": {
+            "rmse_c": 2.116010729230816,
+            "mae_c": 1.6329072818063963,
+            "bias_c": -0.048656217758791774
+          }
+        }
+      }
+    },
+    {
+      "city_id": "bengaluru",
+      "city": "Bengaluru",
+      "center": [
+        77.59,
+        12.97
+      ],
+      "date": "2026-04-01",
+      "scene_id": "LC08_L2SP_144051_20260401_02_T1",
+      "observations": 4225,
+      "total_cells": 4225,
+      "observed_mean_c": 40.2534062904142,
+      "source_git_blob": "495a113b0837093a4236f652e5307565522d7542",
+      "normalized_observations_sha256": "ed4f7d4b83cca64ee6ca45b4589b557c41555f2e07341f312cd11f18ea257115",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 4225,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 2184,
+            "test_cells": 855,
+            "min_train_distance_m": 1116.627461969101,
+            "median_train_distance_m": 1499.3485865240457
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 2209,
+            "test_cells": 840,
+            "min_train_distance_m": 1116.6229512145812,
+            "median_train_distance_m": 1499.1848768139748
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 2191,
+            "test_cells": 850,
+            "min_train_distance_m": 1000.0092494790523,
+            "median_train_distance_m": 1499.1827425759502
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 2212,
+            "test_cells": 840,
+            "min_train_distance_m": 1000.0060161421349,
+            "median_train_distance_m": 1499.20091607027
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 2210,
+            "test_cells": 840,
+            "min_train_distance_m": 1000.0101901329897,
+            "median_train_distance_m": 1499.2190573496011
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 2.229208508856331,
+            "mae_c": 1.742973799597038,
+            "bias_c": 0.05272645603243242
+          },
+          "nearest": {
+            "rmse_c": 2.2997569975303693,
+            "mae_c": 1.7310537614201185,
+            "bias_c": -0.05781185467455623
+          },
+          "idw": {
+            "rmse_c": 1.8835914481690283,
+            "mae_c": 1.4130415506971115,
+            "bias_c": 0.00735738964336568
+          }
+        }
+      }
+    },
+    {
+      "city_id": "bhopal",
+      "city": "Bhopal",
+      "center": [
+        77.41,
+        23.26
+      ],
+      "date": "2026-05-26",
+      "scene_id": "LC08_L2SP_145044_20260526_02_T1",
+      "observations": 2346,
+      "total_cells": 2346,
+      "observed_mean_c": 50.27626004646206,
+      "source_git_blob": "e2d5f13f723d9318502132297c4e5ab314d6e9e1",
+      "normalized_observations_sha256": "c532ddb33f3bc012ea1b88bf8b32876342fb5fb9ca30fa90bf3f9e8b87b06fa8",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 2346,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 1202,
+            "test_cells": 480,
+            "min_train_distance_m": 1115.9248242757008,
+            "median_train_distance_m": 1499.074446203659
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 1229,
+            "test_cells": 465,
+            "min_train_distance_m": 1115.9111623622236,
+            "median_train_distance_m": 1498.8766376897036
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 1251,
+            "test_cells": 456,
+            "min_train_distance_m": 1115.8981200108353,
+            "median_train_distance_m": 1498.9172149679534
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 1192,
+            "test_cells": 483,
+            "min_train_distance_m": 1115.875904815821,
+            "median_train_distance_m": 1498.956749966293
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 1239,
+            "test_cells": 462,
+            "min_train_distance_m": 1115.8679061458777,
+            "median_train_distance_m": 1498.9036285803213
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 4.949189239588757,
+            "mae_c": 3.5644622763282676,
+            "bias_c": 0.05206540459251245
+          },
+          "nearest": {
+            "rmse_c": 4.6800199514847,
+            "mae_c": 3.036566443734015,
+            "bias_c": -0.127805257885763
+          },
+          "idw": {
+            "rmse_c": 3.845117902690438,
+            "mae_c": 2.5371892794464834,
+            "bias_c": -0.06880638977212886
+          }
+        }
+      }
+    },
+    {
+      "city_id": "chandigarh",
+      "city": "Chandigarh",
+      "center": [
+        76.78,
+        30.73
+      ],
+      "date": "2026-04-22",
+      "scene_id": "LC08_L2SP_147039_20260422_02_T1",
+      "observations": 986,
+      "total_cells": 986,
+      "observed_mean_c": 42.58227282555781,
+      "source_git_blob": "ef22bd764cb02bab31f22601e33fc6fad0928b7d",
+      "normalized_observations_sha256": "8b67fc756ae9376e851b3ecb3b3721020a6001b70210411b264af6a05d3cd0b8",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 986,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 516,
+            "test_cells": 198,
+            "min_train_distance_m": 1115.3956195463998,
+            "median_train_distance_m": 1499.7855524359256
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 520,
+            "test_cells": 194,
+            "min_train_distance_m": 1115.3801166449095,
+            "median_train_distance_m": 1499.3653170480939
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 516,
+            "test_cells": 198,
+            "min_train_distance_m": 1115.3708351066514,
+            "median_train_distance_m": 1499.4093418907069
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 516,
+            "test_cells": 198,
+            "min_train_distance_m": 1115.4046348319914,
+            "median_train_distance_m": 1499.3665578266741
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 516,
+            "test_cells": 198,
+            "min_train_distance_m": 1115.4116250951015,
+            "median_train_distance_m": 1499.433685243045
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 2.087942417032546,
+            "mae_c": 1.5326280732571742,
+            "bias_c": 0.0008433654329695178
+          },
+          "nearest": {
+            "rmse_c": 2.416240883227935,
+            "mae_c": 1.6517872190669376,
+            "bias_c": -0.129747430020284
+          },
+          "idw": {
+            "rmse_c": 1.9728388051571701,
+            "mae_c": 1.3597330547368944,
+            "bias_c": -0.09502564098487792
+          }
+        }
+      }
+    },
+    {
+      "city_id": "chennai",
+      "city": "Chennai",
+      "center": [
+        80.27,
+        13.08
+      ],
+      "date": "2026-06-06",
+      "scene_id": "LC08_L2SP_142051_20260606_02_T1",
+      "observations": 2774,
+      "total_cells": 2774,
+      "observed_mean_c": 44.0790037444124,
+      "source_git_blob": "54c3caca2c04080ae9c7ea050dac55ecbaa1ce2e",
+      "normalized_observations_sha256": "59dac52e37b8a57a74281e0955183343f2628453c2f017ccc2010eaba8c42279",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 2774,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 1573,
+            "test_cells": 540,
+            "min_train_distance_m": 1000.005594640713,
+            "median_train_distance_m": 1499.7146314833094
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 1534,
+            "test_cells": 560,
+            "min_train_distance_m": 1000.0056455422473,
+            "median_train_distance_m": 1499.719757525293
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 1543,
+            "test_cells": 558,
+            "min_train_distance_m": 1000.005502672043,
+            "median_train_distance_m": 1499.7238170511725
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 1558,
+            "test_cells": 546,
+            "min_train_distance_m": 1000.0033942926348,
+            "median_train_distance_m": 1499.7159511510017
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 1519,
+            "test_cells": 570,
+            "min_train_distance_m": 1000.00048975927,
+            "median_train_distance_m": 1499.7233450747872
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 7.929450815605856,
+            "mae_c": 6.633661749263312,
+            "bias_c": -0.170691275280633
+          },
+          "nearest": {
+            "rmse_c": 5.299118329491114,
+            "mae_c": 3.1043520976928622,
+            "bias_c": 0.043423660057678365
+          },
+          "idw": {
+            "rmse_c": 4.654073530945588,
+            "mae_c": 2.9107146966282578,
+            "bias_c": 0.11149886545040415
+          }
+        }
+      }
+    },
+    {
+      "city_id": "coimbatore",
+      "city": "Coimbatore",
+      "center": [
+        76.96,
+        11.02
+      ],
+      "date": "2026-04-01",
+      "scene_id": "LC08_L2SP_144052_20260401_02_T1",
+      "observations": 1938,
+      "total_cells": 1938,
+      "observed_mean_c": 42.730758910216714,
+      "source_git_blob": "a2672e1f310887f6751a676ea9c98d7db680d210",
+      "normalized_observations_sha256": "7ac568fcb8c12240f8b6163a1dc48b1a9b92c269eb78d8966c1ba56f9770b906",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 1938,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 1003,
+            "test_cells": 402,
+            "min_train_distance_m": 1000.0136696719591,
+            "median_train_distance_m": 1499.9234241096353
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 1009,
+            "test_cells": 396,
+            "min_train_distance_m": 1000.0004393089407,
+            "median_train_distance_m": 1499.8347810536652
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 1023,
+            "test_cells": 390,
+            "min_train_distance_m": 1000.015268322172,
+            "median_train_distance_m": 1499.871768618384
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 1030,
+            "test_cells": 384,
+            "min_train_distance_m": 1117.340440113944,
+            "median_train_distance_m": 1499.8547263463997
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 1062,
+            "test_cells": 366,
+            "min_train_distance_m": 1117.3564296796387,
+            "median_train_distance_m": 1499.731200602739
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 3.6906420325366383,
+            "mae_c": 2.6086541476865706,
+            "bias_c": 0.04386882701472133
+          },
+          "nearest": {
+            "rmse_c": 4.462640227946319,
+            "mae_c": 3.1129496217750257,
+            "bias_c": 0.14064402321981426
+          },
+          "idw": {
+            "rmse_c": 3.6142304518045685,
+            "mae_c": 2.5550907904148454,
+            "bias_c": -0.026595309308725577
+          }
+        }
+      }
+    },
+    {
+      "city_id": "guwahati",
+      "city": "Guwahati",
+      "center": [
+        91.74,
+        26.14
+      ],
+      "date": "2026-05-02",
+      "scene_id": "LC08_L2SP_137042_20260502_02_T2",
+      "observations": 0,
+      "total_cells": 2244,
+      "observed_mean_c": null,
+      "source_git_blob": "5e7217733dc2936102bd458c24807cca71d84db5",
+      "normalized_observations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "spatial": {
+        "status": "insufficient_observations",
+        "tested_cells": 0
+      }
+    },
+    {
+      "city_id": "hyderabad",
+      "city": "Hyderabad",
+      "center": [
+        78.49,
+        17.39
+      ],
+      "date": "2026-04-01",
+      "scene_id": "LC08_L2SP_144048_20260401_02_T1",
+      "observations": 4290,
+      "total_cells": 4290,
+      "observed_mean_c": 39.04996852610722,
+      "source_git_blob": "a1cc828cbb8a514a71f054d4241a31296d45542f",
+      "normalized_observations_sha256": "815f488bb85f9fd46955464165ded5402138bc296a0934dc51d99945548c5aef",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 4290,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 2300,
+            "test_cells": 853,
+            "min_train_distance_m": 1000.0032943331618,
+            "median_train_distance_m": 1499.3006405710212
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 2285,
+            "test_cells": 858,
+            "min_train_distance_m": 1000.0012175326846,
+            "median_train_distance_m": 1499.3304948835091
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 2296,
+            "test_cells": 855,
+            "min_train_distance_m": 1000.007453203748,
+            "median_train_distance_m": 1499.23550341962
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 2270,
+            "test_cells": 874,
+            "min_train_distance_m": 1000.01971896331,
+            "median_train_distance_m": 1499.6780015734848
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 2292,
+            "test_cells": 850,
+            "min_train_distance_m": 1000.0166069102486,
+            "median_train_distance_m": 1499.3922525344024
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 2.3283954807215133,
+            "mae_c": 1.5514393735463639,
+            "bias_c": 0.004317690113347005
+          },
+          "nearest": {
+            "rmse_c": 2.5359706370576744,
+            "mae_c": 1.7056435398601397,
+            "bias_c": 0.04027775664335659
+          },
+          "idw": {
+            "rmse_c": 2.1648710471991226,
+            "mae_c": 1.4500352800286325,
+            "bias_c": -0.013138030872010962
+          }
+        }
+      }
+    },
+    {
+      "city_id": "jaipur",
+      "city": "Jaipur",
+      "center": [
+        75.79,
+        26.91
+      ],
+      "date": "2026-06-09",
+      "scene_id": "LC08_L2SP_147042_20260609_02_T1",
+      "observations": 634,
+      "total_cells": 1800,
+      "observed_mean_c": 45.06673603154574,
+      "source_git_blob": "87fbb6887828e4385320039e66f647dccdd68fdb",
+      "normalized_observations_sha256": "7c2d4fcccd15419884ee7bc589000005598838bbedb5b5e8a1ccd9ec3b89fa69",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 634,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 338,
+            "test_cells": 136,
+            "min_train_distance_m": 1116.2304530632284,
+            "median_train_distance_m": 1800.0039341389752
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 344,
+            "test_cells": 132,
+            "min_train_distance_m": 1116.1957066725552,
+            "median_train_distance_m": 1800.026247387906
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 379,
+            "test_cells": 107,
+            "min_train_distance_m": 1116.1930885137526,
+            "median_train_distance_m": 1498.5357027078621
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 375,
+            "test_cells": 115,
+            "min_train_distance_m": 1116.186957701258,
+            "median_train_distance_m": 1800.0146245929836
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 328,
+            "test_cells": 144,
+            "min_train_distance_m": 1116.234326536659,
+            "median_train_distance_m": 1800.14148571827
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 1.27615840998458,
+            "mae_c": 0.9484666685453251,
+            "bias_c": -0.04023540926980878
+          },
+          "nearest": {
+            "rmse_c": 1.6144867496655368,
+            "mae_c": 1.1805787665615142,
+            "bias_c": -0.11657871924290238
+          },
+          "idw": {
+            "rmse_c": 1.3191240792279983,
+            "mae_c": 0.9788069055838754,
+            "bias_c": 0.007530300822625303
+          }
+        }
+      }
+    },
+    {
+      "city_id": "kochi",
+      "city": "Kochi",
+      "center": [
+        76.27,
+        9.93
+      ],
+      "date": "2026-04-01",
+      "scene_id": "LC08_L2SP_144053_20260401_02_T1",
+      "observations": 1980,
+      "total_cells": 1980,
+      "observed_mean_c": 27.45494973030303,
+      "source_git_blob": "4605c70cb428ac73b4dc858ce3762a9894e4581e",
+      "normalized_observations_sha256": "54d89bee6acda513c79a1c31809ac05d6a459615042b1118084e1a4f1d15d5a3",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 1980,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 1140,
+            "test_cells": 389,
+            "min_train_distance_m": 1000.0013745007603,
+            "median_train_distance_m": 1499.7773199012352
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 1128,
+            "test_cells": 400,
+            "min_train_distance_m": 1000.003509155231,
+            "median_train_distance_m": 1499.7832024108372
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 1132,
+            "test_cells": 402,
+            "min_train_distance_m": 1000.0060463659972,
+            "median_train_distance_m": 1499.7874781475282
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 1138,
+            "test_cells": 393,
+            "min_train_distance_m": 1000.0008580598051,
+            "median_train_distance_m": 1499.7708606568267
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 1127,
+            "test_cells": 396,
+            "min_train_distance_m": 1000.0029987259213,
+            "median_train_distance_m": 1499.7810480973858
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 7.057014732090407,
+            "mae_c": 5.797103944022596,
+            "bias_c": -0.12858554218004464
+          },
+          "nearest": {
+            "rmse_c": 7.159952253690067,
+            "mae_c": 5.186220928787879,
+            "bias_c": -0.18792788131313132
+          },
+          "idw": {
+            "rmse_c": 6.127107745125334,
+            "mae_c": 4.669407909459913,
+            "bias_c": -0.1914111258147106
+          }
+        }
+      }
+    },
+    {
+      "city_id": "kolkata",
+      "city": "Kolkata",
+      "center": [
+        88.36,
+        22.57
+      ],
+      "date": "2026-04-23",
+      "scene_id": "LC08_L2SP_138044_20260423_02_T1",
+      "observations": 1845,
+      "total_cells": 1845,
+      "observed_mean_c": 39.03472538861788,
+      "source_git_blob": "a5d598dc0daeff3c5832e8e63a29576b4870581f",
+      "normalized_observations_sha256": "55ec3346e23eb9c9a91b68cad4e6b24d68bad86b8ec53c68a30e7219e20def68",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 1845,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 1008,
+            "test_cells": 366,
+            "min_train_distance_m": 1000.0120988934635,
+            "median_train_distance_m": 1499.3695976560666
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 967,
+            "test_cells": 388,
+            "min_train_distance_m": 1000.0004578193873,
+            "median_train_distance_m": 1499.5161989408675
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 1026,
+            "test_cells": 355,
+            "min_train_distance_m": 1000.0074186206708,
+            "median_train_distance_m": 1499.103527763301
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 996,
+            "test_cells": 366,
+            "min_train_distance_m": 1000.0091657932794,
+            "median_train_distance_m": 1499.2415269024636
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 990,
+            "test_cells": 370,
+            "min_train_distance_m": 1000.0103321956019,
+            "median_train_distance_m": 1499.342724405883
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 2.5953298175013426,
+            "mae_c": 2.0043253290042804,
+            "bias_c": -0.06924970377779059
+          },
+          "nearest": {
+            "rmse_c": 2.994927271928911,
+            "mae_c": 2.040024833604336,
+            "bias_c": -0.08742483252032528
+          },
+          "idw": {
+            "rmse_c": 2.4099484519822556,
+            "mae_c": 1.6920031208338284,
+            "bias_c": -0.040748308245034816
+          }
+        }
+      }
+    },
+    {
+      "city_id": "lucknow",
+      "city": "Lucknow",
+      "center": [
+        80.95,
+        26.85
+      ],
+      "date": "2026-05-27",
+      "scene_id": "LC09_L2SP_144042_20260527_02_T1",
+      "observations": 112,
+      "total_cells": 1800,
+      "observed_mean_c": 42.911646205357144,
+      "source_git_blob": "3a93181642b74c8a30e1e6fa6954ff8c6525968e",
+      "normalized_observations_sha256": "8057f19b80e1c8c70259d71b2ee75cd3372ddded176c337baa0dfb02870a1c89",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 112,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 51,
+            "test_cells": 30,
+            "min_train_distance_m": 1116.3383282170876,
+            "median_train_distance_m": 1899.161719192702
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 46,
+            "test_cells": 32,
+            "min_train_distance_m": 1116.337298486372,
+            "median_train_distance_m": 1800.1834006308113
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 78,
+            "test_cells": 15,
+            "min_train_distance_m": 1116.3389719425918,
+            "median_train_distance_m": 1579.349798623817
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 86,
+            "test_cells": 11,
+            "min_train_distance_m": 1116.3457234319758,
+            "median_train_distance_m": 1498.3532864424212
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 59,
+            "test_cells": 24,
+            "min_train_distance_m": 1116.3466927237882,
+            "median_train_distance_m": 1899.160642620186
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 2.177797363029724,
+            "mae_c": 1.6644607475817519,
+            "bias_c": -0.32443482758288994
+          },
+          "nearest": {
+            "rmse_c": 2.2659314256964116,
+            "mae_c": 1.7860115535714285,
+            "bias_c": 0.025531267857142912
+          },
+          "idw": {
+            "rmse_c": 1.852905189048271,
+            "mae_c": 1.4717985760582935,
+            "bias_c": 0.04746682271328728
+          }
+        }
+      }
+    },
+    {
+      "city_id": "mumbai",
+      "city": "Mumbai",
+      "center": [
+        72.88,
+        19.08
+      ],
+      "date": "2026-04-13",
+      "scene_id": "LC08_L2SP_148046_20260413_02_T1",
+      "observations": 33,
+      "total_cells": 3864,
+      "observed_mean_c": 41.59002339393939,
+      "source_git_blob": "c18e4b2709fb3c019d1ae94849fb84bccb94e490",
+      "normalized_observations_sha256": "9a23feb0c6c6ce184f1f80daff6628fc8d80be7f3ddb7a36940fa82d30053ab1",
+      "spatial": {
+        "status": "insufficient_observations",
+        "tested_cells": 0
+      }
+    },
+    {
+      "city_id": "nagpur",
+      "city": "Nagpur",
+      "center": [
+        79.09,
+        21.15
+      ],
+      "date": "2026-05-03",
+      "scene_id": "LC08_L2SP_144045_20260503_02_T1",
+      "observations": 2596,
+      "total_cells": 2596,
+      "observed_mean_c": 50.71889561941449,
+      "source_git_blob": "9dd2db1a21abe2fbc84d41a5322274234f5c5ce8",
+      "normalized_observations_sha256": "96fd43358d2a1b073dab5110d16df6ae86a5d90e359fd45660563d59a231a8e6",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 2596,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 1394,
+            "test_cells": 519,
+            "min_train_distance_m": 1000.0063749648041,
+            "median_train_distance_m": 1499.290894553644
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 1407,
+            "test_cells": 515,
+            "min_train_distance_m": 1000.0121210605862,
+            "median_train_distance_m": 1499.272864887321
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 1392,
+            "test_cells": 521,
+            "min_train_distance_m": 1000.0025161300395,
+            "median_train_distance_m": 1499.263624599506
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 1404,
+            "test_cells": 518,
+            "min_train_distance_m": 1000.0035349747518,
+            "median_train_distance_m": 1499.3067776129158
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 1392,
+            "test_cells": 523,
+            "min_train_distance_m": 1000.0101734279701,
+            "median_train_distance_m": 1499.1730985694307
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 3.668008928372027,
+            "mae_c": 2.961422875436728,
+            "bias_c": 0.09293420595056785
+          },
+          "nearest": {
+            "rmse_c": 3.20975661757381,
+            "mae_c": 2.3287765550847457,
+            "bias_c": 0.045004343220338944
+          },
+          "idw": {
+            "rmse_c": 2.752602223614643,
+            "mae_c": 2.0144241551173967,
+            "bias_c": 0.023324235318654178
+          }
+        }
+      }
+    },
+    {
+      "city_id": "new_delhi",
+      "city": "New Delhi",
+      "center": [
+        77.2,
+        28.61
+      ],
+      "date": "2026-06-09",
+      "scene_id": "LC08_L2SP_147040_20260609_02_T1",
+      "observations": 6739,
+      "total_cells": 9792,
+      "observed_mean_c": 46.63846996408963,
+      "source_git_blob": "3e38f9969b95f0bd87a36760fcf472f9ab5757f7",
+      "normalized_observations_sha256": "cd00ec28d8e088ff46d4a58c208c5ccb98816af962e3be0c6566cfc69be2edaa",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 6739,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 3666,
+            "test_cells": 1345,
+            "min_train_distance_m": 1000.0034582109571,
+            "median_train_distance_m": 1497.4746279174803
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 3659,
+            "test_cells": 1352,
+            "min_train_distance_m": 1000.004227245194,
+            "median_train_distance_m": 1497.5186109032848
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 3691,
+            "test_cells": 1332,
+            "min_train_distance_m": 1000.0074053064833,
+            "median_train_distance_m": 1497.1808791775843
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 3658,
+            "test_cells": 1367,
+            "min_train_distance_m": 1000.0074856030642,
+            "median_train_distance_m": 1498.0225449557133
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 3683,
+            "test_cells": 1343,
+            "min_train_distance_m": 1000.0106419339661,
+            "median_train_distance_m": 1497.698822557043
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 3.274147008124995,
+            "mae_c": 2.6111119670571217,
+            "bias_c": 0.07567891709129443
+          },
+          "nearest": {
+            "rmse_c": 2.5067429763967817,
+            "mae_c": 1.9433790313102832,
+            "bias_c": 0.024144938121382974
+          },
+          "idw": {
+            "rmse_c": 2.0783507027713477,
+            "mae_c": 1.586412146991425,
+            "bias_c": 0.019235826613749427
+          }
+        }
+      }
+    },
+    {
+      "city_id": "patna",
+      "city": "Patna",
+      "center": [
+        85.14,
+        25.6
+      ],
+      "date": "2026-04-12",
+      "scene_id": "LC08_L2SP_141042_20260412_02_T1",
+      "observations": 2343,
+      "total_cells": 2343,
+      "observed_mean_c": 37.71768217328212,
+      "source_git_blob": "9cea0b82f24ccf73d93e26be6095c12dd9793905",
+      "normalized_observations_sha256": "54bbfc274160f7c976bdc017b1cf7ed288bdab1fc1a37d80065f1ab414cf83e6",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 2343,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 1231,
+            "test_cells": 481,
+            "min_train_distance_m": 1000.0038135021364,
+            "median_train_distance_m": 1499.3707292853694
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 1251,
+            "test_cells": 465,
+            "min_train_distance_m": 1000.0021679487675,
+            "median_train_distance_m": 1499.1537566668376
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 1253,
+            "test_cells": 467,
+            "min_train_distance_m": 1000.0106497546795,
+            "median_train_distance_m": 1499.197715769828
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 1258,
+            "test_cells": 463,
+            "min_train_distance_m": 1000.0081742227428,
+            "median_train_distance_m": 1499.1677387231543
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 1252,
+            "test_cells": 467,
+            "min_train_distance_m": 1000.0063060947014,
+            "median_train_distance_m": 1499.2284596648992
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 3.161292517208294,
+            "mae_c": 2.2920181604816214,
+            "bias_c": -0.04174631517965079
+          },
+          "nearest": {
+            "rmse_c": 3.9182111410404876,
+            "mae_c": 2.668286775074691,
+            "bias_c": -0.20384036961160898
+          },
+          "idw": {
+            "rmse_c": 3.2172075231537747,
+            "mae_c": 2.253024843414581,
+            "bias_c": -0.08507534571655835
+          }
+        }
+      }
+    },
+    {
+      "city_id": "pune",
+      "city": "Pune",
+      "center": [
+        73.86,
+        18.52
+      ],
+      "date": "2026-04-14",
+      "scene_id": "LC09_L2SP_147047_20260414_02_T1",
+      "observations": 1892,
+      "total_cells": 1892,
+      "observed_mean_c": 47.25356046987315,
+      "source_git_blob": "1fcfd55d119468f7442218a56d4273c8013ca91c",
+      "normalized_observations_sha256": "f92ff7a57502e191187b7b5f942407e30d770891b0826c4af9eade5a08718afb",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 1892,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 1044,
+            "test_cells": 385,
+            "min_train_distance_m": 1000.0074348836307,
+            "median_train_distance_m": 1499.2596998639106
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 1066,
+            "test_cells": 370,
+            "min_train_distance_m": 1000.0054944897113,
+            "median_train_distance_m": 1498.8322932959472
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 1051,
+            "test_cells": 378,
+            "min_train_distance_m": 1000.0002591650841,
+            "median_train_distance_m": 1498.8404041475683
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 1047,
+            "test_cells": 379,
+            "min_train_distance_m": 1000.001146145252,
+            "median_train_distance_m": 1498.8446454559928
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 1057,
+            "test_cells": 380,
+            "min_train_distance_m": 1000.0117162182798,
+            "median_train_distance_m": 1499.0412255633837
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 3.4524698158772096,
+            "mae_c": 2.7344156915319027,
+            "bias_c": 0.08148419369192186
+          },
+          "nearest": {
+            "rmse_c": 3.228250569114535,
+            "mae_c": 2.477218313424947,
+            "bias_c": -0.058761944503171286
+          },
+          "idw": {
+            "rmse_c": 2.5260803204913134,
+            "mae_c": 1.9776646707771561,
+            "bias_c": -0.07465555069831752
+          }
+        }
+      }
+    },
+    {
+      "city_id": "surat",
+      "city": "Surat",
+      "center": [
+        72.83,
+        21.17
+      ],
+      "date": "2026-04-13",
+      "scene_id": "LC08_L2SP_148045_20260413_02_T1",
+      "observations": 1892,
+      "total_cells": 1892,
+      "observed_mean_c": 45.18486107769556,
+      "source_git_blob": "7b0be6490233791272005f7eff826598619ebd7b",
+      "normalized_observations_sha256": "be6c3a5dbdfdbb44f920e980b93e3e606e371cda3087ef8f63f23763e8813acd",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 1892,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 1015,
+            "test_cells": 376,
+            "min_train_distance_m": 1000.018323718279,
+            "median_train_distance_m": 1499.1501568074727
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 998,
+            "test_cells": 388,
+            "min_train_distance_m": 1000.006451750912,
+            "median_train_distance_m": 1499.371712222135
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 1021,
+            "test_cells": 371,
+            "min_train_distance_m": 1000.0037421270122,
+            "median_train_distance_m": 1499.1644291438663
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 1007,
+            "test_cells": 378,
+            "min_train_distance_m": 1000.0099472107921,
+            "median_train_distance_m": 1499.1634467785243
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 1002,
+            "test_cells": 379,
+            "min_train_distance_m": 1000.0022252002213,
+            "median_train_distance_m": 1499.162331310202
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 3.2643811262571067,
+            "mae_c": 2.3995988212650454,
+            "bias_c": -0.003920106837749893
+          },
+          "nearest": {
+            "rmse_c": 3.532552407494343,
+            "mae_c": 2.5450006511627907,
+            "bias_c": 0.09234395771670204
+          },
+          "idw": {
+            "rmse_c": 2.843646902594221,
+            "mae_c": 2.0742943922116766,
+            "bias_c": 0.08322310178236289
+          }
+        }
+      }
+    },
+    {
+      "city_id": "vijayawada",
+      "city": "Vijayawada",
+      "center": [
+        80.65,
+        16.51
+      ],
+      "date": "2026-04-19",
+      "scene_id": "LC08_L2SP_142048_20260419_02_T1",
+      "observations": 163,
+      "total_cells": 1548,
+      "observed_mean_c": 43.57867490797546,
+      "source_git_blob": "5c4bf2bb941f75c1ed05888aa2d0e429600d7840",
+      "normalized_observations_sha256": "244111d973dd292c49ce0303f0fa82a4fa1dfe43754f94be92575bd5a4212961",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 163,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 90,
+            "test_cells": 40,
+            "min_train_distance_m": 1000.3487156369926,
+            "median_train_distance_m": 1500.6579896909006
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 117,
+            "test_cells": 24,
+            "min_train_distance_m": 1000.4161537913398,
+            "median_train_distance_m": 1500.0083425802363
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 112,
+            "test_cells": 28,
+            "min_train_distance_m": 1000.3907190136573,
+            "median_train_distance_m": 1500.7073080086675
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 111,
+            "test_cells": 29,
+            "min_train_distance_m": 1000.3702256921804,
+            "median_train_distance_m": 1500.5548299715183
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 90,
+            "test_cells": 42,
+            "min_train_distance_m": 1000.3262699745044,
+            "median_train_distance_m": 1500.590067254943
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 3.6486031824715415,
+            "mae_c": 3.0725949901483163,
+            "bias_c": 0.07573434653783424
+          },
+          "nearest": {
+            "rmse_c": 4.1560188963412905,
+            "mae_c": 3.207660883435583,
+            "bias_c": 0.18765824539877282
+          },
+          "idw": {
+            "rmse_c": 3.653354850037237,
+            "mae_c": 2.9338315146638023,
+            "bias_c": 0.2788259127922496
+          }
+        }
+      }
+    },
+    {
+      "city_id": "visakhapatnam",
+      "city": "Visakhapatnam",
+      "center": [
+        83.22,
+        17.69
+      ],
+      "date": "2026-04-12",
+      "scene_id": "LC08_L2SP_141048_20260412_02_T1",
+      "observations": 2385,
+      "total_cells": 2385,
+      "observed_mean_c": 37.265660987840675,
+      "source_git_blob": "875ffaa758da936e489a7ea44471e2ab87aa29ed",
+      "normalized_observations_sha256": "95f45efb73f3f9e84b5d8d50aa8f97d723e52e51dd844618a09fd34efbdee2db",
+      "spatial": {
+        "status": "evaluated",
+        "tested_cells": 2385,
+        "folds": [
+          {
+            "fold": 0,
+            "status": "evaluated",
+            "train_cells": 1194,
+            "test_cells": 489,
+            "min_train_distance_m": 1000.0145609246032,
+            "median_train_distance_m": 1499.38042292946
+          },
+          {
+            "fold": 1,
+            "status": "evaluated",
+            "train_cells": 1238,
+            "test_cells": 462,
+            "min_train_distance_m": 1000.0170324607838,
+            "median_train_distance_m": 1499.157107385903
+          },
+          {
+            "fold": 2,
+            "status": "evaluated",
+            "train_cells": 1212,
+            "test_cells": 482,
+            "min_train_distance_m": 1000.0177278642763,
+            "median_train_distance_m": 1499.5676702406604
+          },
+          {
+            "fold": 3,
+            "status": "evaluated",
+            "train_cells": 1210,
+            "test_cells": 483,
+            "min_train_distance_m": 1000.0025495326954,
+            "median_train_distance_m": 1499.262809814626
+          },
+          {
+            "fold": 4,
+            "status": "evaluated",
+            "train_cells": 1226,
+            "test_cells": 469,
+            "min_train_distance_m": 1000.0011879167388,
+            "median_train_distance_m": 1499.235017637651
+          }
+        ],
+        "metrics": {
+          "train_mean": {
+            "rmse_c": 5.2866384694758715,
+            "mae_c": 4.393307654537633,
+            "bias_c": -0.08912946108352102
+          },
+          "nearest": {
+            "rmse_c": 3.6576270347403965,
+            "mae_c": 2.530863979874214,
+            "bias_c": -0.003925119496855343
+          },
+          "idw": {
+            "rmse_c": 3.0927649505065733,
+            "mae_c": 2.2155753451422684,
+            "bias_c": -0.052748806245049525
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Archived single-scene LST; not a temporal forecast, causal intervention validation, or independent validation of synthetic XGBoost.",
+  "quality_limits": "Existing observations have not been reprocessed with pixel-level QA; scene coverage varies. The same-scene task benefits from nearby observations."
+}

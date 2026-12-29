@@ -73,6 +73,8 @@ def report():
                      "metrics": m.get("validation")})
     cv_path = MODEL_DIR / "cv_scores.json"
     cv = json.loads(cv_path.read_text()) if cv_path.exists() else {}
-    return {"summary": summarize(rows), "cities": rows, "synthetic_cv_folds": cv,
+    observed_path = MODEL_DIR / "observed_validation.json"
+    observed = json.loads(observed_path.read_text()) if observed_path.exists() else None
+    return {"observed_validation": observed, "summary": summarize(rows), "cities": rows, "synthetic_cv_folds": cv,
             "cv_scope": "Stored historical leave-cities-out scores on generated data; not satellite model accuracy.",
             "comparison_scope": "One archived Landsat scene per available city, compared against synthetic LST; city averages are unweighted."}
