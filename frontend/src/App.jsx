@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { Routes, Route, NavLink } from 'react-router-dom';
 import { Map, BarChart2, Layers, ChevronDown, Sun, Moon, Info, PanelLeftClose, PanelLeftOpen, Flame, Satellite } from 'lucide-react';
 import './App.css';
@@ -8,9 +8,9 @@ import AboutModal from './components/AboutModal';
 import ServerWakingNotice from './components/ServerWakingNotice';
 
 import MapView from './pages/MapView';
-import DriversView from './pages/DriversView';
-import ScenarioView from './pages/ScenarioView';
-import EvidenceView from './pages/EvidenceView';
+const DriversView = lazy(() => import('./pages/DriversView'));
+const ScenarioView = lazy(() => import('./pages/ScenarioView'));
+const EvidenceView = lazy(() => import('./pages/EvidenceView'));
 
 function App() {
   const { theme, toggleTheme } = useTheme();
@@ -150,12 +150,12 @@ function App() {
       {/* Main Content Area */}
       <main className="main-content">
         {selectedCity && (
-          <Routes>
+          <Suspense fallback={<div className="page-content">Loading workspace…</div>}><Routes>
             <Route path="/" element={<MapView key={selectedCity} city={selectedCity} cityInfo={activeCity} />} />
             <Route path="/drivers" element={<DriversView key={selectedCity} city={selectedCity} cityInfo={activeCity} />} />
             <Route path="/evidence" element={<EvidenceView />} />
             <Route path="/scenarios" element={<ScenarioView key={selectedCity} city={selectedCity} cityInfo={activeCity} />} />
-          </Routes>
+          </Routes></Suspense>
         )}
 
         {!selectedCity && (
