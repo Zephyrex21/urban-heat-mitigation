@@ -23,7 +23,9 @@ def assess(site,frame):
     first=frame[frame.year==years[0]].set_index("cell_id")
     if CENTER not in first.index:return {**result,"reason":"missing treated core"}
     dist=np.hypot(first.x-N//2,first.y-N//2)*CELL
-    score=np.sqrt((((first[FEATURES]-first.loc[CENTER,FEATURES])/SCALES)**2).sum(axis=1))
+    matrix=first[FEATURES].to_numpy(dtype=float)
+    baseline=first.loc[CENTER,FEATURES].to_numpy(dtype=float)
+    score=pd.Series(np.sqrt(np.sum(((matrix-baseline)/SCALES)**2,axis=1)),index=first.index)
     candidates=first.assign(score=score,dist=dist).query("dist >= 600 and dist <= 1450 and score <= 2")
     # Spatially separate controls by >=300 m, so adjacent pixels do not dominate.
     controls=[]

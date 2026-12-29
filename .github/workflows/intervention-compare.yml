@@ -1,0 +1,24 @@
+name: Frozen illustrative intervention predictions
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/intervention-evidence]
+    paths: [.github/workflows/intervention-compare.yml, models/compare_intervention_scenarios.py]
+permissions:
+  contents: read
+jobs:
+  predict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas 'scikit-learn==1.7.2' 'xgboost>=2,<3' joblib pyarrow
+      - run: python -m models.compare_intervention_scenarios
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-scenario-predictions
+          path: scenario-evidence/
+          retention-days: 30
