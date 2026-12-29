@@ -1,0 +1,1112 @@
+{
+  "version": "1.0",
+  "status": "field_benchmark_evaluated",
+  "outcome": "direct pavement surface temperature contrast (treated minus uncoated asphalt), not satellite LST or air temperature",
+  "scope": "Three published studies; Pacoima is a single illustrative transect, not a representative sample. Studies are observational and instruments, products, weather and time windows differ.",
+  "studies": 3,
+  "locations": 15,
+  "site_periods": 42,
+  "source_table_rows": 53,
+  "source_sha256": {
+    "phoenix_table6.csv": "5f1903d459ec31b0e60ab44478d5fba08823ba241b897fa1cc3866e3c524baec",
+    "san_antonio_table6.csv": "92edf080f097e7292f32032d7ed053c7dc67f6d4a2ba34f949cd2b802ea84277",
+    "pacoima_table4.csv": "1c619ac1b716251177df6142c98dd0ccf3f7dbe4468049b4b8685cbfb5ee1fb5",
+    "sources.json": "f10f074fcb1e265d3bc9a1ba4f01b091b09be8fea14b808ae466c9198264aed4",
+    "san_antonio_table7.csv": "6d7ccb52828f83b2bff1972cd03f041ceaad99bb18edd1108af026790f84af4e"
+  },
+  "evidence_by_study": {
+    "pacoima": {
+      "site_periods": 6,
+      "locations": 6,
+      "observed_mean_c": -3.536667,
+      "warming_site_periods": 0
+    },
+    "phoenix": {
+      "site_periods": 12,
+      "locations": 3,
+      "observed_mean_c": -4.115741,
+      "warming_site_periods": 0
+    },
+    "san_antonio": {
+      "site_periods": 24,
+      "locations": 6,
+      "observed_mean_c": -0.061343,
+      "warming_site_periods": 8
+    }
+  },
+  "profiles": [
+    {
+      "study": "pacoima",
+      "period": "afternoon",
+      "locations": 6,
+      "mean_c": -3.536667,
+      "min_c": -5.64,
+      "max_c": -1.02,
+      "warming_locations": 0
+    },
+    {
+      "study": "phoenix",
+      "period": "afternoon",
+      "locations": 3,
+      "mean_c": -5.814815,
+      "min_c": -7.25,
+      "max_c": -4.805556,
+      "warming_locations": 0
+    },
+    {
+      "study": "phoenix",
+      "period": "morning",
+      "locations": 3,
+      "mean_c": -1.324074,
+      "min_c": -1.583333,
+      "max_c": -0.916667,
+      "warming_locations": 0
+    },
+    {
+      "study": "phoenix",
+      "period": "night",
+      "locations": 3,
+      "mean_c": -2.62963,
+      "min_c": -3.083333,
+      "max_c": -2.138889,
+      "warming_locations": 0
+    },
+    {
+      "study": "phoenix",
+      "period": "noon",
+      "locations": 3,
+      "mean_c": -6.694444,
+      "min_c": -8.777778,
+      "max_c": -5.444444,
+      "warming_locations": 0
+    },
+    {
+      "study": "san_antonio",
+      "period": "afternoon",
+      "locations": 6,
+      "mean_c": -0.509259,
+      "min_c": -2.205556,
+      "max_c": 3.288889,
+      "warming_locations": 1
+    },
+    {
+      "study": "san_antonio",
+      "period": "morning",
+      "locations": 6,
+      "mean_c": -0.022222,
+      "min_c": -0.488889,
+      "max_c": 0.466667,
+      "warming_locations": 3
+    },
+    {
+      "study": "san_antonio",
+      "period": "night",
+      "locations": 6,
+      "mean_c": -0.119444,
+      "min_c": -1.5,
+      "max_c": 1.138889,
+      "warming_locations": 2
+    },
+    {
+      "study": "san_antonio",
+      "period": "noon",
+      "locations": 6,
+      "mean_c": 0.405556,
+      "min_c": -2.233333,
+      "max_c": 7.2,
+      "warming_locations": 2
+    }
+  ],
+  "evaluations": {
+    "within_study_held_out_site": {
+      "rows": 36,
+      "locations": 9,
+      "pooled": {
+        "no_effect": {
+          "rmse_c": 3.19267,
+          "mae_c": 2.240586,
+          "bias_c": 1.412809,
+          "directional_agreement": 0.0
+        },
+        "training_mean": {
+          "rmse_c": 2.30626,
+          "mae_c": 1.677654,
+          "bias_c": 0.0,
+          "directional_agreement": 0.5
+        },
+        "time_of_day": {
+          "rmse_c": 2.08206,
+          "mae_c": 1.404352,
+          "bias_c": 0.0,
+          "directional_agreement": 0.583333
+        }
+      },
+      "by_study": {
+        "phoenix": {
+          "no_effect": {
+            "rmse_c": 4.764867,
+            "mae_c": 4.115741,
+            "bias_c": 4.115741,
+            "directional_agreement": 0.0
+          },
+          "training_mean": {
+            "rmse_c": 2.542471,
+            "mae_c": 2.138889,
+            "bias_c": 0.0,
+            "directional_agreement": 1.0
+          },
+          "time_of_day": {
+            "rmse_c": 1.407137,
+            "mae_c": 1.104167,
+            "bias_c": 0.0,
+            "directional_agreement": 1.0
+          }
+        },
+        "san_antonio": {
+          "no_effect": {
+            "rmse_c": 1.984371,
+            "mae_c": 1.303009,
+            "bias_c": 0.061343,
+            "directional_agreement": 0.0
+          },
+          "training_mean": {
+            "rmse_c": 2.178571,
+            "mae_c": 1.447037,
+            "bias_c": 0.0,
+            "directional_agreement": 0.25
+          },
+          "time_of_day": {
+            "rmse_c": 2.347859,
+            "mae_c": 1.554444,
+            "bias_c": 0.0,
+            "directional_agreement": 0.375
+          }
+        }
+      },
+      "predictions": [
+        {
+          "site": "Garfield",
+          "product": "CoolSeal",
+          "period": "afternoon",
+          "delta_c": -4.805556,
+          "study": "phoenix",
+          "predicted_c": -6.319444,
+          "constant_c": -4.375
+        },
+        {
+          "site": "Garfield",
+          "product": "CoolSeal",
+          "period": "morning",
+          "delta_c": -1.472222,
+          "study": "phoenix",
+          "predicted_c": -1.25,
+          "constant_c": -4.375
+        },
+        {
+          "site": "Garfield",
+          "product": "CoolSeal",
+          "period": "night",
+          "delta_c": -2.666667,
+          "study": "phoenix",
+          "predicted_c": -2.611111,
+          "constant_c": -4.375
+        },
+        {
+          "site": "Garfield",
+          "product": "CoolSeal",
+          "period": "noon",
+          "delta_c": -5.444444,
+          "study": "phoenix",
+          "predicted_c": -7.319444,
+          "constant_c": -4.375
+        },
+        {
+          "site": "Maryvale",
+          "product": "CoolSeal",
+          "period": "afternoon",
+          "delta_c": -5.388889,
+          "study": "phoenix",
+          "predicted_c": -6.027778,
+          "constant_c": -4.385417
+        },
+        {
+          "site": "Maryvale",
+          "product": "CoolSeal",
+          "period": "morning",
+          "delta_c": -0.916667,
+          "study": "phoenix",
+          "predicted_c": -1.527778,
+          "constant_c": -4.385417
+        },
+        {
+          "site": "Maryvale",
+          "product": "CoolSeal",
+          "period": "night",
+          "delta_c": -2.138889,
+          "study": "phoenix",
+          "predicted_c": -2.875,
+          "constant_c": -4.385417
+        },
+        {
+          "site": "Maryvale",
+          "product": "CoolSeal",
+          "period": "noon",
+          "delta_c": -5.861111,
+          "study": "phoenix",
+          "predicted_c": -7.111111,
+          "constant_c": -4.385417
+        },
+        {
+          "site": "Westcliff",
+          "product": "CoolSeal",
+          "period": "afternoon",
+          "delta_c": -7.25,
+          "study": "phoenix",
+          "predicted_c": -5.097222,
+          "constant_c": -3.586806
+        },
+        {
+          "site": "Westcliff",
+          "product": "CoolSeal",
+          "period": "morning",
+          "delta_c": -1.583333,
+          "study": "phoenix",
+          "predicted_c": -1.194444,
+          "constant_c": -3.586806
+        },
+        {
+          "site": "Westcliff",
+          "product": "CoolSeal",
+          "period": "night",
+          "delta_c": -3.083333,
+          "study": "phoenix",
+          "predicted_c": -2.402778,
+          "constant_c": -3.586806
+        },
+        {
+          "site": "Westcliff",
+          "product": "CoolSeal",
+          "period": "noon",
+          "delta_c": -8.777778,
+          "study": "phoenix",
+          "predicted_c": -5.652778,
+          "constant_c": -3.586806
+        },
+        {
+          "site": "Carol Crest",
+          "product": "Durashield",
+          "period": "morning",
+          "delta_c": 0.372222,
+          "study": "san_antonio",
+          "predicted_c": -0.101111,
+          "constant_c": -0.170833
+        },
+        {
+          "site": "Carol Crest",
+          "product": "Durashield",
+          "period": "noon",
+          "delta_c": 1.811111,
+          "study": "san_antonio",
+          "predicted_c": 0.124444,
+          "constant_c": -0.170833
+        },
+        {
+          "site": "Carol Crest",
+          "product": "Durashield",
+          "period": "afternoon",
+          "delta_c": -0.111111,
+          "study": "san_antonio",
+          "predicted_c": -0.588889,
+          "constant_c": -0.170833
+        },
+        {
+          "site": "Carol Crest",
+          "product": "Durashield",
+          "period": "night",
+          "delta_c": -0.127778,
+          "study": "san_antonio",
+          "predicted_c": -0.117778,
+          "constant_c": -0.170833
+        },
+        {
+          "site": "Grant Ave.",
+          "product": "PlusTi",
+          "period": "morning",
+          "delta_c": -0.4,
+          "study": "san_antonio",
+          "predicted_c": 0.053333,
+          "constant_c": -0.591111
+        },
+        {
+          "site": "Grant Ave.",
+          "product": "PlusTi",
+          "period": "noon",
+          "delta_c": 7.2,
+          "study": "san_antonio",
+          "predicted_c": -0.953333,
+          "constant_c": -0.591111
+        },
+        {
+          "site": "Grant Ave.",
+          "product": "PlusTi",
+          "period": "afternoon",
+          "delta_c": 3.288889,
+          "study": "san_antonio",
+          "predicted_c": -1.268889,
+          "constant_c": -0.591111
+        },
+        {
+          "site": "Grant Ave.",
+          "product": "PlusTi",
+          "period": "night",
+          "delta_c": 0.261111,
+          "study": "san_antonio",
+          "predicted_c": -0.195556,
+          "constant_c": -0.591111
+        },
+        {
+          "site": "Mountain Star",
+          "product": "SolarPave",
+          "period": "morning",
+          "delta_c": 0.361111,
+          "study": "san_antonio",
+          "predicted_c": -0.098889,
+          "constant_c": 0.112222
+        },
+        {
+          "site": "Mountain Star",
+          "product": "SolarPave",
+          "period": "noon",
+          "delta_c": -1.944444,
+          "study": "san_antonio",
+          "predicted_c": 0.875556,
+          "constant_c": 0.112222
+        },
+        {
+          "site": "Mountain Star",
+          "product": "SolarPave",
+          "period": "afternoon",
+          "delta_c": -1.766667,
+          "study": "san_antonio",
+          "predicted_c": -0.257778,
+          "constant_c": 0.112222
+        },
+        {
+          "site": "Mountain Star",
+          "product": "SolarPave",
+          "period": "night",
+          "delta_c": -0.366667,
+          "study": "san_antonio",
+          "predicted_c": -0.07,
+          "constant_c": 0.112222
+        },
+        {
+          "site": "Park Farm",
+          "product": "PlusTi",
+          "period": "morning",
+          "delta_c": -0.444444,
+          "study": "san_antonio",
+          "predicted_c": 0.062222,
+          "constant_c": 0.166111
+        },
+        {
+          "site": "Park Farm",
+          "product": "PlusTi",
+          "period": "noon",
+          "delta_c": -2.233333,
+          "study": "san_antonio",
+          "predicted_c": 0.933333,
+          "constant_c": 0.166111
+        },
+        {
+          "site": "Park Farm",
+          "product": "PlusTi",
+          "period": "afternoon",
+          "delta_c": -1.994444,
+          "study": "san_antonio",
+          "predicted_c": -0.212222,
+          "constant_c": 0.166111
+        },
+        {
+          "site": "Park Farm",
+          "product": "PlusTi",
+          "period": "night",
+          "delta_c": -0.122222,
+          "study": "san_antonio",
+          "predicted_c": -0.118889,
+          "constant_c": 0.166111
+        },
+        {
+          "site": "SW 21st St.",
+          "product": "SolarPave",
+          "period": "morning",
+          "delta_c": -0.488889,
+          "study": "san_antonio",
+          "predicted_c": 0.071111,
+          "constant_c": 0.199444
+        },
+        {
+          "site": "SW 21st St.",
+          "product": "SolarPave",
+          "period": "noon",
+          "delta_c": -1.266667,
+          "study": "san_antonio",
+          "predicted_c": 0.74,
+          "constant_c": 0.199444
+        },
+        {
+          "site": "SW 21st St.",
+          "product": "SolarPave",
+          "period": "afternoon",
+          "delta_c": -2.205556,
+          "study": "san_antonio",
+          "predicted_c": -0.17,
+          "constant_c": 0.199444
+        },
+        {
+          "site": "SW 21st St.",
+          "product": "SolarPave",
+          "period": "night",
+          "delta_c": -1.5,
+          "study": "san_antonio",
+          "predicted_c": 0.156667,
+          "constant_c": 0.199444
+        },
+        {
+          "site": "Spiral Creek",
+          "product": "Durashield",
+          "period": "morning",
+          "delta_c": 0.466667,
+          "study": "san_antonio",
+          "predicted_c": -0.12,
+          "constant_c": -0.083889
+        },
+        {
+          "site": "Spiral Creek",
+          "product": "Durashield",
+          "period": "noon",
+          "delta_c": -1.133333,
+          "study": "san_antonio",
+          "predicted_c": 0.713333,
+          "constant_c": -0.083889
+        },
+        {
+          "site": "Spiral Creek",
+          "product": "Durashield",
+          "period": "afternoon",
+          "delta_c": -0.266667,
+          "study": "san_antonio",
+          "predicted_c": -0.557778,
+          "constant_c": -0.083889
+        },
+        {
+          "site": "Spiral Creek",
+          "product": "Durashield",
+          "period": "night",
+          "delta_c": 1.138889,
+          "study": "san_antonio",
+          "predicted_c": -0.371111,
+          "constant_c": -0.083889
+        }
+      ]
+    },
+    "frozen_phoenix_external": {
+      "rows": 30,
+      "locations": 12,
+      "pooled": {
+        "no_effect": {
+          "rmse_c": 2.491399,
+          "mae_c": 1.749741,
+          "bias_c": 0.756407,
+          "directional_agreement": 0.0
+        },
+        "training_mean": {
+          "rmse_c": 4.113398,
+          "mae_c": 3.505136,
+          "bias_c": -3.359333,
+          "directional_agreement": 0.733333
+        },
+        "time_of_day": {
+          "rmse_c": 4.686864,
+          "mae_c": 3.699148,
+          "bias_c": -3.699148,
+          "directional_agreement": 0.733333
+        }
+      },
+      "by_study": {
+        "pacoima": {
+          "no_effect": {
+            "rmse_c": 3.909531,
+            "mae_c": 3.536667,
+            "bias_c": 3.536667,
+            "directional_agreement": 0.0
+          },
+          "training_mean": {
+            "rmse_c": 1.764015,
+            "mae_c": 1.308086,
+            "bias_c": -0.579074,
+            "directional_agreement": 1.0
+          },
+          "time_of_day": {
+            "rmse_c": 2.822478,
+            "mae_c": 2.278148,
+            "bias_c": -2.278148,
+            "directional_agreement": 1.0
+          }
+        },
+        "san_antonio": {
+          "no_effect": {
+            "rmse_c": 1.984371,
+            "mae_c": 1.303009,
+            "bias_c": 0.061343,
+            "directional_agreement": 0.0
+          },
+          "training_mean": {
+            "rmse_c": 4.513548,
+            "mae_c": 4.054398,
+            "bias_c": -4.054398,
+            "directional_agreement": 0.666667
+          },
+          "time_of_day": {
+            "rmse_c": 5.046462,
+            "mae_c": 4.054398,
+            "bias_c": -4.054398,
+            "directional_agreement": 0.666667
+          }
+        }
+      },
+      "predictions": [
+        {
+          "site": "Carol Crest",
+          "product": "Durashield",
+          "period": "morning",
+          "delta_c": 0.372222,
+          "study": "san_antonio",
+          "predicted_c": -1.324074,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Spiral Creek",
+          "product": "Durashield",
+          "period": "morning",
+          "delta_c": 0.466667,
+          "study": "san_antonio",
+          "predicted_c": -1.324074,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Park Farm",
+          "product": "PlusTi",
+          "period": "morning",
+          "delta_c": -0.444444,
+          "study": "san_antonio",
+          "predicted_c": -1.324074,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Grant Ave.",
+          "product": "PlusTi",
+          "period": "morning",
+          "delta_c": -0.4,
+          "study": "san_antonio",
+          "predicted_c": -1.324074,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Mountain Star",
+          "product": "SolarPave",
+          "period": "morning",
+          "delta_c": 0.361111,
+          "study": "san_antonio",
+          "predicted_c": -1.324074,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "SW 21st St.",
+          "product": "SolarPave",
+          "period": "morning",
+          "delta_c": -0.488889,
+          "study": "san_antonio",
+          "predicted_c": -1.324074,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Carol Crest",
+          "product": "Durashield",
+          "period": "noon",
+          "delta_c": 1.811111,
+          "study": "san_antonio",
+          "predicted_c": -6.694444,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Spiral Creek",
+          "product": "Durashield",
+          "period": "noon",
+          "delta_c": -1.133333,
+          "study": "san_antonio",
+          "predicted_c": -6.694444,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Park Farm",
+          "product": "PlusTi",
+          "period": "noon",
+          "delta_c": -2.233333,
+          "study": "san_antonio",
+          "predicted_c": -6.694444,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Grant Ave.",
+          "product": "PlusTi",
+          "period": "noon",
+          "delta_c": 7.2,
+          "study": "san_antonio",
+          "predicted_c": -6.694444,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Mountain Star",
+          "product": "SolarPave",
+          "period": "noon",
+          "delta_c": -1.944444,
+          "study": "san_antonio",
+          "predicted_c": -6.694444,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "SW 21st St.",
+          "product": "SolarPave",
+          "period": "noon",
+          "delta_c": -1.266667,
+          "study": "san_antonio",
+          "predicted_c": -6.694444,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Carol Crest",
+          "product": "Durashield",
+          "period": "afternoon",
+          "delta_c": -0.111111,
+          "study": "san_antonio",
+          "predicted_c": -5.814815,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Spiral Creek",
+          "product": "Durashield",
+          "period": "afternoon",
+          "delta_c": -0.266667,
+          "study": "san_antonio",
+          "predicted_c": -5.814815,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Park Farm",
+          "product": "PlusTi",
+          "period": "afternoon",
+          "delta_c": -1.994444,
+          "study": "san_antonio",
+          "predicted_c": -5.814815,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Grant Ave.",
+          "product": "PlusTi",
+          "period": "afternoon",
+          "delta_c": 3.288889,
+          "study": "san_antonio",
+          "predicted_c": -5.814815,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Mountain Star",
+          "product": "SolarPave",
+          "period": "afternoon",
+          "delta_c": -1.766667,
+          "study": "san_antonio",
+          "predicted_c": -5.814815,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "SW 21st St.",
+          "product": "SolarPave",
+          "period": "afternoon",
+          "delta_c": -2.205556,
+          "study": "san_antonio",
+          "predicted_c": -5.814815,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Carol Crest",
+          "product": "Durashield",
+          "period": "night",
+          "delta_c": -0.127778,
+          "study": "san_antonio",
+          "predicted_c": -2.62963,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Spiral Creek",
+          "product": "Durashield",
+          "period": "night",
+          "delta_c": 1.138889,
+          "study": "san_antonio",
+          "predicted_c": -2.62963,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Park Farm",
+          "product": "PlusTi",
+          "period": "night",
+          "delta_c": -0.122222,
+          "study": "san_antonio",
+          "predicted_c": -2.62963,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Grant Ave.",
+          "product": "PlusTi",
+          "period": "night",
+          "delta_c": 0.261111,
+          "study": "san_antonio",
+          "predicted_c": -2.62963,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Mountain Star",
+          "product": "SolarPave",
+          "period": "night",
+          "delta_c": -0.366667,
+          "study": "san_antonio",
+          "predicted_c": -2.62963,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "SW 21st St.",
+          "product": "SolarPave",
+          "period": "night",
+          "delta_c": -1.5,
+          "study": "san_antonio",
+          "predicted_c": -2.62963,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Montford",
+          "product": "DuraShield-SR",
+          "period": "afternoon",
+          "delta_c": -1.02,
+          "study": "pacoima",
+          "predicted_c": -5.814815,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Weidner",
+          "product": "DuraShield-SR",
+          "period": "afternoon",
+          "delta_c": -5.64,
+          "study": "pacoima",
+          "predicted_c": -5.814815,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Louvre",
+          "product": "DuraShield-SR",
+          "period": "afternoon",
+          "delta_c": -4.19,
+          "study": "pacoima",
+          "predicted_c": -5.814815,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Filmore",
+          "product": "DuraShield-SR",
+          "period": "afternoon",
+          "delta_c": -1.55,
+          "study": "pacoima",
+          "predicted_c": -5.814815,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Judd",
+          "product": "DuraShield-SR",
+          "period": "afternoon",
+          "delta_c": -4.38,
+          "study": "pacoima",
+          "predicted_c": -5.814815,
+          "constant_c": -4.115741
+        },
+        {
+          "site": "Mercer",
+          "product": "DuraShield-SR",
+          "period": "afternoon",
+          "delta_c": -4.44,
+          "study": "pacoima",
+          "predicted_c": -5.814815,
+          "constant_c": -4.115741
+        }
+      ]
+    }
+  },
+  "transfer_gate": {
+    "passed": false,
+    "criterion": "Frozen Phoenix time-of-day model must beat zero-effect RMSE in each external study.",
+    "action": "abstain from external quantitative cooling predictions"
+  },
+  "pacoima_did_context": {
+    "mean_c": -5.778333,
+    "min_c": -8.41,
+    "max_c": -3.08,
+    "segments": 6,
+    "scope": "Published illustrative one-transect difference-of-differences; not the direct-contrast benchmark target or an independent project per street."
+  },
+  "albedo_diagnostic": {
+    "scope": "Exploratory, post-hoc physics check on three sites. Albedo campaign occurred separately from the surface-temperature campaign; irradiance and conductance are assumed. No transport or causality claim.",
+    "sites": 3,
+    "site_periods": 6,
+    "no_effect": {
+      "rmse_c": 3.484519,
+      "mae_c": 2.687037,
+      "bias_c": -1.412963,
+      "directional_agreement": 0.0
+    },
+    "fixed_physics": {
+      "rmse_c": 2.197573,
+      "mae_c": 1.610185,
+      "bias_c": -1.521296,
+      "directional_agreement": 0.833333
+    },
+    "heldout_site_fit": {
+      "rmse_c": 3.028656,
+      "mae_c": 2.640636,
+      "bias_c": -2.640636,
+      "directional_agreement": 0.833333
+    },
+    "sensitivity_rmse_range_c": [
+      1.906427,
+      2.803408
+    ],
+    "sensitivity_cases": [
+      {
+        "noon_sw_w_m2": 600,
+        "afternoon_sw_w_m2": 300,
+        "conductance_w_m2_k": 15,
+        "rmse_c": 2.249367
+      },
+      {
+        "noon_sw_w_m2": 600,
+        "afternoon_sw_w_m2": 300,
+        "conductance_w_m2_k": 20,
+        "rmse_c": 2.504787
+      },
+      {
+        "noon_sw_w_m2": 600,
+        "afternoon_sw_w_m2": 300,
+        "conductance_w_m2_k": 30,
+        "rmse_c": 2.803408
+      },
+      {
+        "noon_sw_w_m2": 600,
+        "afternoon_sw_w_m2": 500,
+        "conductance_w_m2_k": 15,
+        "rmse_c": 2.147153
+      },
+      {
+        "noon_sw_w_m2": 600,
+        "afternoon_sw_w_m2": 500,
+        "conductance_w_m2_k": 20,
+        "rmse_c": 2.39565
+      },
+      {
+        "noon_sw_w_m2": 600,
+        "afternoon_sw_w_m2": 500,
+        "conductance_w_m2_k": 30,
+        "rmse_c": 2.714903
+      },
+      {
+        "noon_sw_w_m2": 600,
+        "afternoon_sw_w_m2": 700,
+        "conductance_w_m2_k": 15,
+        "rmse_c": 2.165246
+      },
+      {
+        "noon_sw_w_m2": 600,
+        "afternoon_sw_w_m2": 700,
+        "conductance_w_m2_k": 20,
+        "rmse_c": 2.34542
+      },
+      {
+        "noon_sw_w_m2": 600,
+        "afternoon_sw_w_m2": 700,
+        "conductance_w_m2_k": 30,
+        "rmse_c": 2.648425
+      },
+      {
+        "noon_sw_w_m2": 800,
+        "afternoon_sw_w_m2": 300,
+        "conductance_w_m2_k": 15,
+        "rmse_c": 2.075583
+      },
+      {
+        "noon_sw_w_m2": 800,
+        "afternoon_sw_w_m2": 300,
+        "conductance_w_m2_k": 20,
+        "rmse_c": 2.316062
+      },
+      {
+        "noon_sw_w_m2": 800,
+        "afternoon_sw_w_m2": 300,
+        "conductance_w_m2_k": 30,
+        "rmse_c": 2.64987
+      },
+      {
+        "noon_sw_w_m2": 800,
+        "afternoon_sw_w_m2": 500,
+        "conductance_w_m2_k": 15,
+        "rmse_c": 1.964348
+      },
+      {
+        "noon_sw_w_m2": 800,
+        "afternoon_sw_w_m2": 500,
+        "conductance_w_m2_k": 20,
+        "rmse_c": 2.197573
+      },
+      {
+        "noon_sw_w_m2": 800,
+        "afternoon_sw_w_m2": 500,
+        "conductance_w_m2_k": 30,
+        "rmse_c": 2.556055
+      },
+      {
+        "noon_sw_w_m2": 800,
+        "afternoon_sw_w_m2": 700,
+        "conductance_w_m2_k": 15,
+        "rmse_c": 1.984109
+      },
+      {
+        "noon_sw_w_m2": 800,
+        "afternoon_sw_w_m2": 700,
+        "conductance_w_m2_k": 20,
+        "rmse_c": 2.142703
+      },
+      {
+        "noon_sw_w_m2": 800,
+        "afternoon_sw_w_m2": 700,
+        "conductance_w_m2_k": 30,
+        "rmse_c": 2.485331
+      },
+      {
+        "noon_sw_w_m2": 1000,
+        "afternoon_sw_w_m2": 300,
+        "conductance_w_m2_k": 15,
+        "rmse_c": 2.020853
+      },
+      {
+        "noon_sw_w_m2": 1000,
+        "afternoon_sw_w_m2": 300,
+        "conductance_w_m2_k": 20,
+        "rmse_c": 2.179677
+      },
+      {
+        "noon_sw_w_m2": 1000,
+        "afternoon_sw_w_m2": 300,
+        "conductance_w_m2_k": 30,
+        "rmse_c": 2.513241
+      },
+      {
+        "noon_sw_w_m2": 1000,
+        "afternoon_sw_w_m2": 500,
+        "conductance_w_m2_k": 15,
+        "rmse_c": 1.906427
+      },
+      {
+        "noon_sw_w_m2": 1000,
+        "afternoon_sw_w_m2": 500,
+        "conductance_w_m2_k": 20,
+        "rmse_c": 2.053333
+      },
+      {
+        "noon_sw_w_m2": 1000,
+        "afternoon_sw_w_m2": 500,
+        "conductance_w_m2_k": 30,
+        "rmse_c": 2.414122
+      },
+      {
+        "noon_sw_w_m2": 1000,
+        "afternoon_sw_w_m2": 700,
+        "conductance_w_m2_k": 15,
+        "rmse_c": 1.926782
+      },
+      {
+        "noon_sw_w_m2": 1000,
+        "afternoon_sw_w_m2": 700,
+        "conductance_w_m2_k": 20,
+        "rmse_c": 1.9945
+      },
+      {
+        "noon_sw_w_m2": 1000,
+        "afternoon_sw_w_m2": 700,
+        "conductance_w_m2_k": 30,
+        "rmse_c": 2.339111
+      }
+    ],
+    "predictions": [
+      {
+        "site": "Carol Crest",
+        "period": "noon",
+        "delta_c": 1.811111,
+        "delta_albedo": 0.02,
+        "reference_prediction_c": -0.8,
+        "heldout_prediction_c": -1.405725,
+        "training_coefficient": 70.28626
+      },
+      {
+        "site": "Carol Crest",
+        "period": "afternoon",
+        "delta_c": -0.111111,
+        "delta_albedo": 0.02,
+        "reference_prediction_c": -0.5,
+        "heldout_prediction_c": -0.878578,
+        "training_coefficient": 70.28626
+      },
+      {
+        "site": "Grant Ave.",
+        "period": "noon",
+        "delta_c": 7.2,
+        "delta_albedo": -0.07,
+        "reference_prediction_c": 2.8,
+        "heldout_prediction_c": 1.863521,
+        "training_coefficient": 26.621723
+      },
+      {
+        "site": "Grant Ave.",
+        "period": "afternoon",
+        "delta_c": 3.288889,
+        "delta_albedo": -0.07,
+        "reference_prediction_c": 1.75,
+        "heldout_prediction_c": 1.1647,
+        "training_coefficient": 26.621723
+      },
+      {
+        "site": "Mountain Star",
+        "period": "noon",
+        "delta_c": -1.944444,
+        "delta_albedo": 0.06,
+        "reference_prediction_c": -2.4,
+        "heldout_prediction_c": -4.990743,
+        "training_coefficient": 83.179045
+      },
+      {
+        "site": "Mountain Star",
+        "period": "afternoon",
+        "delta_c": -1.766667,
+        "delta_albedo": 0.06,
+        "reference_prediction_c": -1.5,
+        "heldout_prediction_c": -3.119214,
+        "training_coefficient": 83.179045
+      }
+    ]
+  },
+  "synthetic_scenario_validated": false
+}

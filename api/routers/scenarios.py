@@ -6,7 +6,7 @@ import json
 from fastapi import APIRouter, HTTPException, Depends
 
 from api.schemas import ScenarioRequest, ScenarioResponse, PresetScenario
-from pipeline.config import city_presets_file
+from pipeline.config import city_presets_file, MODEL_DIR
 from api.deps import get_city_id
 
 router = APIRouter(prefix="/api/v1/scenarios", tags=["scenarios"])
@@ -31,6 +31,11 @@ def simulate_scenario(request: ScenarioRequest, city_id: str = Depends(get_city_
             target_cells=request.target_cells,
         )
 
+        evidence_path=MODEL_DIR / "field_mitigation.json"
+        result["evidence"]={"transfer_status":"not_established"}
+        if evidence_path.exists():
+            benchmark=json.loads(evidence_path.read_text())
+            result["evidence"]["transfer_status"]="benchmark_passed_in_studied_context_only" if benchmark.get("transfer_gate",{}).get("passed") else "benchmark_failed_external_transfer"
         return result
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))

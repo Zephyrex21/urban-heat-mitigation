@@ -1,0 +1,37 @@
+{
+  "san_antonio": {
+    "title": "Evaluating the Urban Heat Mitigation Potential of the San Antonio Cool Pavement Pilot Program",
+    "authors": "Debbage et al.",
+    "year": 2024,
+    "field_year": 2023,
+    "url": "https://www.sa.gov/files/assets/main/v/2/sustainability/documents/shared/pavement-report.pdf",
+    "peer_reviewed_doi": "10.1175/JAMC-D-24-0139.1",
+    "locator": "Table 6, printed page 21. Direct transcription of published numerical observations, 24 site-period summaries, not individual records.",
+    "measurement": "Infrared pavement surface temperature; simultaneous treatment and control observations; means, Fahrenheit; four local periods.",
+    "limitations": "Comparative field study, not randomized; Grant Ave road age/baseline differences, varying shade, pavement materials and products.",
+    "albedo_locator": "Table 7, printed page 29: separate later phase radiation campaign, three sites, average noon to 4pm. No assumption of co-temporal measurements."
+  },
+  "phoenix": {
+    "title": "Evidence-based guidance on reflective pavement for urban heat mitigation in Arizona",
+    "authors": "Schneider et al.",
+    "year": 2021,
+    "field_year": 2020,
+    "url": "https://globalfutures.asu.edu/sustainabilitysolutions/wp-content/uploads/sites/37/2025/03/COPE-Report_FULLFINAL.pdf",
+    "source_data": "https://static-content.springer-cdn.net/esm/art%3A10.1038%2Fs41467-023-36972-5/MediaObjects/41467_2023_36972_MOESM2_ESM.xlsx",
+    "data_doi": "10.17603/ds2-71a1-n812",
+    "locator": "Table 6, printed page 15, CP minus asphalt rows only; 23 traverse summaries. The publisher workbook was inaccessible; official City/ASU report used instead.",
+    "measurement": "Mobile infrared pavement surface temperature, reflective versus conventional asphalt, four periods.",
+    "limitations": "Different city, measurement protocol and pavement material; not a randomized trial; treat as observational comparisons.",
+    "peer_reviewed_doi": "10.1038/s41467-023-36972-5"
+  },
+  "pacoima": {
+    "title": "Micrometeorological effects and thermal-environmental benefits of cool pavements: findings from a detailed observational field study in Pacoima, California",
+    "authors": "Haider Taha",
+    "year": 2024,
+    "field_year": 2023,
+    "url": "https://doi.org/10.1088/2515-7620/ad2a8e",
+    "locator": "Table 4, printed page 17; 2023-06-27 17:42\u201318:09 PDT, loop 5, all six street segment rows. Published illustrative transect, not a representative city-wide sample.",
+    "measurement": "Mobile infrared surface temperature, coated minus uncoated side-by-side (RT); separate difference-of-differences relative to pre-treatment.",
+    "limitations": "All six segments from one example transect, correlated; time window later than other afternoon windows. Air outcomes and DiD are separate from RT benchmark."
+  }
+}

@@ -3,6 +3,7 @@ import DeckGL from '@deck.gl/react';
 import { GeoJsonLayer } from '@deck.gl/layers';
 import Map from 'react-map-gl/maplibre';
 import { Info } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { API_BASE } from '../api';
 import { useTheme } from '../ThemeContext';
@@ -166,6 +167,11 @@ export default function ScenarioView({ city, cityInfo }) {
           <div className="panel-header">
             <h2>Interventions</h2>
             <p>Hypothetical model sensitivity, not a causal cooling forecast.</p>
+            <div className="scenario-evidence-notice">
+              <strong>Field transfer not established</strong>
+              <p>Measured pavement effects varied by location; the external benchmark did not support universal cooling predictions. Roof, tree and grid-scale estimates remain unvalidated.</p>
+              <Link to="/evidence">Inspect the mitigation benchmark</Link>
+            </div>
             <label className="scenario-target">Target cells<select disabled={isSimulating} value={targetMode} onChange={e=>{setTargetMode(e.target.value);setSimulationResult(null)}}><option value="hotspots">Model-baseline hotspots</option><option value="selected">Select on before map</option></select></label>
             {targetMode==='selected'&&<p>{targetIds.length} selected · click cells to toggle <button className="map-action" disabled={isSimulating} onClick={()=>{setTargetIds([]);setSimulationResult(null)}}>Clear</button></p>}
           </div>

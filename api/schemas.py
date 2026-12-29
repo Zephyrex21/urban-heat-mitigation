@@ -121,9 +121,19 @@ class CellResult(BaseModel):
     tier_after: str
 
 
+class ScenarioEvidence(BaseModel):
+    model_scope: str = "synthetic_grid_sensitivity"
+    field_validated: bool = False
+    field_benchmark_scope: str = "direct pavement surface temperature; three US field studies, not Indian grid LST"
+    transfer_status: str = "not_established"
+    external_prediction_allowed: bool = False
+    report_path: str = "/api/v1/evidence/report"
+
+
 class ScenarioResponse(BaseModel):
     summary: ScenarioSummary
     cell_results: list[CellResult]
+    evidence: ScenarioEvidence = Field(default_factory=ScenarioEvidence)
 
 
 class PresetScenario(BaseModel):

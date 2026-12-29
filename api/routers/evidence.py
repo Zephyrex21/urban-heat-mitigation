@@ -80,10 +80,12 @@ def report():
     intervention_path = MODEL_DIR / "intervention_validation.json"
     intervention_pilot_path = MODEL_DIR / "intervention_pilot.json"
     scenario_comparison_path = MODEL_DIR / "intervention_scenario_comparison.json"
+    field_path = MODEL_DIR / "field_mitigation.json"
     supervised = json.loads(supervised_path.read_text()) if supervised_path.exists() else None
     expanded = json.loads(expanded_path.read_text()) if expanded_path.exists() else None
     intervention = json.loads(intervention_path.read_text()) if intervention_path.exists() else None
-    return {"intervention_pilot": json.loads(intervention_pilot_path.read_text()) if intervention_pilot_path.exists() else None,
+    return {"field_mitigation": json.loads(field_path.read_text()) if field_path.exists() else None,
+            "intervention_pilot": json.loads(intervention_pilot_path.read_text()) if intervention_pilot_path.exists() else None,
             "intervention_scenarios": json.loads(scenario_comparison_path.read_text()) if scenario_comparison_path.exists() else None,
             "observed_supervised": expanded or supervised, "observed_supervised_pilot": supervised, "intervention_validation": intervention, "observed_validation": observed, "summary": summarize(rows), "cities": rows, "synthetic_cv_folds": cv,
             "cv_scope": "Stored historical leave-cities-out scores on generated data; not satellite model accuracy.",

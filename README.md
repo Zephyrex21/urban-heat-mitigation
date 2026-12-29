@@ -26,7 +26,7 @@ Urban Heat Mitigation combines geospatial data, machine learning, explainability
 
 A shared **XGBoost model** analyzes grid-level heat drivers, **SHAP** explains model predictions, and a scenario engine simulates cooling interventions such as increased tree cover and reflective roofs.
 
-**Current status:** V2.3 — evidence-first research prototype with a reproducible multi-date real-data benchmark, public intervention pilot and separate synthetic scenario engine.
+**Current status:** V2.4 — evidence-first research prototype with a multi-date satellite benchmark, public intervention pilot, cross-study field mitigation benchmark and separate synthetic scenario engine.
 
 ## Architecture
 
@@ -125,6 +125,12 @@ Five documented park transformations were screened using public project records 
 The original synthetic tree-cover simulator was also evaluated independently at 25%, 50%, and 100% intensity for the two Indian sites. Different geographic support, synthetic inputs, and unknown real intervention intensity mean the dose sweep is **not a calibrated comparison** and no mitigation model accuracy is claimed.
 
 [Public intervention study](docs/INTERVENTION_PILOT.md) · [Data, source registry and logs](data/research/interventions) · [Measured pilot report](models/artifacts/intervention_pilot.json) · [Frozen illustrative scenario predictions](models/artifacts/intervention_scenario_comparison.json). The separate [confirmatory input template](data/research/intervention_evidence_template.csv) remains unpopulated because independently verified treatment boundaries, controls and dose are not yet established.
+
+### Measured field mitigation benchmark (V2.4)
+
+Three independently published studies (Phoenix, San Antonio and Pacoima) supply **42 site-period pavement surface-temperature contrasts across 15 sampled locations**. The benchmark aggregates Phoenix traverses, retains all eight San Antonio warming contrasts, holds entire sites out and tests a Phoenix-trained model on two external studies. Within-study time-of-day RMSE is 2.082°C versus 3.193°C for zero effect. External transfer fails in San Antonio (5.046°C versus 1.984°C), so the system abstains from transferable quantitative cooling predictions. A separate, post-hoc albedo diagnostic uses three measured site albedos and six daytime contrasts, with all 27 assumed forcing/conductance settings reported. The fixed-physics reference RMSE is 2.198°C versus 3.485°C for zero effect.
+
+These are pavement-level observational contrasts, **not** validation of the synthetic scenario engine, India-wide satellite LST or causal cooling. Pacoima is one illustrative transect, not six independent projects. [Methodology](docs/FIELD_MITIGATION.md) · [Source tables and provenance](data/research/field_mitigation) · [Reproducible results](models/artifacts/field_mitigation.json).
 
 ### Evidence Lab — original synthetic comparison
 

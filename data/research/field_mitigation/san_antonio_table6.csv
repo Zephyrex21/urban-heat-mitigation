@@ -1,0 +1,25 @@
+site,product,period,treated_f,control_f,reported_difference_f,n_treated,n_control
+Carol Crest,Durashield,morning,87.00,86.33,0.67,36,36
+Spiral Creek,Durashield,morning,89.14,88.30,0.84,36,36
+Park Farm,PlusTi,morning,88.02,88.83,-0.80,35,36
+Grant Ave.,PlusTi,morning,89.00,89.72,-0.72,36,36
+Mountain Star,SolarPave,morning,86.67,86.02,0.65,36,36
+SW 21st St.,SolarPave,morning,90.22,91.11,-0.88,36,36
+Carol Crest,Durashield,noon,133.92,130.65,3.26,36,28
+Spiral Creek,Durashield,noon,134.49,136.52,-2.04,36,33
+Park Farm,PlusTi,noon,130.86,134.88,-4.02,33,31
+Grant Ave.,PlusTi,noon,139.36,126.40,12.96,27,25
+Mountain Star,SolarPave,noon,125.14,128.64,-3.50,35,36
+SW 21st St.,SolarPave,noon,131.51,133.79,-2.28,36,36
+Carol Crest,Durashield,afternoon,143.92,144.11,-0.20,32,31
+Spiral Creek,Durashield,afternoon,146.42,146.90,-0.48,32,25
+Park Farm,PlusTi,afternoon,146.20,149.78,-3.59,36,35
+Grant Ave.,PlusTi,afternoon,146.53,140.61,5.92,36,36
+Mountain Star,SolarPave,afternoon,132.75,135.93,-3.18,34,36
+SW 21st St.,SolarPave,afternoon,142.19,146.17,-3.97,36,36
+Carol Crest,Durashield,night,103.59,103.82,-0.23,36,36
+Spiral Creek,Durashield,night,104.73,102.68,2.05,36,36
+Park Farm,PlusTi,night,107.88,108.11,-0.22,36,36
+Grant Ave.,PlusTi,night,104.37,103.90,0.47,36,36
+Mountain Star,SolarPave,night,99.51,100.16,-0.66,36,36
+SW 21st St.,SolarPave,night,104.30,107.00,-2.70,36,36
