@@ -1,0 +1,53 @@
+name: Public intervention research pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/intervention-evidence]
+    paths: [.github/workflows/intervention-research.yml]
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        site: [baansera,bopal,scissortail,westside,gavia]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas rasterio shapely pystac-client planetary-computer
+      - run: python -m pipeline.acquire_interventions --site "${{ matrix.site }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: intervention-${{ matrix.site }}
+          path: intervention-data/
+          if-no-files-found: warn
+          retention-days: 30
+  analyze:
+    needs: acquire
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: intervention-*
+          path: intervention-data/
+          merge-multiple: true
+      - run: python -m models.research_intervention_pilot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: intervention-report
+          path: intervention-results/
+          retention-days: 30

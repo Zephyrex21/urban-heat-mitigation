@@ -26,7 +26,7 @@ Urban Heat Mitigation combines geospatial data, machine learning, explainability
 
 A shared **XGBoost model** analyzes grid-level heat drivers, **SHAP** explains model predictions, and a scenario engine simulates cooling interventions such as increased tree cover and reflective roofs.
 
-**Current status:** V2.2 — evidence-first research prototype with a reproducible multi-date real-data research protocol and separate synthetic scenario engine.
+**Current status:** V2.3 — evidence-first research prototype with a reproducible multi-date real-data benchmark, public intervention pilot and separate synthetic scenario engine.
 
 ## Architecture
 
@@ -118,7 +118,13 @@ The [second acquisition run](https://github.com/Zephyrex21/urban-heat-mitigation
 
 Full-model reductions versus the respective baseline are 54.7% and 18.2%. Different scene coverage means this is not a like-for-like error reduction against the initial pilot. Monsoon test coverage remains absent; winter and unseen-city transfer remain challenging. Both reports are permanently preserved; the [Evidence Lab](https://urban-heat-mitigation-mu.vercel.app/evidence) presents the expanded report. [Expanded dataset](data/research/expanded) · [Expanded result](models/artifacts/observed_supervised_expanded.json) · [Expanded final model](models/artifacts/observed_model_expanded.joblib).
 
-Independent mitigation validation uses externally measured treated/control sites and a matched difference-in-differences protocol. The [input template](data/research/intervention_evidence_template.csv) is empty pending documented intervention evidence. The synthetic scenario estimates remain hypotheses, not verified cooling impacts.
+### Public cooling intervention pilot (V2.3)
+
+Five documented park transformations were screened using public project records and a fixed archive protocol. The study acquired **2,875 quality-screened cell-date observations across 7 scenes**; Bopal Ecology Park has a complete exploratory comparison (*−1.01 °C* relative to four fixed matched controls; pre-period gap change +0.52 °C). The other projects lacked adequate annual coverage. This is surface temperature at a 150 m point-centered sample, not an independently established causal cooling effect.
+
+The original synthetic tree-cover simulator was also evaluated independently at 25%, 50%, and 100% intensity for the two Indian sites. Different geographic support, synthetic inputs, and unknown real intervention intensity mean the dose sweep is **not a calibrated comparison** and no mitigation model accuracy is claimed.
+
+[Public intervention study](docs/INTERVENTION_PILOT.md) · [Data, source registry and logs](data/research/interventions) · [Measured pilot report](models/artifacts/intervention_pilot.json) · [Frozen illustrative scenario predictions](models/artifacts/intervention_scenario_comparison.json). The separate [confirmatory input template](data/research/intervention_evidence_template.csv) remains unpopulated because independently verified treatment boundaries, controls and dose are not yet established.
 
 ### Evidence Lab — original synthetic comparison
 

@@ -13,6 +13,7 @@ jobs:
       - run: python -m models.validate_observed --verify
       - run: OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python -m models.train_observed --data data/research/pilot --verify models/artifacts/observed_supervised.json
       - run: OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python -m models.train_observed --data data/research/expanded --verify models/artifacts/observed_supervised_expanded.json
+      - run: python -m models.research_intervention_pilot --data data/research/interventions/archive --verify models/artifacts/intervention_pilot.json
       - run: python -m compileall -q api models pipeline
   frontend:
     runs-on: ubuntu-latest

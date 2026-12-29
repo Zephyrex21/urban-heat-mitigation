@@ -1,0 +1,82 @@
+{
+  "site": "baansera",
+  "crs": "EPSG:32643",
+  "west": 719508.4432973717,
+  "north": 3166393.899684886,
+  "cell_m": 150,
+  "grid_n": 21,
+  "bbox": [
+    77.24430315105275,
+    28.577045157449536,
+    77.2771011696008,
+    28.605993217592893
+  ],
+  "catalog": "https://planetarycomputer.microsoft.com/api/stac/v1",
+  "attempts": [
+    {
+      "year": 2019,
+      "scene": "LC08_L2SP_146040_20190428_02_T1",
+      "date": "2019-04-28",
+      "status": "accepted",
+      "valid_cells": 438,
+      "cloud_cover_pct": 0.0
+    },
+    {
+      "year": 2021,
+      "scene": "LC08_L2SP_146040_20210401_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2021,
+      "scene": "LC08_L2SP_147040_20210307_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2021,
+      "scene": "LC08_L2SP_146040_20210503_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2021,
+      "scene": "LC08_L2SP_146040_20210316_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2021,
+      "scene": "LC08_L2SP_146040_20210417_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2021,
+      "status": "no_eligible_scene"
+    },
+    {
+      "year": 2024,
+      "scene": "LC09_L2SP_147040_20240424_02_T1",
+      "date": "2024-04-24",
+      "status": "accepted",
+      "valid_cells": 440,
+      "cloud_cover_pct": 0.0
+    },
+    {
+      "year": 2025,
+      "scene": "LC09_L2SP_146040_20250404_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2025,
+      "scene": "LC09_L2SP_146040_20250319_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2025,
+      "scene": "LC08_L2SP_146040_20250514_02_T1",
+      "date": "2025-05-14",
+      "status": "accepted",
+      "valid_cells": 426,
+      "cloud_cover_pct": 0.09
+    }
+  ],
+  "records": 1304,
+  "sha256": "74bf0f0b6500e849b98ace4a788826ed6c9d9f6f7d1233bbb0469aba9562ab83"
+}

@@ -1,0 +1,56 @@
+{
+  "site": "bopal",
+  "crs": "EPSG:32643",
+  "west": 237609.48470977903,
+  "north": 2552461.3754791087,
+  "cell_m": 150,
+  "grid_n": 21,
+  "bbox": [
+    72.43909251568772,
+    23.03158857413462,
+    72.47034426728044,
+    23.060510247835495
+  ],
+  "catalog": "https://planetarycomputer.microsoft.com/api/stac/v1",
+  "attempts": [
+    {
+      "year": 2018,
+      "scene": "LC08_L2SP_148044_20180509_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2018,
+      "scene": "LC08_L2SP_149044_20180313_02_T1",
+      "date": "2018-03-13",
+      "status": "accepted",
+      "valid_cells": 435,
+      "cloud_cover_pct": 0.0
+    },
+    {
+      "year": 2019,
+      "scene": "LC08_L2SP_149044_20190401_02_T1",
+      "date": "2019-04-01",
+      "status": "accepted",
+      "valid_cells": 433,
+      "cloud_cover_pct": 0.0
+    },
+    {
+      "year": 2023,
+      "scene": "LC08_L2SP_149044_20230311_02_T1",
+      "date": "2023-03-11",
+      "status": "accepted",
+      "valid_cells": 272,
+      "cloud_cover_pct": 0.0
+    },
+    {
+      "year": 2024,
+      "scene": "LC08_L2SP_148044_20240423_02_T1",
+      "date": "2024-04-23",
+      "status": "accepted",
+      "valid_cells": 431,
+      "cloud_cover_pct": 0.0
+    }
+  ],
+  "records": 1571,
+  "sha256": "9c2340a5745498a3478bef614ea0302afa9591916aa74f01c8f4e672203e5209"
+}

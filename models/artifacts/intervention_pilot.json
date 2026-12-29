@@ -1,0 +1,118 @@
+{
+  "method": "point-centered exploratory two-pre/two-post matched DiD, annual same-season Landsat LST",
+  "confirmatory_validation": false,
+  "reason": "boundaries, untreated status and treatment dose are not independently established; no causal claims or pooled accuracy",
+  "sites_screened": 5,
+  "records": 2875,
+  "accepted_scenes": 7,
+  "exploratory_sites": 1,
+  "results": [
+    {
+      "site": "baansera",
+      "status": "insufficient",
+      "risk": "River/floodplain dynamics, redevelopment in neighboring controls; map point is not parcel boundary.",
+      "prediction_status": "not_comparable: no independently documented treatment dose and matched 500m simulation footprint",
+      "reason": "missing annual scenes",
+      "records": 1304,
+      "accepted_scenes": 3,
+      "data_sha256": "74bf0f0b6500e849b98ace4a788826ed6c9d9f6f7d1233bbb0469aba9562ab83"
+    },
+    {
+      "site": "bopal",
+      "status": "exploratory",
+      "risk": "Small footprint roughly equal to the 150 m sample, mixed pixels and boundary uncertainty.",
+      "prediction_status": "not_comparable: no independently documented treatment dose and matched 500m simulation footprint",
+      "matched_controls_fixed": [
+        "5:3",
+        "4:17",
+        "8:16",
+        "9:18",
+        "9:2",
+        "3:5",
+        "8:14",
+        "6:11"
+      ],
+      "complete_controls": [
+        "5:3",
+        "9:18",
+        "9:2",
+        "3:5"
+      ],
+      "years": [
+        2018,
+        2019,
+        2023,
+        2024
+      ],
+      "treated_lst_c": [
+        43.085926,
+        49.180255,
+        40.637797,
+        49.0408
+      ],
+      "control_lst_c": [
+        42.851313,
+        48.426684,
+        41.6578,
+        49.049345
+      ],
+      "pretrend_placebo_c": 0.518958,
+      "did_c": -1.008366,
+      "leave_one_control_range_c": [
+        -1.49627,
+        -0.444591
+      ],
+      "matched_pre_scores": [
+        0.108313,
+        0.215714,
+        0.267473,
+        0.282985
+      ],
+      "scene_dates": [
+        "2018-03-13",
+        "2019-04-01",
+        "2023-03-11",
+        "2024-04-23"
+      ],
+      "treated_ndvi": [
+        0.292209,
+        0.276812,
+        0.363702,
+        0.361311
+      ],
+      "records": 1571,
+      "accepted_scenes": 4,
+      "data_sha256": "9c2340a5745498a3478bef614ea0302afa9591916aa74f01c8f4e672203e5209"
+    },
+    {
+      "site": "scissortail",
+      "status": "insufficient",
+      "risk": "Two phases, nearby downtown redevelopment, coordinates rounded.",
+      "prediction_status": "not_comparable: no independently documented treatment dose and matched 500m simulation footprint",
+      "reason": "missing annual scenes",
+      "records": 0,
+      "accepted_scenes": 0,
+      "data_sha256": null
+    },
+    {
+      "site": "westside",
+      "status": "insufficient",
+      "risk": "Reservoir and earlier works confound vegetation-only effects; center sample may intersect water.",
+      "prediction_status": "not_comparable: no independently documented treatment dose and matched 500m simulation footprint",
+      "reason": "missing annual scenes",
+      "records": 0,
+      "accepted_scenes": 0,
+      "data_sha256": null
+    },
+    {
+      "site": "gavia",
+      "status": "insufficient",
+      "risk": "Existing park since earlier phase, not conversion from ungreened land; UTM reference point is not a parcel.",
+      "prediction_status": "not_comparable: no independently documented treatment dose and matched 500m simulation footprint",
+      "reason": "missing annual scenes",
+      "records": 0,
+      "accepted_scenes": 0,
+      "data_sha256": null
+    }
+  ]
+}

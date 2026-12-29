@@ -1,0 +1,375 @@
+{
+  "site": "westside",
+  "crs": "EPSG:32616",
+  "west": 735822.9852473835,
+  "north": 3742392.456120732,
+  "cell_m": 150,
+  "grid_n": 21,
+  "bbox": [
+    -84.4536147604017,
+    33.76635464933918,
+    -84.41877964534575,
+    33.79544335264489
+  ],
+  "catalog": "https://planetarycomputer.microsoft.com/api/stac/v1",
+  "attempts": [
+    {
+      "year": 2015,
+      "scene": "LC08_L2SP_019036_20150626_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2015,
+      "scene": "LC08_L2SP_019036_20150728_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2015,
+      "scene": "LC08_L2SP_019037_20150712_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2015,
+      "scene": "LC08_L2SP_019037_20150728_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2015,
+      "scene": "LC08_L2SP_019036_20150813_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2015,
+      "status": "no_eligible_scene"
+    },
+    {
+      "year": 2016,
+      "scene": "LC08_L2SP_019037_20160714_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2016,
+      "scene": "LC08_L2SP_019037_20160612_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2016,
+      "scene": "LC08_L2SP_019036_20160831_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2016,
+      "scene": "LC08_L2SP_019036_20160714_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2016,
+      "scene": "LC08_L2SP_019036_20160612_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2016,
+      "status": "no_eligible_scene"
+    },
+    {
+      "year": 2023,
+      "scene": "LC09_L2SP_019037_20230827_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2023,
+      "scene": "LC08_L2SP_019036_20230819_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2023,
+      "scene": "LC08_L2SP_019037_20230819_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2023,
+      "scene": "LC09_L2SP_019037_20230726_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2023,
+      "scene": "LC09_L2SP_019036_20230726_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2023,
+      "status": "no_eligible_scene"
+    },
+    {
+      "year": 2024,
+      "scene": "LC09_L2SP_019036_20240626_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2024,
+      "scene": "LC09_L2SP_019037_20240626_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2024,
+      "scene": "LC09_L2SP_019036_20240829_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2024,
+      "scene": "LC09_L2SP_019037_20240813_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2024,
+      "scene": "LC09_L2SP_019036_20240712_02_T1",
+      "status": "thermal_qa_reject"
+    },
+    {
+      "year": 2024,
+      "status": "no_eligible_scene"
+    },
+    {
+      "year": 2015,
+      "scene": "LC08_L2SP_019036_20150610_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2015,
+      "scene": "LC08_L2SP_019037_20150813_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2015,
+      "scene": "LC08_L2SP_019037_20150626_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2015,
+      "scene": "LC08_L2SP_019036_20150712_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2015,
+      "scene": "LC08_L2SP_019037_20150610_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2015,
+      "scene": "LC08_L2SP_019036_20150829_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2015,
+      "status": "no_eligible_scene"
+    },
+    {
+      "year": 2016,
+      "scene": "LC08_L2SP_019037_20160815_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2016,
+      "scene": "LC08_L2SP_019037_20160831_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2016,
+      "scene": "LC08_L2SP_019037_20160628_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2016,
+      "scene": "LC08_L2SP_019036_20160815_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2016,
+      "scene": "LC08_L2SP_019037_20160730_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2016,
+      "scene": "LC08_L2SP_019036_20160730_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2016,
+      "status": "no_eligible_scene"
+    },
+    {
+      "year": 2023,
+      "scene": "LC09_L2SP_019037_20230608_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2023,
+      "scene": "LC08_L2SP_019036_20230718_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2023,
+      "scene": "LC09_L2SP_019036_20230608_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2023,
+      "scene": "LC08_L2SP_019036_20230616_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2023,
+      "scene": "LC08_L2SP_019037_20230718_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2023,
+      "scene": "LC09_L2SP_019036_20230827_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2023,
+      "scene": "LC08_L2SP_019037_20230702_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2023,
+      "scene": "LC09_L2SP_019036_20230710_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2023,
+      "scene": "LC08_L2SP_019037_20230803_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2023,
+      "scene": "LC09_L2SP_019037_20230624_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2023,
+      "status": "no_eligible_scene"
+    },
+    {
+      "year": 2024,
+      "scene": "LC09_L2SP_019037_20240712_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2024,
+      "scene": "LC09_L2SP_019037_20240829_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2024,
+      "scene": "LC09_L2SP_019036_20240813_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2024,
+      "scene": "LC08_L2SP_019036_20240805_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2024,
+      "scene": "LC09_L2SP_019036_20240610_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2024,
+      "scene": "LC08_L2SP_019037_20240821_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2024,
+      "scene": "LC08_L2SP_019036_20240821_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2024,
+      "scene": "LC08_L2SP_019036_20240704_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2024,
+      "scene": "LC09_L2SP_019036_20240728_02_T2",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2024,
+      "scene": "LC08_L2SP_019037_20240618_02_T1",
+      "status": "thermal_qa_reject",
+      "core_coverage": 0.0,
+      "valid_cells": 0
+    },
+    {
+      "year": 2024,
+      "status": "no_eligible_scene"
+    }
+  ],
+  "records": 0,
+  "sha256": null
+}

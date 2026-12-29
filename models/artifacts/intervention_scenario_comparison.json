@@ -1,0 +1,69 @@
+{
+  "status": "not_validation",
+  "spatial_support_m": 500,
+  "measured_sample_m": 150,
+  "limitation": "Synthetic features and undocumented real treatment dose; no quantitative error, calibration or causal claim.",
+  "model_sha256": "7fc84434c099fe6fb6f4be95dd2526a0f0f42c1c9288cd52ba7eed68d0430381",
+  "scaler_sha256": "653851315dca1caa1455083f7b07980b32522affc078de8e3c36525f309259d3",
+  "feature_names_sha256": "541423e6f0c7948b67fe1ec0422cce645e882bb08f86e3209389e156c51e405a",
+  "results": [
+    {
+      "site": "baansera",
+      "status": "illustrative_only",
+      "grid_id": "cell_6163",
+      "centroid_distance_m": 203.16029570645975,
+      "baseline_synthetic_lst_c": 46.31757736206055,
+      "scenario": "tree_cover",
+      "dose_sweep": [
+        {
+          "intensity": 0.25,
+          "predicted_delta_c": -1.4054222106933594
+        },
+        {
+          "intensity": 0.5,
+          "predicted_delta_c": -3.427227020263672
+        },
+        {
+          "intensity": 1.0,
+          "predicted_delta_c": -4.822662353515625
+        }
+      ],
+      "feature_data_sha256": "ab5a67ac79144193e5f2c4ed176333d1e11c65b56de309fa8823c21a6cfeebd0"
+    },
+    {
+      "site": "bopal",
+      "status": "illustrative_only",
+      "grid_id": "cell_0065",
+      "centroid_distance_m": 143.8416468528937,
+      "baseline_synthetic_lst_c": 44.01836013793945,
+      "scenario": "tree_cover",
+      "dose_sweep": [
+        {
+          "intensity": 0.25,
+          "predicted_delta_c": -1.345977783203125
+        },
+        {
+          "intensity": 0.5,
+          "predicted_delta_c": -2.5694541931152344
+        },
+        {
+          "intensity": 1.0,
+          "predicted_delta_c": -4.633876800537109
+        }
+      ],
+      "feature_data_sha256": "c3bd025a51cb1f3772c04c3186f0c70dd3312770e4518922327917445f76c64d"
+    },
+    {
+      "site": "scissortail",
+      "status": "outside_synthetic_model_coverage"
+    },
+    {
+      "site": "westside",
+      "status": "outside_synthetic_model_coverage"
+    },
+    {
+      "site": "gavia",
+      "status": "outside_synthetic_model_coverage"
+    }
+  ]
+}
