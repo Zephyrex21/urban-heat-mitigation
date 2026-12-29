@@ -160,6 +160,20 @@ The interactive Evidence Lab presents source scene dates, coverage, errors, hist
 
 Run `python -m unittest discover -s tests -v`, `python -m models.validate_observed --verify` and `node --test frontend/tests/*.test.js`. CI also builds the frontend. Both the archived benchmark and observed supervised replay verify the source data identities and computed report against the committed artifacts. Run `OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python -m models.train_observed --data data/research/pilot --verify models/artifacts/observed_supervised.json` in the pinned research environment. Replay the expanded snapshot using `--data data/research/expanded --verify models/artifacts/observed_supervised_expanded.json` instead.
 
+### Research branch provenance
+
+The following experimental branch tips have been consolidated into the release history while retaining the newer, tested implementation on `main`. Their original commits remain available for reproducibility.
+
+| Research branch | Original tip | Disposition |
+| --- | --- | --- |
+| Observed pilot | [`ba3c9ff`](https://github.com/Zephyrex21/urban-heat-mitigation/commit/ba3c9fffdabebce8fdd88f419580ced462cf4570) | Merged in PR #1 |
+| Observed expansion | [`5376c94`](https://github.com/Zephyrex21/urban-heat-mitigation/commit/5376c94552dc308ba4f7a7918ade7fe6d1adb90c) | All three changed files identical to V2.4 |
+| Intervention evidence | [`42b48db`](https://github.com/Zephyrex21/urban-heat-mitigation/commit/42b48db09524c45fa16848644aef4fbf7a1f8b76) | Superseded by expanded acquisition and verified archive replay |
+| Intervention expansion | [`eba3dc7`](https://github.com/Zephyrex21/urban-heat-mitigation/commit/eba3dc7088b7ac39363302dce09462308e82e94f) | Acquisition and workflow retained; stronger validation and results on main |
+| Field mitigation benchmark | [`5df952d`](https://github.com/Zephyrex21/urban-heat-mitigation/commit/5df952d2d842e19d809947f0c60e17356c6e1fa1) | Experimental workbook downloader failed; retained as historical provenance only. Published table snapshots and replay replace it. |
+
+This consolidation does not change the scientific results, datasets, production application or CI checks.
+
 ## Run Locally
 
 The repository includes processed data and trained model artifacts required to run the application locally.
