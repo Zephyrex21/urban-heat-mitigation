@@ -1,0 +1,58 @@
+name: Observed satellite research
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/observed-pilot]
+    paths: [pipeline/acquire_observed.py, pipeline/observed_quality.py, models/train_observed.py, .github/workflows/observed-research.yml]
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        city: [new_delhi, ahmedabad, bengaluru, hyderabad, kolkata, pune]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas rasterio shapely pystac-client planetary-computer
+      - run: python -m pipeline.acquire_observed --city "${{ matrix.city }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: observed-${{ matrix.city }}
+          path: research-data/
+          if-no-files-found: warn
+          retention-days: 30
+  train:
+    needs: acquire
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy scikit-learn==1.7.2 joblib
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: observed-*
+          path: research-data/
+          merge-multiple: true
+      - run: python -m models.train_observed
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: supervised-observed-results
+          path: research-results/
+          if-no-files-found: warn
+          retention-days: 30
