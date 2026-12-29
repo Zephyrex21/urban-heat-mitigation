@@ -39,28 +39,41 @@ def summarize(bands):
         return np.divide(np.nansum(v,axis=2),n,out=np.full(n.shape,np.nan),where=n>0)
     return {"coverage":coverage,"lst_c":mean(t),"ndvi":mean(ndvi),"ndbi":mean(ndbi),"mndwi":mean(mndwi)}
 
-def acquire(catalog,site,out):
+def acquire(catalog,site,out,resume=None,max_candidates=5):
     from shapely.geometry import shape, box
     crs,west,north,bbox,origin=site_grid(site)
     aoi=box(*bbox)
     ix,iy=np.meshgrid(np.arange(N),np.arange(N))
     rows=[]; attempts=[]
+    if resume:
+        old=json.loads((resume/f"{site['id']}.json").read_text())
+        if old["site"]!=site["id"] or old["grid_n"]!=N or old["cell_m"]!=CELL or old["bbox"]!=list(bbox):
+            raise ValueError("Resume grid mismatch")
+        prior=resume/f"{site['id']}.csv"
+        if old["records"]:
+            if hashlib.sha256(prior.read_bytes()).hexdigest()!=old["sha256"]:
+                raise ValueError("Resume checksum mismatch")
+            rows.append(pd.read_csv(prior))
+        attempts=list(old["attempts"])
     for phase in ("pre","post"):
         for year in site[phase]:
+            if any(a["year"]==year and a["status"]=="accepted" for a in attempts):continue
             period=f"{year}-{site['months'][0]}/{year}-{site['months'][1]}"
             try:
                 items=list(catalog.search(collections=["landsat-c2-l2"],bbox=bbox,datetime=period,
                     query={"eo:cloud_cover":{"lt":80},"platform":{"in":["landsat-8","landsat-9"]}}).items())
                 items=[i for i in items if "_L2SP_" in i.id and all(k in i.assets for k in BANDS)
                        and shape(i.geometry).intersection(aoi).area/aoi.area>=.95]
-                items=sorted(items,key=lambda i:(i.properties.get("eo:cloud_cover",100),i.id))[:5]
+                items=sorted(items,key=lambda i:(i.properties.get("eo:cloud_cover",100),i.id))[:max_candidates]
+                rejected={a.get("scene") for a in attempts if a["year"]==year and a["status"] in ("thermal_qa_reject","joint_qa_reject")}
+                items=[i for i in items if i.id not in rejected]
                 for item in items:
                     try:
                         bands=[read_aligned(item,k,crs,west,north,N*5,PIX,origin) for k in BANDS[:5]]
                         mask,_,_=quality_mask(*bands,[])
                         cov=aggregate(mask,5).mean(axis=2)
                         if cov[N//2,N//2]<MIN_VALID_FRACTION or (cov>=MIN_VALID_FRACTION).sum()<40:
-                            attempts.append({"year":year,"scene":item.id,"status":"thermal_qa_reject"});continue
+                            attempts.append({"year":year,"scene":item.id,"status":"thermal_qa_reject","core_coverage":float(cov[N//2,N//2]),"valid_cells":int((cov>=MIN_VALID_FRACTION).sum())});continue
                         bands.extend(read_aligned(item,k,crs,west,north,N*5,PIX,origin) for k in BANDS[5:])
                         values=summarize(bands)
                         good=values["coverage"]>=MIN_VALID_FRACTION
@@ -91,8 +104,9 @@ def acquire(catalog,site,out):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--site",required=True);p.add_argument("--out",type=Path,default=Path("intervention-data"))
+    p.add_argument("--resume",type=Path);p.add_argument("--max-candidates",type=int,choices=range(5,16),default=5)
     args=p.parse_args();args.out.mkdir(parents=True,exist_ok=True)
     import pystac_client
     site=next(s for s in json.loads(REGISTRY.read_text()) if s["id"]==args.site)
-    acquire(pystac_client.Client.open(STAC),site,args.out)
+    acquire(pystac_client.Client.open(STAC),site,args.out,args.resume,args.max_candidates)
 if __name__=="__main__":main()

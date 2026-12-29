@@ -1,0 +1,38 @@
+name: Expand missing public intervention imagery
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/intervention-expansion]
+    paths: [.github/workflows/intervention-expansion.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        site: [baansera,scissortail,westside,gavia]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: intervention-${{ matrix.site }}
+          path: prior/
+          run-id: '52507157401'
+          github-token: ${{ github.token }}
+      - run: pip install numpy pandas rasterio shapely pystac-client planetary-computer
+      - run: python -m pipeline.acquire_interventions --site "${{ matrix.site }}" --resume prior --max-candidates 15
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: intervention-expanded-${{ matrix.site }}
+          path: intervention-data/
+          if-no-files-found: warn
+          retention-days: 30
