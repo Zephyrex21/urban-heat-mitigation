@@ -1,0 +1,1 @@
+.cell-canvas-wrap{position:absolute;inset:0;background:var(--bg-primary);overflow:hidden}.cell-canvas-wrap canvas{width:100%;height:100%;display:block;cursor:crosshair}.canvas-fallback-note{position:absolute;right:10px;top:10px;font-size:10px;color:var(--text-secondary);background:var(--panel-bg-solid);padding:5px 8px;border-radius:6px;pointer-events:none}

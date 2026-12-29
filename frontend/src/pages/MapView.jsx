@@ -11,6 +11,7 @@ import ServerWakingNotice from '../components/ServerWakingNotice';
 import ValidationBadge from '../components/ValidationBadge';
 import { thermalColor, residualColor, formatNumber } from '../analysis';
 import './MapView.css';
+import CellCanvas,{supportsWebGL} from '../components/CellCanvas';
 
 const STYLES = {dark:'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',light:'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json'};
 const TIERS = {critical:[187,36,58],high:[239,108,47],moderate:[245,185,79],normal:[100,168,146],cool:[53,111,192]};
@@ -21,6 +22,7 @@ const get = async (path, signal) => {
 
 export default function MapView({ city, cityInfo }) {
   const {theme}=useTheme();
+  const [webgl]=useState(supportsWebGL);
   const [data,setData]=useState(null),[evidence,setEvidence]=useState(null),[mode,setMode]=useState('synthetic');
   const [loading,setLoading]=useState(true),[error,setError]=useState(''),[attempt,setAttempt]=useState(0);
   const [selected,setSelected]=useState(null),[showLstInfo,setShowLstInfo]=useState(false),[observing,setObserving]=useState(false);
@@ -65,10 +67,10 @@ export default function MapView({ city, cityInfo }) {
       <section className="heat-map-panel glass-panel" aria-label="Interactive heat map">
         <div className="map-toolbar"><div className="layer-switch" aria-label="Map layer">{MODES.map(([id,label])=><button key={id} aria-pressed={mode===id} disabled={['observed','residual'].includes(id)&&!obsAvailable} onClick={()=>choose(id)}>{label}</button>)}</div><button className="map-action" title="Reset map" aria-label="Reset map" onClick={()=>setCamera(initial)}><RotateCcw size={16}/></button></div>
         <div className="map-canvas">
-          <DeckGL viewState={camera} onViewStateChange={({viewState})=>setCamera(viewState)} controller layers={layers}
+          {webgl?<DeckGL viewState={camera} onViewStateChange={({viewState})=>setCamera(viewState)} controller layers={layers}
             getTooltip={({object})=>object?{text:`${object.properties.grid_id}\nSynthetic: ${formatNumber(object.properties.lst_mean)}°C${object.properties.lst_satellite_c!=null?`\nLandsat: ${formatNumber(object.properties.lst_satellite_c)}°C`:''}`}:null}>
             <Map mapStyle={STYLES[theme]}/>
-          </DeckGL>
+          </DeckGL>:<CellCanvas data={mapData} opacity={opacity} onCell={setSelected} color={p=>mode==='tier'?(TIERS[p.tier]||[128,128,128]):mode==='residual'?residualColor(p.residual_c):thermalColor(mode==='observed'?p.lst_satellite_c:p.lst_mean)}/>}
           {(loading|| (needEvidence&&observing&&!evidence))&&<div className="loading-overlay"><ServerWakingNotice compact/></div>}
           {error&&<div className="loading-overlay"><p>{error}</p><button className="map-action" onClick={()=>{setLoading(true);setError('');setAttempt(a=>a+1)}}>Retry</button></div>}
           {needEvidence&&obsError&&<div className="loading-overlay"><p>Satellite cells could not be loaded: {obsError}</p><button className="map-action" onClick={()=>{setObserving(true);setObsError('');setEvidenceAttempt(a=>a+1)}}>Retry</button></div>}

@@ -8,6 +8,7 @@ import { API_BASE } from '../api';
 import { useTheme } from '../ThemeContext';
 import LstExplainerModal from '../components/LstExplainerModal';
 import './ScenarioView.css';
+import CellCanvas,{supportsWebGL} from '../components/CellCanvas';
 import { mergeSimulation, thermalColor, residualColor } from '../analysis';
 
 const MAP_STYLE_DARK = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
@@ -27,6 +28,7 @@ const EMPTY_INTENSITIES = {
 
 export default function ScenarioView({ city, cityInfo }) {
   const { theme } = useTheme();
+  const [webgl]=useState(supportsWebGL);
   const [showLstInfo, setShowLstInfo] = useState(false);
   const [gridData, setGridData] = useState(null);
   const [presets, setPresets] = useState([]);
@@ -140,11 +142,12 @@ export default function ScenarioView({ city, cityInfo }) {
 
   const beforeGrid=useMemo(()=>mergeSimulation(gridData,simulationResult,'before'),[gridData,simulationResult]);
   const afterGrid=useMemo(()=>mergeSimulation(gridData,simulationResult,'after'),[gridData,simulationResult]);
+  const selectCell=p=>{if(targetMode==='selected'&&!isSimulating){const id=p.grid_id;setTargetIds(ids=>ids.includes(id)?ids.filter(x=>x!==id):[...ids,id]);setSimulationResult(null)}};
   const beforeLayer=new GeoJsonLayer({id:'before-layer',data:beforeGrid,pickable:true,stroked:true,filled:true,
     getFillColor:d=>thermalColor(d.properties.lst_mean),opacity:.8,
     getLineColor:d=>targetIds.includes(d.properties.grid_id)?[20,150,240,255]:[40,40,40,40],
     lineWidthMinPixels:1,updateTriggers:{getLineColor:targetIds},
-    onClick:info=>{if(info.object&&targetMode==='selected'&&!isSimulating){const id=info.object.properties.grid_id;setTargetIds(ids=>ids.includes(id)?ids.filter(x=>x!==id):[...ids,id]);setSimulationResult(null)}}
+    onClick:info=>{if(info.object)selectCell(info.object.properties)}
   });
   const afterLayer=new GeoJsonLayer({id:'after-layer',data:afterGrid,pickable:true,stroked:false,filled:true,opacity:.8,
     getFillColor:d=>difference&&simulationResult?residualColor(d.properties.delta_t):thermalColor(d.properties.lst_mean),
@@ -235,15 +238,15 @@ export default function ScenarioView({ city, cityInfo }) {
                   <Info size={12} />
                 </button>
               </div>
-              <DeckGL key={`before-${city}`} viewState={camera} onViewStateChange={({viewState})=>setCamera(viewState)} getTooltip={tooltip} controller={true} layers={[beforeLayer]}>
+              {webgl?<DeckGL key={`before-${city}`} viewState={camera} onViewStateChange={({viewState})=>setCamera(viewState)} getTooltip={tooltip} controller={true} layers={[beforeLayer]}>
                 <Map mapStyle={theme === 'light' ? MAP_STYLE_LIGHT : MAP_STYLE_DARK} />
-              </DeckGL>
+              </DeckGL>:<CellCanvas data={beforeGrid} color={p=>thermalColor(p.lst_mean)} onCell={selectCell} highlightIds={targetIds}/>}
             </div>
             <div className="map-half">
               <div className="map-label">{simulationResult?(difference?'Change: after − before':'Model after'):'Await simulation'}</div>
-              <DeckGL key={`after-${city}`} viewState={camera} onViewStateChange={({viewState})=>setCamera(viewState)} getTooltip={tooltip} controller={true} layers={[afterLayer]}>
+              {webgl?<DeckGL key={`after-${city}`} viewState={camera} onViewStateChange={({viewState})=>setCamera(viewState)} getTooltip={tooltip} controller={true} layers={[afterLayer]}>
                 <Map mapStyle={theme === 'light' ? MAP_STYLE_LIGHT : MAP_STYLE_DARK} />
-              </DeckGL>
+              </DeckGL>:<CellCanvas data={afterGrid} color={p=>difference&&simulationResult?residualColor(p.delta_t):thermalColor(p.lst_mean)}/>}
             </div>
           </div>
 
