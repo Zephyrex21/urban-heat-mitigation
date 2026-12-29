@@ -1,0 +1,37 @@
+name: Public measured mitigation source data
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/field-mitigation-benchmark]
+    paths: [.github/workflows/mitigation-field-data.yml]
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Acquire research source data
+        run: |
+          mkdir -p field-source
+          curl -fLsS --retry 2 --max-time 90 'https://static-content.springer-cdn.net/esm/art%3A10.1038%2Fs41467-023-36972-5/MediaObjects/41467_2023_36972_MOESM2_ESM.xlsx' -o field-source/phoenix.xlsx || true
+          if ! unzip -t field-source/phoenix.xlsx >/dev/null 2>&1; then
+            curl -fLsS --retry 2 --max-time 90 'https://www.ebi.ac.uk/europepmc/webservices/rest/MED/36928319/supplementaryFiles' -o /tmp/phoenix.zip || true
+            if unzip -t /tmp/phoenix.zip >/dev/null 2>&1; then
+              unzip -p /tmp/phoenix.zip '*MOESM2_ESM.xlsx' > field-source/phoenix.xlsx
+            fi
+          fi
+          if ! unzip -t field-source/phoenix.xlsx >/dev/null 2>&1; then
+            curl -fLsS --max-time 90 'https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10020537/supplementaryFiles' -o /tmp/phoenix-pmc.zip
+            unzip -p /tmp/phoenix-pmc.zip '*MOESM2_ESM.xlsx' > field-source/phoenix.xlsx
+          fi
+          unzip -t field-source/phoenix.xlsx >/dev/null
+          sha256sum field-source/phoenix.xlsx
+          curl -fLsS --max-time 40 'https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/VDKR2P' -o field-source/covina_metadata.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-field-sources
+          path: field-source/
+          retention-days: 30
