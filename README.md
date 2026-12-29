@@ -26,7 +26,7 @@ Urban Heat Mitigation combines geospatial data, machine learning, explainability
 
 A shared **XGBoost model** analyzes grid-level heat drivers, **SHAP** explains model predictions, and a scenario engine simulates cooling interventions such as increased tree cover and reflective roofs.
 
-**Current status:** V2.1 — evidence-first research prototype with reproducible observed-data benchmarks.
+**Current status:** V2.2 — evidence-first research prototype with a reproducible multi-date real-data research protocol and separate synthetic scenario engine.
 
 ## Architecture
 
@@ -95,6 +95,12 @@ python -m models.validate_observed --verify
 ```
 
 **Limits:** archived single scenes have not been reprocessed for pixel-level QA, and nearby same-scene measurements support the interpolation task. The transfer result predicts city means, not unseen-city cells. Neither task establishes temporal forecasting accuracy, real-world XGBoost accuracy, or actual intervention effectiveness.
+
+### Multi-date real-data research (V2.2)
+
+A separate [research pipeline](docs/OBSERVED_RESEARCH.md) acquires actual USGS Landsat 8/9 L2SP temperatures, optical indices and ESA WorldCover 2021 land-cover fractions across six pilot cities and two years, enforcing per-pixel QA and per-cell coverage. Fixed supervised models compare season-average, geography, land-cover and optical features with held-out year and joint city/year splits. The [research workflow](https://github.com/Zephyrex21/urban-heat-mitigation/actions/workflows/observed-research.yml) saves extracted data, provenance and evaluated model artifacts. No supervised scores are shown until a verified execution produces them.
+
+Independent mitigation validation uses externally measured treated/control sites and a matched difference-in-differences protocol. The [input template](data/research/intervention_evidence_template.csv) is empty pending documented intervention evidence. The synthetic scenario estimates remain hypotheses, not verified cooling impacts.
 
 ### Evidence Lab — original synthetic comparison
 

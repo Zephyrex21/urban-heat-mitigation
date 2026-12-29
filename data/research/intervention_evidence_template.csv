@@ -1,0 +1,1 @@
+project_id,treated_site_id,control_site_id,intervention,source_url,pre1_date,pre2_date,intervention_date,post_date,treated_pre1_c,treated_pre2_c,treated_post_c,control_pre1_c,control_pre2_c,control_post_c,predicted_delta_c,outcome_type,independent_of_training,matched_acquisition

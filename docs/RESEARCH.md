@@ -55,3 +55,7 @@ python -m models.validate_observed --verify
 ```
 
 CI runs this replay using the repository's original observation files. It checks exact source blob and normalized observation digests and all counts, folds and metrics (floating-point tolerance for numeric values). A new data acquisition run must regenerate the report and explicitly disclose changed inputs; do not overwrite the reference just to make CI green. The code uses fixed, transparent interpolation parameters rather than tuning on held-out observations. Further credibility requires multiple dates, QA masks, co-registered observed land-cover and meteorology, a real supervised cell-level model and held-out city/date test cohorts.
+
+## V2.2: multi-date research and independent intervention protocol
+
+See [Observed-data supervised research](OBSERVED_RESEARCH.md) for the QA-masked Landsat/WorldCover acquisition, fixed city/year testing, artifact status and matched independent intervention validation. The previous benchmark remains separate; a pipeline implementation is not itself a measured result.
