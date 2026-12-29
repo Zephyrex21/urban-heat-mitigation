@@ -98,7 +98,14 @@ python -m models.validate_observed --verify
 
 ### Multi-date real-data research (V2.2)
 
-A separate [research pipeline](docs/OBSERVED_RESEARCH.md) acquires actual USGS Landsat 8/9 L2SP temperatures, optical indices and ESA WorldCover 2021 land-cover fractions across six pilot cities and two years, enforcing per-pixel QA and per-cell coverage. Fixed supervised models compare season-average, geography, land-cover and optical features with held-out year and joint city/year splits. The [research workflow](https://github.com/Zephyrex21/urban-heat-mitigation/actions/workflows/observed-research.yml) saves extracted data, provenance and evaluated model artifacts. No supervised scores are shown until a verified execution produces them.
+A separate [research pipeline](docs/OBSERVED_RESEARCH.md) acquires actual USGS Landsat 8/9 L2SP temperatures, optical indices and ESA WorldCover 2021 land-cover fractions across six pilot cities and two years, enforcing per-pixel QA and per-cell coverage. Fixed supervised models compare season-average, geography, land-cover and optical features with held-out year and joint city/year splits. The [research workflow](https://github.com/Zephyrex21/urban-heat-mitigation/actions/workflows/observed-research.yml) saves extracted data, provenance and evaluated model artifacts. The first executed pilot obtained **18,420 quality-screened cell-date observations, 16 city-scenes and six cities**. Five cities and 7,135 cell-date records were eligible for held-out-year evaluation. Actual results below use 2024 training and 2025 testing; they are not synthetic model scores.
+
+| Held-out 2025 task | Seasonal baseline RMSE | Geographic + WorldCover | Full optical model RMSE |
+| --- | ---: | ---: | ---: |
+| Known cities | 8.247 °C | **3.224 °C** | 3.258 °C |
+| Completely unseen cities | 9.775 °C | 8.443 °C | **7.991 °C** |
+
+The full model reduces pooled RMSE 60.5% and 18.2% respectively relative to the seasonal baseline. Unseen-city error is still substantial; monsoon test observations were absent, and winter/post-monsoon testing is concentrated in Kolkata. No year-round generalization or causal cooling claim is made. See the [actual workflow run](https://github.com/Zephyrex21/urban-heat-mitigation/actions/runs/52472227523), [report](models/artifacts/observed_supervised.json), and [compressed extracted inputs](data/research/pilot).
 
 Independent mitigation validation uses externally measured treated/control sites and a matched difference-in-differences protocol. The [input template](data/research/intervention_evidence_template.csv) is empty pending documented intervention evidence. The synthetic scenario estimates remain hypotheses, not verified cooling impacts.
 
@@ -128,7 +135,7 @@ The interactive Evidence Lab presents source scene dates, coverage, errors, hist
 
 ## Quality checks
 
-Run `python -m unittest discover -s tests -v`, `python -m models.validate_observed --verify` and `node --test frontend/tests/*.test.js`. CI also builds the frontend. The observed benchmark replay verifies the source data identities and complete report against the committed artifact.
+Run `python -m unittest discover -s tests -v`, `python -m models.validate_observed --verify` and `node --test frontend/tests/*.test.js`. CI also builds the frontend. Both the archived benchmark and observed supervised replay verify the source data identities and computed report against the committed artifacts. Run `OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python -m models.train_observed --data data/research/pilot --verify models/artifacts/observed_supervised.json` in the pinned research environment.
 
 ## Run Locally
 

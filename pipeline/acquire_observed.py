@@ -7,7 +7,7 @@ from datetime import date
 import numpy as np
 import pandas as pd
 from pipeline.config import CITIES, utm_epsg_for
-from pipeline.observed_quality import cell_features, cover_features, MIN_VALID_FRACTION
+from pipeline.observed_quality import cell_features, cover_features, quality_mask, aggregate, MIN_VALID_FRACTION
 
 STAC = "https://planetarycomputer.microsoft.com/api/stac/v1"
 CITIES_PILOT = ["new_delhi","ahmedabad","bengaluru","hyderabad","kolkata","pune"]
@@ -50,7 +50,7 @@ def read_aligned(item,key,crs,west,north,size,pixel_m,from_origin):
                            resampling=Resampling.nearest) as vrt:
                 return vrt.read(1,masked=True).filled(np.nan).astype(float)
 
-def fetch_city(catalog,city,out):
+def fetch_city(catalog,city,out,resume=None,max_candidates=3):
     crs,west,north,bbox,origin=grid(city)
     from shapely.geometry import shape, box
     aoi=box(*bbox)
@@ -75,19 +75,45 @@ def fetch_city(catalog,city,out):
     lon,lat=transform(crs,"EPSG:4326",(west+(ix.ravel()+.5)*CELL_M).tolist(),
                       (north-(iy.ravel()+.5)*CELL_M).tolist())
     rows=[];log=[]
+    if resume:
+        import gzip
+        meta_path=resume/f"{city}.json"
+        if meta_path.exists():
+            old=json.loads(meta_path.read_text())
+            if old["worldcover_ids"]!=cover_ids or old["grid_cells"]!=GRID_N**2 or old["cell_m"]!=CELL_M:
+                raise ValueError("Prior land-cover/grid provenance mismatch")
+            if old["records"]:
+                raw_path=resume/f"{city}.csv"
+                raw=raw_path.read_bytes() if raw_path.exists() else gzip.decompress((resume/f"{city}.csv.gz").read_bytes())
+                if hashlib.sha256(raw).hexdigest()!=old["sha256"]:raise ValueError("Prior extraction checksum mismatch")
+                import io
+                rows.append(pd.read_csv(io.BytesIO(raw)))
+            log.extend(old["scene_attempts"])
     for year in YEARS:
         for season in SEASONS:
             period=dates(year,season)
+            if any(x.get("period")==period and x.get("status")=="accepted" for x in log):continue
             try:
                 candidates=list(catalog.search(collections=["landsat-c2-l2"],bbox=bbox,datetime=period,
                     query={"eo:cloud_cover":{"lt":80},"platform":{"in":["landsat-8","landsat-9"]}}).items())
                 candidates=[i for i in candidates if all(k in i.assets for k in BANDS)
                             and "_L2SP_" in i.id and overlap(i)>=.95]
-                candidates=sorted(candidates,key=lambda i:(i.properties.get("eo:cloud_cover",100),i.id))[:3]
+                candidates=sorted(candidates,key=lambda i:(i.properties.get("eo:cloud_cover",100),i.id))[:max_candidates]
+                rejected={x.get("scene_id") for x in log if x.get("period")==period and x.get("status")=="insufficient_cells"}
+                candidates=[i for i in candidates if i.id not in rejected]
                 selected=False
                 for item in candidates:
                     try:
-                        bands=[read_aligned(item,k,crs,west,north,GRID_N*10,30,origin) for k in BANDS]
+                        bands=[read_aligned(item,k,crs,west,north,GRID_N*10,30,origin) for k in BANDS[:5]]
+                        thermal_valid,_,_=quality_mask(*bands,[])
+                        thermal_coverage=aggregate(thermal_valid).mean(axis=2)
+                        potential=int(((thermal_coverage>=MIN_VALID_FRACTION)&(cover_data["cover_fraction"]>=.95)).sum())
+                        if potential<100:
+                            log.append({"period":period,"scene_id":item.id,"date":item.datetime.isoformat(),
+                                "status":"insufficient_cells","valid_cells_upper_bound":potential,"stage":"thermal_qa",
+                                "cloud_cover_pct":item.properties.get("eo:cloud_cover")})
+                            continue
+                        bands.extend(read_aligned(item,k,crs,west,north,GRID_N*10,30,origin) for k in BANDS[5:])
                         values=cell_features(*bands)
                         valid=(values["valid_fraction"]>=MIN_VALID_FRACTION)&(cover_data["cover_fraction"]>=.95)
                         n=int(valid.sum())
@@ -121,8 +147,10 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--city",choices=CITIES_PILOT,required=True)
     parser.add_argument("--out",type=Path,default=Path("research-data"))
+    parser.add_argument("--resume",type=Path)
+    parser.add_argument("--max-candidates",type=int,choices=range(3,11),default=3)
     args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True)
     import pystac_client
     catalog=pystac_client.Client.open(STAC)
-    fetch_city(catalog,args.city,args.out)
+    fetch_city(catalog,args.city,args.out,args.resume,args.max_candidates)
 if __name__=="__main__":main()

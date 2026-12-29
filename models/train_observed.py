@@ -1,10 +1,9 @@
 """Supervised cell LST learning on matched QA-screened real observations only."""
-import argparse, hashlib, json
+import argparse, hashlib, json, gzip, io
 from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
-from sklearn.dummy import DummyRegressor
 from models.validate_observed import metrics
 
 GEO = ["latitude","longitude","day_sin","day_cos"]
@@ -21,8 +20,9 @@ def load(directory):
         manifests.append(meta)
         if not meta["records"]:continue
         csv=directory/f"{meta['city']}.csv"
-        if hashlib.sha256(csv.read_bytes()).hexdigest()!=meta["sha256"]:raise ValueError(f"Source hash mismatch: {csv}")
-        df=pd.read_csv(csv)
+        raw=csv.read_bytes() if csv.exists() else gzip.decompress((directory/f"{meta['city']}.csv.gz").read_bytes())
+        if hashlib.sha256(raw).hexdigest()!=meta["sha256"]:raise ValueError(f"Source hash mismatch: {csv}")
+        df=pd.read_csv(io.BytesIO(raw))
         if len(df)!=meta["records"] or not REQUIRED.issubset(df.columns):raise ValueError("Invalid source rows/schema")
         if set(df.city)!={meta["city"]}:raise ValueError("City mismatch")
         accepted={x["scene_id"] for x in meta["scene_attempts"] if x["status"]=="accepted"}
@@ -43,7 +43,7 @@ def prepare(df):
     df["day_sin"]=np.sin(angle);df["day_cos"]=np.cos(angle)
     return df
 
-def cohorts(df):
+def cohorts(df, min_seasons=3):
     """Whole future year validation, separately with test city absent from train."""
     cities=sorted(df.city.unique())
     train_year=int(df.year.min());test_year=int(df.year.max())
@@ -52,7 +52,7 @@ def cohorts(df):
     if len(eligible)<4:raise ValueError("At least four cities with both years required")
     df=df[df.city.isin(eligible)]
     train=df[df.year==train_year];test=df[df.year==test_year]
-    if train.season.nunique()<3 or test.season.nunique()<3:raise ValueError("At least three seasons in each year required")
+    if train.season.nunique()<min_seasons or test.season.nunique()<min_seasons:raise ValueError(f"At least {min_seasons} seasons in each year required")
     yield "future_year_seen_cities","all",train,test
     for city in eligible:
         yield "future_year_unseen_city",city,train[train.city!=city],test[test.city==city]
@@ -64,9 +64,9 @@ def baseline(train,test):
     means=train.groupby("season").lst_c.mean()
     return test.season.map(means).fillna(train.lst_c.mean()).to_numpy()
 
-def evaluate(df):
+def evaluate(df,min_seasons=3):
     results=[];pool={}
-    for protocol,city,train,test in cohorts(df):
+    for protocol,city,train,test in cohorts(df,min_seasons):
         if set(train.scene_id)&set(test.scene_id):raise AssertionError("Scene leakage")
         if protocol=="future_year_unseen_city" and set(train.city)&set(test.city):raise AssertionError("City leakage")
         y=test.lst_c.to_numpy()
@@ -80,8 +80,7 @@ def evaluate(df):
             "by_season":{season:{name:metrics(y[mask],p[mask]) for name,p in pred.items()} for season in sorted(test.season.unique())
                         for mask in [test.season.eq(season).to_numpy()]}})
         group=pool.setdefault(protocol,[])
-        for i in range(len(y)):
-            group.append((test.city.iloc[i],test.season.iloc[i],test.scene_id.iloc[i],y[i],*(pred[n][i] for n in pred)))
+        group.extend(zip(test.city,test.season,test.scene_id,y,*(pred[n] for n in pred)))
     summary={}
     for protocol,rows in pool.items():
         f=pd.DataFrame(rows,columns=["city","season","scene","y","season_mean",*FEATURES])
@@ -91,19 +90,50 @@ def evaluate(df):
             "by_season":{s:{"rows":len(g),"metrics":{n:metrics(g.y,g[n]) for n in ["season_mean",*FEATURES]}} for s,g in f.groupby("season")}}
     return {"summary":summary,"folds":results}
 
+def build_report(df,manifest,season=None):
+    import sklearn
+    acquired_rows=len(df)
+    if season:
+        df=df[df.season==season].copy()
+    min_seasons=1 if season else 3
+    result=evaluate(df,min_seasons)
+    return {"status":"evaluated","seasonal_scope":season or "multi_season",
+            "data_rows":len(df),"acquired_rows":acquired_rows,"cities":sorted(df.city.unique()),
+            "scene_count":int(df.groupby(["city","scene_id"]).ngroups),
+            "years":sorted(map(int,df.year.unique())),"source_manifest":manifest,"features":FEATURES,
+            "scope":("Pre-monsoon-only benchmark; does not establish cross-season accuracy. " if season else
+                     "Multi-season benchmark, limited to eligible observed clear scenes. ")+
+                    "Same-scene optical predictors, static WorldCover 2021, future-year holdout. Not forecasts or intervention effects.",
+            "sklearn_version":sklearn.__version__,**result}
+
+def verify(a,b,path="report"):
+    if isinstance(a,dict) and isinstance(b,dict):
+        if a.keys()!=b.keys():raise ValueError(f"Report key mismatch: {path}")
+        for k in a:verify(a[k],b[k],f"{path}.{k}")
+    elif isinstance(a,list) and isinstance(b,list):
+        if len(a)!=len(b):raise ValueError(f"Report list length mismatch: {path}")
+        for i,(x,y) in enumerate(zip(a,b)):verify(x,y,f"{path}[{i}]")
+    elif isinstance(a,(int,float)) and not isinstance(a,bool) and isinstance(b,(int,float)):
+        if isinstance(a,int) and isinstance(b,int):
+            if a!=b:raise ValueError(f"Count mismatch: {path}")
+        elif not np.isclose(a,b,rtol=1e-6,atol=1e-6):raise ValueError(f"Metric mismatch: {path}")
+    elif a!=b:raise ValueError(f"Report value mismatch: {path}")
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--data",type=Path,default=Path("research-data"));p.add_argument("--out",type=Path,default=Path("research-results"))
-    a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    p.add_argument("--season",choices=["pre_monsoon"],help="Separate restricted benchmark, not a replacement for multi-season evaluation")
+    p.add_argument("--verify",type=Path,help="Replay a previously published report without retraining final deployable weights")
+    a=p.parse_args()
     df,manifest=load(a.data)
-    report={"status":"evaluated","data_rows":len(df),"cities":sorted(df.city.unique()),"scene_count":int(df.groupby(["city","scene_id"]).ngroups),
-            "years":sorted(map(int,df.year.unique())),"source_manifest":manifest,"features":FEATURES,
-            "scope":"Same-scene optical predictors, static WorldCover 2021, future-year holdout. Not forecasts or intervention effects.",
-            **evaluate(df)}
-    import sklearn,joblib
-    report["sklearn_version"]=sklearn.__version__
-    # Final research model trained on all eligible observations only AFTER fixed holdout evaluation.
-    final=model().fit(df[FEATURES["land_cover_optical"]],df.lst_c)
+    report=build_report(df,manifest,a.season)
+    if a.verify:
+        verify(json.loads(a.verify.read_text()),report);print("Verified supervised report and source checksums");return
+    a.out.mkdir(parents=True,exist_ok=True)
+    import joblib
+    final_rows=df[df.season==a.season] if a.season else df
+    # Final research model trained on acquired observations only AFTER fixed holdout evaluation.
+    final=model().fit(final_rows[FEATURES["land_cover_optical"]],final_rows.lst_c)
     joblib.dump({"model":final,"features":FEATURES["land_cover_optical"],"scope":report["scope"]},a.out/"observed_model.joblib")
     (a.out/"observed_supervised.json").write_text(json.dumps(report,indent=2,allow_nan=False))
-    print("OBSERVED_REPORT_SUMMARY",json.dumps({k:report[k] for k in ("data_rows","cities","scene_count","years","summary")},allow_nan=False),flush=True)
+    print("OBSERVED_REPORT_SUMMARY",json.dumps({k:report[k] for k in ("seasonal_scope","data_rows","cities","scene_count","years","summary")},allow_nan=False),flush=True)
 if __name__=="__main__":main()

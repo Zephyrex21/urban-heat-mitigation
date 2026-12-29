@@ -2,11 +2,11 @@
 
 ## Status and separation
 
-This is a separate research pipeline, not a replacement for the synthetic map and scenario model. No real-data supervised performance is claimed unless the acquisition and training workflow produces an evaluated artifact. No empirical intervention effect is claimed until independent intervention records are supplied and evaluated. The archived single-scene validation remains intact.
+This is a separate research pipeline, not a replacement for the synthetic map and scenario model. The first acquisition and training workflow completed successfully; the measured pilot results are below. No empirical intervention effect is claimed until independent intervention records are supplied and evaluated. The archived single-scene validation remains intact.
 
 ## Acquisition design
 
-A bounded, fixed pilot uses six cities (Delhi, Ahmedabad, Bengaluru, Hyderabad, Kolkata and Pune), 2024 and 2025, and four predefined seasonal windows (Jan–Feb, Mar–May, Jun–Sep, Oct–Dec). These windows are calendar strata, not precise regional monsoon onset definitions. The city center defines a 12 × 12 km UTM research grid of 1,600 300 m cells; it is not the existing full synthetic city grid. Selection is at most one accepted Landsat 8/9 L2SP scene in each city-period, checking up to three lowest scene-cloud candidates with at least 95% AOI overlap. Clear-scene selection and missing seasonal coverage can bias results; failures are explicitly recorded. Up to 48 accepted scenes, not a promised sample count.
+A bounded, fixed pilot uses six cities (Delhi, Ahmedabad, Bengaluru, Hyderabad, Kolkata and Pune), 2024 and 2025, and four predefined seasonal windows (Jan–Feb, Mar–May, Jun–Sep, Oct–Dec). These windows are calendar strata, not precise regional monsoon onset definitions. The city center defines a 12 × 12 km UTM research grid of 1,600 300 m cells; it is not the existing full synthetic city grid. Selection is at most one accepted Landsat 8/9 L2SP scene in each city-period, checking up to three lowest scene-cloud candidates in the initial pilot with at least 95% AOI overlap. Clear-scene selection and missing seasonal coverage can bias results; failures are explicitly recorded. Up to 48 accepted scenes, not a promised sample count.
 
 - [USGS Collection 2 QA bands](https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands): reject fill, dilated cloud, cirrus, cloud, shadow and snow; reject saturated/terrain-occluded pixels. Water is retained.
 - Thermal DN scaling: 0.00341802 × DN + 149 K, converted to Celsius. Reject missing/out-of-range values; ST_QA ≤ 2 K and cloud distance ≥ 1 km. These stricter cutoffs are predeclared engineering choices, not official universal adequacy criteria.
@@ -35,7 +35,7 @@ python -m pipeline.acquire_observed --city new_delhi
 # Repeat for ahmedabad, bengaluru, hyderabad, kolkata, pune.
 python -m models.train_observed --data research-data --out research-results
 ```
-The model refuses an incomplete cohort rather than inventing results. To publish a verified report in Evidence Lab, review the artifact and place its JSON in models/artifacts/observed_supervised.json. Never publish fixture/test outcomes.
+The model refuses an incomplete cohort rather than inventing results. The initial actual report, compressed source tables and final fitted model are committed. The separate expansion workflow resumes accepted scenes and tries up to eight candidates per missing city-period, using the identical quality thresholds and short-circuiting optical downloads when the thermal QA coverage cannot pass. Never publish fixture/test outcomes.
 
 ## Independent intervention verification
 
@@ -49,3 +49,24 @@ python -m models.validate_interventions --input independent_measurements.csv --o
 
 ## Reproducibility tests
 Fixtures exercise QA masks, calibrated temperature, cell coverage, land-cover fractions, city/year isolation, supervised training execution and intervention difference-in-differences. All fixtures are synthetic solely for testing mechanics; fixture outputs are not scientific evidence.
+
+
+## Executed pilot — 29 December 2026
+
+[GitHub Actions run 52472227523](https://github.com/Zephyrex21/urban-heat-mitigation/actions/runs/52472227523) completed both the six city acquisition jobs and the supervised training job. 18,420 QA-screened cell dates across 16 city-scenes, six cities and two years. Hyderabad lacked sufficient eligible observations for both years, so the evaluation used five cities, 7,135 test cell dates and seven 2025 city-scenes. The full model RMSE was 3.258°C in known cities and 7.991°C in unseen cities. The observed land-cover-only model slightly outperformed the full model in known cities (3.224°C); this is an ablation, not grounds for selecting a winner on test data.
+
+| 2025 seasonal subset | Scored cell dates | Full model RMSE, known city | Full model RMSE, unseen city |
+| --- | ---: | ---: | ---: |
+| Pre-monsoon | 4,151 | 2.25°C | 3.46°C |
+| Winter | 1,573 | 5.54°C | 8.69°C |
+| Post-monsoon | 1,411 | 2.13°C | 14.27°C |
+
+Monsoon test coverage is absent. Winter/post-monsoon scores largely reflect a single city (Kolkata), not season-wide generalization. High unseen-city error and warm bias warrant more spatial/temporal data and meteorological covariates. RMSE reduction is relative to this specific baseline, not accuracy percentage.
+
+The source tables are stored as deterministic gzip-compressed CSV alongside acquisition manifests in [data/research/pilot](../data/research/pilot). Each hash covers the original uncompressed extracted CSV, verified at load. Data originate from USGS Landsat and ESA WorldCover 2021; retain source attribution (WorldCover is CC BY 4.0). The final model [observed_model.joblib](../models/artifacts/observed_model.joblib) was trained after evaluation on all extracted pilot records; only load the trusted repository artifact in its pinned environment. The final model's own training error is not reported as independent performance. The application does not apply it to the synthetic full-city grids or scenario engine.
+
+Exact evaluated report replay:
+```sh
+pip install -r requirements-research.txt
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python -m models.train_observed --data data/research/pilot --verify models/artifacts/observed_supervised.json
+```
