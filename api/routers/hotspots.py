@@ -14,7 +14,7 @@ router = APIRouter(prefix="/api/v1/hotspots", tags=["hotspots"])
 
 
 @router.get("")
-async def get_hotspots(city_id: str = Depends(get_city_id)):
+def get_hotspots(city_id: str = Depends(get_city_id)):
     """
     Returns clustered hotspot regions with summary statistics for a city.
     Uses DBSCAN to cluster contiguous hotspot cells.

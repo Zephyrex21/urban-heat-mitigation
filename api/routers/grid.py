@@ -3,7 +3,9 @@ Grid data endpoint — serves a city's grid as GeoJSON.
 """
 
 import json
-from fastapi import APIRouter, Query, Depends
+import math
+from functools import lru_cache
+from fastapi import APIRouter, Query, Depends, HTTPException
 from typing import Optional
 
 from pipeline.config import city_grid_file, city_features_file
@@ -12,8 +14,14 @@ from api.deps import get_city_id
 router = APIRouter(prefix="/api/v1/grid", tags=["grid"])
 
 
+@lru_cache(maxsize=2)
+def load_grid(city_id):
+    with open(city_grid_file(city_id)) as f:
+        return json.load(f)
+
+
 @router.get("")
-async def get_grid(
+def get_grid(
     city_id: str = Depends(get_city_id),
     tier: Optional[str] = Query(None, description="Comma-separated tier filter"),
     bbox: Optional[str] = Query(None, description="west,south,east,north"),
@@ -22,8 +30,7 @@ async def get_grid(
     Returns a city's full grid as GeoJSON FeatureCollection.
     Optionally filter by tier and/or bounding box.
     """
-    with open(city_grid_file(city_id)) as f:
-        geojson = json.load(f)
+    geojson = load_grid(city_id)
 
     features = geojson["features"]
 
@@ -34,7 +41,12 @@ async def get_grid(
 
     # Filter by bbox
     if bbox:
-        parts = [float(x) for x in bbox.split(",")]
+        try:
+            parts = [float(x) for x in bbox.split(",")]
+        except ValueError:
+            raise HTTPException(422, "Invalid bounding box")
+        if len(parts) != 4 or not all(map(math.isfinite, parts)) or not (-180 <= parts[0] <= parts[2] <= 180 and -90 <= parts[1] <= parts[3] <= 90):
+            raise HTTPException(422, "bbox must be west,south,east,north within coordinate bounds")
         if len(parts) == 4:
             west, south, east, north = parts
             filtered = []
@@ -53,7 +65,7 @@ async def get_grid(
 
 
 @router.get("/stats")
-async def get_grid_stats(city_id: str = Depends(get_city_id)):
+def get_grid_stats(city_id: str = Depends(get_city_id)):
     """Return summary statistics about a city's grid."""
     import pandas as pd
 

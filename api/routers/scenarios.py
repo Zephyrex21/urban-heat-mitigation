@@ -13,7 +13,7 @@ router = APIRouter(prefix="/api/v1/scenarios", tags=["scenarios"])
 
 
 @router.post("/simulate", response_model=ScenarioResponse)
-async def simulate_scenario(request: ScenarioRequest, city_id: str = Depends(get_city_id)):
+def simulate_scenario(request: ScenarioRequest, city_id: str = Depends(get_city_id)):
     """
     Simulate a custom cooling intervention scenario for one city.
     """
@@ -21,6 +21,8 @@ async def simulate_scenario(request: ScenarioRequest, city_id: str = Depends(get
         from models.simulate import simulate_scenario as run_simulation
 
         interventions = {i.type: i.intensity for i in request.interventions}
+        if len(interventions) != len(request.interventions):
+            raise ValueError("Duplicate intervention types")
 
         # Run simulation
         result = run_simulation(
@@ -33,7 +35,7 @@ async def simulate_scenario(request: ScenarioRequest, city_id: str = Depends(get
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Simulation could not be completed") from e
 
 
 @router.get("/presets", response_model=list[PresetScenario])

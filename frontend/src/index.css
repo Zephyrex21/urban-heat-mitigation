@@ -176,5 +176,5 @@ button {
 
 /* Maplibre Overrides */
 .maplibregl-control-container .maplibregl-ctrl-bottom-right {
-  display: none; /* Hide default controls to custom place them */
+  display: block; /* Preserve map data attribution */
 }

@@ -75,7 +75,7 @@ def load_data():
     y = df[TARGET].copy()
 
     # Handle any NaN
-    X = X.fillna(X.median())
+    X = X.replace([np.inf, -np.inf], np.nan)
     mask = ~y.isna()
     X = X[mask]
     y = y[mask]
@@ -98,6 +98,8 @@ def spatial_cv_split(df, n_splits=5):
     generalizes to an unseen city at all.
     """
     cities = sorted(df["city_id"].unique())
+    if len(cities) < 2 or n_splits < 2:
+        raise ValueError("At least two cities and two folds are required")
     rng = np.random.RandomState(42)
     rng.shuffle(cities)
     city_folds = np.array_split(cities, min(n_splits, len(cities)))
@@ -121,7 +123,7 @@ def train_model(X, y, df):
     # Scale features
     scaler = StandardScaler()
     X_scaled = pd.DataFrame(
-        scaler.fit_transform(X),
+        scaler.fit_transform(X.fillna(0)),
         columns=X.columns,
         index=X.index
     )
@@ -133,7 +135,11 @@ def train_model(X, y, df):
     print("\n  Leave-Cities-Out Cross-Validation:")
     for fold_idx, (train_idx, test_idx) in enumerate(folds):
         held_out = sorted(df.iloc[test_idx]["city_id"].unique())
-        X_train, X_test = X_scaled.iloc[train_idx], X_scaled.iloc[test_idx]
+        fold_scaler = StandardScaler()
+        X_train_raw = X.iloc[train_idx].fillna(0)
+        X_test_raw = X.iloc[test_idx].fillna(0)
+        X_train = fold_scaler.fit_transform(X_train_raw)
+        X_test = fold_scaler.transform(X_test_raw)
         y_train, y_test = y.iloc[train_idx], y.iloc[test_idx]
 
         model = xgb.XGBRegressor(

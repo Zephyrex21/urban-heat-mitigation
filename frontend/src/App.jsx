@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Routes, Route, NavLink } from 'react-router-dom';
-import { Map, BarChart2, Layers, ChevronDown, Sun, Moon, Info, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { Map, BarChart2, Layers, ChevronDown, Sun, Moon, Info, PanelLeftClose, PanelLeftOpen, Flame, Satellite } from 'lucide-react';
 import './App.css';
 import { API_BASE } from './api';
 import { useTheme } from './ThemeContext';
@@ -10,6 +10,7 @@ import ServerWakingNotice from './components/ServerWakingNotice';
 import MapView from './pages/MapView';
 import DriversView from './pages/DriversView';
 import ScenarioView from './pages/ScenarioView';
+import EvidenceView from './pages/EvidenceView';
 
 function App() {
   const { theme, toggleTheme } = useTheme();
@@ -34,7 +35,7 @@ function App() {
     setLoadingCities(true);
     setCitiesError(null);
     fetch(`${API_BASE}/api/v1/cities`)
-      .then((res) => res.json())
+      .then((res) => { if (!res.ok) throw Error(`City list request failed (${res.status})`); return res.json(); })
       .then((data) => {
         setCities(data.cities || []);
         setSelectedCity(data.default_city || (data.cities[0] && data.cities[0].id));
@@ -57,10 +58,10 @@ function App() {
       {/* Sidebar Navigation */}
       <aside className={`sidebar glass-panel${sidebarCollapsed ? ' collapsed' : ''}`}>
         <div className="sidebar-header">
-          <div className="logo-icon">🔥</div>
+          <div className="logo-icon"><Flame size={23}/></div>
           <div className="logo-text">
             <h2>Urban Heat</h2>
-            <p>Urban Heat Island Tracker</p>
+            <p>Geospatial Intelligence</p>
           </div>
           <button
             className="sidebar-collapse-btn"
@@ -92,7 +93,7 @@ function App() {
           </div>
         </div>
 
-        <nav className="sidebar-nav">
+        <nav className="sidebar-nav" aria-label="Analysis tools">
           <NavLink to="/" className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'} end>
             <Map size={20} />
             <span>Heat Map</span>
@@ -107,6 +108,7 @@ function App() {
             <Layers size={20} />
             <span>Scenarios</span>
           </NavLink>
+          <NavLink to="/evidence" className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'}><Satellite size={20}/><span>Evidence Lab</span></NavLink>
         </nav>
 
         <div className="sidebar-footer">
@@ -151,6 +153,7 @@ function App() {
           <Routes>
             <Route path="/" element={<MapView key={selectedCity} city={selectedCity} cityInfo={activeCity} />} />
             <Route path="/drivers" element={<DriversView key={selectedCity} city={selectedCity} cityInfo={activeCity} />} />
+            <Route path="/evidence" element={<EvidenceView />} />
             <Route path="/scenarios" element={<ScenarioView key={selectedCity} city={selectedCity} cityInfo={activeCity} />} />
           </Routes>
         )}

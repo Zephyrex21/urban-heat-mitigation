@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import DeckGL from '@deck.gl/react';
 import { GeoJsonLayer } from '@deck.gl/layers';
 import Map from 'react-map-gl/maplibre';
@@ -8,6 +8,7 @@ import { API_BASE } from '../api';
 import { useTheme } from '../ThemeContext';
 import LstExplainerModal from '../components/LstExplainerModal';
 import './ScenarioView.css';
+import { mergeSimulation, thermalColor, residualColor } from '../analysis';
 
 const MAP_STYLE_DARK = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
 const MAP_STYLE_LIGHT = 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
@@ -24,14 +25,6 @@ const EMPTY_INTENSITIES = {
   tree_cover: 0, cool_roofs: 0, green_roofs: 0, water_bodies: 0, albedo_improvement: 0
 };
 
-const TIER_COLORS = {
-  critical: [255, 23, 68],
-  high: [255, 145, 0],
-  moderate: [255, 214, 0],
-  normal: [0, 200, 83],
-  cool: [41, 121, 255]
-};
-
 export default function ScenarioView({ city, cityInfo }) {
   const { theme } = useTheme();
   const [showLstInfo, setShowLstInfo] = useState(false);
@@ -44,13 +37,17 @@ export default function ScenarioView({ city, cityInfo }) {
   // Feedback for cases that previously failed silently: no sliders
   // moved, or the API call itself failing.
   const [statusMessage, setStatusMessage] = useState(null);
+  const [targetMode,setTargetMode]=useState('hotspots');
+  const [targetIds,setTargetIds]=useState([]);
+  const [difference,setDifference]=useState(false);
+  const [camera,setCamera]=useState({longitude:cityInfo?.center?.[0]||77.2,latitude:cityInfo?.center?.[1]||28.61,zoom:10,pitch:0,bearing:0});
 
   useEffect(() => {
     if (!city) return;
 
     // Fetch grid geometry
     fetch(`${API_BASE}/api/v1/grid?city=${city}`)
-      .then(res => res.json())
+      .then(res => {if(!res.ok)throw Error("Request failed");return res.json()})
       .then(data => setGridData(data))
       .catch(err => {
         console.error('Failed to load grid', err);
@@ -59,7 +56,7 @@ export default function ScenarioView({ city, cityInfo }) {
 
     // Fetch presets
     fetch(`${API_BASE}/api/v1/scenarios/presets?city=${city}`)
-      .then(res => res.json())
+      .then(res => {if(!res.ok)throw Error("Request failed");return res.json()})
       .then(data => setPresets(data))
       .catch(err => console.error('Failed to load presets', err));
   }, [city]);
@@ -67,6 +64,7 @@ export default function ScenarioView({ city, cityInfo }) {
   const handleSliderChange = (id, value) => {
     setIntensities(prev => ({ ...prev, [id]: parseFloat(value) }));
     setActivePresetId(null);
+    setSimulationResult(null);
   };
 
   // Shared simulation runner — used by both the manual "Run Simulation"
@@ -86,6 +84,8 @@ export default function ScenarioView({ city, cityInfo }) {
       return;
     }
 
+    if(targetMode==='selected'&&!targetIds.length){setStatusMessage({type:'info',text:'Select at least one cell on the before map.'});return;}
+    setSimulationResult(null);
     setIsSimulating(true);
     setStatusMessage(null);
 
@@ -93,7 +93,7 @@ export default function ScenarioView({ city, cityInfo }) {
       const res = await fetch(`${API_BASE}/api/v1/scenarios/simulate?city=${city}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ interventions: activeInterventions })
+        body: JSON.stringify({ interventions: activeInterventions, ...(targetMode==='selected'?{target_cells:targetIds}:{}) })
       });
 
       if (res.ok) {
@@ -101,7 +101,7 @@ export default function ScenarioView({ city, cityInfo }) {
         setSimulationResult(data);
       } else {
         const errBody = await res.json().catch(() => ({}));
-        setStatusMessage({ type: 'error', text: errBody.detail || 'Simulation failed. Please try again.' });
+        setStatusMessage({ type: 'error', text: typeof errBody.detail==='string'?errBody.detail:'Simulation failed. Please try again.' });
       }
     } catch (err) {
       console.error(err);
@@ -109,7 +109,7 @@ export default function ScenarioView({ city, cityInfo }) {
     } finally {
       setIsSimulating(false);
     }
-  }, [city]);
+  }, [city,targetMode,targetIds]);
 
   const runSimulation = () => {
     setActivePresetId(null);
@@ -138,66 +138,20 @@ export default function ScenarioView({ city, cityInfo }) {
     runInterventions(preset.interventions);
   };
 
-  // Merge simulation results back into grid data for the "After" map
-  const getAfterGrid = () => {
-    if (!gridData || !simulationResult || !simulationResult.cell_results || simulationResult.cell_results.length === 0) {
-      return gridData;
-    }
-
-    const resultDict = {};
-    simulationResult.cell_results.forEach(r => {
-      resultDict[r.grid_id] = r;
-    });
-
-    return {
-      ...gridData,
-      features: gridData.features.map(f => {
-        const sim = resultDict[f.properties.grid_id];
-        if (sim) {
-          return {
-            ...f,
-            properties: { ...f.properties, tier: sim.tier_after, lst_mean: sim.lst_after }
-          };
-        }
-        return f;
-      })
-    };
-  };
-
-  const beforeLayer = new GeoJsonLayer({
-    id: 'before-layer',
-    data: gridData,
-    pickable: true,
-    stroked: false,
-    filled: true,
-    getFillColor: d => {
-      const color = TIER_COLORS[d.properties.tier] || [128, 128, 128];
-      return [...color, 180];
-    }
+  const beforeGrid=useMemo(()=>mergeSimulation(gridData,simulationResult,'before'),[gridData,simulationResult]);
+  const afterGrid=useMemo(()=>mergeSimulation(gridData,simulationResult,'after'),[gridData,simulationResult]);
+  const beforeLayer=new GeoJsonLayer({id:'before-layer',data:beforeGrid,pickable:true,stroked:true,filled:true,
+    getFillColor:d=>thermalColor(d.properties.lst_mean),opacity:.8,
+    getLineColor:d=>targetIds.includes(d.properties.grid_id)?[20,150,240,255]:[40,40,40,40],
+    lineWidthMinPixels:1,updateTriggers:{getLineColor:targetIds},
+    onClick:info=>{if(info.object&&targetMode==='selected'&&!isSimulating){const id=info.object.properties.grid_id;setTargetIds(ids=>ids.includes(id)?ids.filter(x=>x!==id):[...ids,id]);setSimulationResult(null)}}
   });
-
-  const afterLayer = new GeoJsonLayer({
-    id: 'after-layer',
-    data: getAfterGrid(),
-    pickable: true,
-    stroked: false,
-    filled: true,
-    getFillColor: d => {
-      const color = TIER_COLORS[d.properties.tier] || [128, 128, 128];
-      return [...color, 180];
-    },
-    transitions: { getFillColor: 1000 }
+  const afterLayer=new GeoJsonLayer({id:'after-layer',data:afterGrid,pickable:true,stroked:false,filled:true,opacity:.8,
+    getFillColor:d=>difference&&simulationResult?residualColor(d.properties.delta_t):thermalColor(d.properties.lst_mean),
+    updateTriggers:{getFillColor:[difference,simulationResult]}
   });
-
-  const [centerLon, centerLat] = cityInfo?.center || [77.20, 28.61];
-  const initialViewState = {
-    longitude: centerLon,
-    latitude: centerLat,
-    zoom: 10,
-    pitch: 0,
-    bearing: 0
-  };
-
+  const tooltip=({object})=>object?{text:`${object.properties.grid_id}\nLST: ${object.properties.lst_mean?.toFixed(2)}°C${object.properties.delta_t!=null?`\nΔ: ${object.properties.delta_t.toFixed(2)}°C`:''}`}:null;
+  const download=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({city,interventions:intensities,target_mode:targetMode,target_cells:targetMode==='selected'?targetIds:null,result:simulationResult},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=city+'-scenario.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
   const hasActiveIntervention = Object.values(intensities).some(v => v > 0);
 
   return (
@@ -208,7 +162,9 @@ export default function ScenarioView({ city, cityInfo }) {
         <div className="builder-panel glass-panel">
           <div className="panel-header">
             <h2>Interventions</h2>
-            <p>Adjust intensity to simulate cooling{cityInfo ? ` in ${cityInfo.name}` : ''}.</p>
+            <p>Hypothetical model sensitivity, not a causal cooling forecast.</p>
+            <label className="scenario-target">Target cells<select disabled={isSimulating} value={targetMode} onChange={e=>{setTargetMode(e.target.value);setSimulationResult(null)}}><option value="hotspots">Model-baseline hotspots</option><option value="selected">Select on before map</option></select></label>
+            {targetMode==='selected'&&<p>{targetIds.length} selected · click cells to toggle <button className="map-action" disabled={isSimulating} onClick={()=>{setTargetIds([]);setSimulationResult(null)}}>Clear</button></p>}
           </div>
 
           <div className="sliders-container">
@@ -223,6 +179,8 @@ export default function ScenarioView({ city, cityInfo }) {
                   type="range"
                   min="0" max="1" step="0.05"
                   value={intensities[inv.id]}
+                  disabled={isSimulating}
+                  aria-label={inv.label}
                   onChange={(e) => handleSliderChange(inv.id, e.target.value)}
                   className="range-slider"
                 />
@@ -264,10 +222,11 @@ export default function ScenarioView({ city, cityInfo }) {
 
         {/* Right Panel: Maps & Results */}
         <div className="results-panel">
+          <div className="scenario-scale"><span>{difference?'Δ LST: blue cooling / red warming (−12 to +12°C)':'Shared absolute LST scale: 20°C to 65°C'}</span><div className={'legend-gradient '+(difference?'difference':'temperature')}/></div>
           <div className="split-maps">
             <div className="map-half">
               <div className="map-label">
-                Before
+                {simulationResult?'Model before':'Synthetic baseline'}
                 <button
                   className="info-trigger"
                   onClick={() => setShowLstInfo(true)}
@@ -276,23 +235,24 @@ export default function ScenarioView({ city, cityInfo }) {
                   <Info size={12} />
                 </button>
               </div>
-              <DeckGL key={`before-${city}`} initialViewState={initialViewState} controller={true} layers={[beforeLayer]}>
+              <DeckGL key={`before-${city}`} viewState={camera} onViewStateChange={({viewState})=>setCamera(viewState)} getTooltip={tooltip} controller={true} layers={[beforeLayer]}>
                 <Map mapStyle={theme === 'light' ? MAP_STYLE_LIGHT : MAP_STYLE_DARK} />
               </DeckGL>
             </div>
             <div className="map-half">
-              <div className="map-label">After</div>
-              <DeckGL key={`after-${city}`} initialViewState={initialViewState} controller={true} layers={[afterLayer]}>
+              <div className="map-label">{simulationResult?(difference?'Change: after − before':'Model after'):'Await simulation'}</div>
+              <DeckGL key={`after-${city}`} viewState={camera} onViewStateChange={({viewState})=>setCamera(viewState)} getTooltip={tooltip} controller={true} layers={[afterLayer]}>
                 <Map mapStyle={theme === 'light' ? MAP_STYLE_LIGHT : MAP_STYLE_DARK} />
               </DeckGL>
             </div>
           </div>
 
           {simulationResult && simulationResult.summary && (
-            <div className="results-summary glass-panel animate-fade-in">
+            <div className="results-summary glass-panel">
+              <div className="result-metric"><button className="map-action" onClick={()=>setDifference(x=>!x)}>{difference?'Show LST':'Show Δ map'}</button><button className="map-action" onClick={download}>Export JSON</button></div>
               <div className="result-metric">
-                <span className="metric-label">Mean Cooling</span>
-                <span className="metric-value text-success">{simulationResult.summary.mean_cooling_c.toFixed(2)}°C</span>
+                <span className="metric-label">Mean Δ LST (targeted)</span>
+                <span className="metric-value">{simulationResult.summary.mean_cooling_c.toFixed(2)}°C</span>
               </div>
               <div className="result-metric">
                 <span className="metric-label">Hotspot Reduction</span>
@@ -303,8 +263,8 @@ export default function ScenarioView({ city, cityInfo }) {
                 <span className="metric-value">{simulationResult.summary.hotspots_after} cells</span>
               </div>
               <div className="result-metric">
-                <span className="metric-label">Est. Cost</span>
-                <span className="metric-value text-warning">${simulationResult.summary.cost_estimate_m.toFixed(1)}M</span>
+                <span className="metric-label">Illustrative cost</span>
+                <span className="metric-value text-warning">{simulationResult.summary.cost_estimate_m.toFixed(1)}M units</span>
               </div>
             </div>
           )}

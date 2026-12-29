@@ -155,5 +155,5 @@ class OverviewResponse(BaseModel):
     hotspot_count: int
     top_driver: str
     best_intervention: str
-    max_potential_cooling_c: float
+    max_potential_cooling_c: Optional[float]
     tier_distribution: dict[str, int]

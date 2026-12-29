@@ -27,8 +27,7 @@ export default function AboutModal({ onClose }) {
           just a few kilometers away.
         </p>
         <p className="modal-intro">
-          This tool maps that effect, block by block, across major Indian
-          cities — and lets you test what would actually cool things down.
+          This research prototype maps generated surface-temperature patterns and compares them against archived satellite observations.
         </p>
 
         <h3 className="section-heading">How to use it — 3 steps</h3>
@@ -42,8 +41,7 @@ export default function AboutModal({ onClose }) {
             <h4>Heat Map</h4>
             <p>
               Pick a city from the sidebar. Each colored block on the map is
-              a real area of the city — red/pink means dangerously hot,
-              green means normal, blue means cooler than average.
+              a real area of the city — colors represent city-relative synthetic temperature tiers, not health risk.
             </p>
           </div>
 
@@ -89,11 +87,10 @@ export default function AboutModal({ onClose }) {
               distance to water. We test it with{' '}
               <strong>leave-cities-out cross-validation</strong> (holding
               out entire cities, not just random rows) so the score reflects
-              genuine generalization, not memorization. Every driver
+              generalization on synthetic data, not real-world predictive accuracy. Every driver
               ranking you see is computed with{' '}
               <strong>SHAP</strong>, an explainability method that shows
-              exactly how much each factor pushed the temperature up or
-              down for that specific cell — not a guess.
+              how the model attributes predictions to input features, not a causal effect.
             </p>
           </div>
 
@@ -112,12 +109,9 @@ export default function AboutModal({ onClose }) {
               from live satellite imagery. We're upfront about this: it's a
               demonstration model built on real climate science, not a live
               monitoring feed. Where you see a{' '}
-              <strong>"Verified" or "Compared against real Landsat data"</strong>{' '}
-              badge on the map, that city's estimate has been directly
-              cross-checked against an actual Landsat satellite thermal
-              measurement, cell by cell — the badge is honest about how
-              closely they actually matched, not just whether we ran the
-              comparison.
+              <strong>"Archived Landsat comparison"</strong>{' '}
+              badge on the map, that city's estimate has been compared against an actual Landsat satellite thermal
+              measurement, cell by cell — the mismatch can be substantial.
             </p>
           </div>
         </div>

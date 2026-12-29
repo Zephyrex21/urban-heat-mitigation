@@ -4,18 +4,19 @@ FastAPI application entrypoint for the Urban Heat MVP.
 
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 import pandas as pd
 
 from pipeline.config import CITIES, DEFAULT_CITY, list_cities, city_features_file, PROCESSED_DIR
 from api.deps import get_city_id
-from api.routers import grid, hotspots, drivers, scenarios
+from api.routers import grid, hotspots, drivers, scenarios, evidence
 from api.schemas import OverviewResponse
 import json
 
 app = FastAPI(
-    title="Urban Heat MVP API",
+    title="Urban Heat Geospatial Intelligence API",
     description="API for the Urban Heat Mitigation & Cooling Strategies MVP",
-    version="1.0.0",
+    version="2.0.0",
 )
 
 # Enable CORS for frontend
@@ -30,11 +31,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.add_middleware(GZipMiddleware, minimum_size=1000)
+
 # Include routers
 app.include_router(grid.router)
 app.include_router(hotspots.router)
 app.include_router(drivers.router)
 app.include_router(scenarios.router)
+app.include_router(evidence.router)
 
 
 @app.get("/api/v1/cities", tags=["overview"])
@@ -51,7 +55,7 @@ async def get_cities():
 
 
 @app.get("/api/v1/overview", response_model=OverviewResponse, tags=["overview"])
-async def get_overview(city_id: str = Depends(get_city_id)):
+def get_overview(city_id: str = Depends(get_city_id)):
     """
     Returns high-level KPI metrics for the city overview.
     """
@@ -83,8 +87,8 @@ async def get_overview(city_id: str = Depends(get_city_id)):
         "hotspot_area_km2": round(hotspot_count * 0.25, 2),
         "hotspot_count": hotspot_count,
         "top_driver": top_driver,
-        "best_intervention": "Tree Cover (+20%)",  # Static for demo, could be dynamic
-        "max_potential_cooling_c": -4.5,
+        "best_intervention": "Not evaluated",
+        "max_potential_cooling_c": None,
         "tier_distribution": df["tier"].value_counts().to_dict(),
     }
 

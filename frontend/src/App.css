@@ -340,3 +340,14 @@
 .page-header p {
   color: var(--text-secondary);
 }
+/* Geospatial studio shell */
+.sidebar{width:236px;box-shadow:none}
+.sidebar-header{padding:22px 14px;gap:9px}
+.logo-icon{background:#e96536;color:#fff;display:grid;place-items:center;border-radius:12px}
+.logo-text h2{font-size:18px;letter-spacing:-.05em}
+.logo-text p{font-size:10px}
+.main-content{min-width:0}
+.nav-item{border-radius:10px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent-primary);outline-offset:3px}
+@media(max-width:760px){.app-container{flex-direction:column;height:100dvh}.sidebar{width:100%;height:auto;max-height:240px;overflow:auto;border-bottom:1px solid var(--glass-border)}.sidebar.collapsed{width:100%;height:0;border:0}.sidebar-header{padding:8px 12px}.sidebar-nav{display:flex;flex-direction:row;gap:4px;padding:4px 8px;overflow-x:auto}.sidebar-nav .nav-item{white-space:nowrap;padding:7px;font-size:12px}.sidebar-footer{display:none}.city-selector-wrap{padding:6px 12px}.main-content{height:auto;min-height:0;flex:1}.sidebar-restore-btn{top:5px;left:auto;right:5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}

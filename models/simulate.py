@@ -6,6 +6,8 @@ using the trained model, and computes cooling deltas.
 """
 
 import json
+import math
+from functools import lru_cache
 import numpy as np
 import pandas as pd
 from pathlib import Path
@@ -16,7 +18,8 @@ from pipeline.config import (
 )
 
 
-def load_model_and_data(city_id: str):
+@lru_cache(maxsize=1)
+def load_artifacts():
     """Load the (shared, multi-city) trained model + scaler, and this
     city's own feature data."""
     import xgboost as xgb
@@ -27,13 +30,16 @@ def load_model_and_data(city_id: str):
 
     scaler = joblib.load(SCALER_FILE)
 
-    features_df = pd.read_parquet(city_features_file(city_id))
-
     feature_names_file = MODEL_DIR / "feature_names.json"
     with open(feature_names_file) as f:
         feature_names = json.load(f)
 
-    return model, scaler, features_df, feature_names
+    return model, scaler, feature_names
+
+
+def load_model_and_data(city_id: str):
+    model, scaler, feature_names = load_artifacts()
+    return model, scaler, pd.read_parquet(city_features_file(city_id)), feature_names
 
 
 def apply_intervention(features: pd.DataFrame, intervention: str,
@@ -50,6 +56,8 @@ def apply_intervention(features: pd.DataFrame, intervention: str,
     Returns:
         Modified features DataFrame
     """
+    if not math.isfinite(intensity) or not 0 <= intensity <= 1:
+        raise ValueError("Intervention intensity must be in [0, 1]")
     if intervention not in INTERVENTIONS:
         raise ValueError(f"Unknown intervention: {intervention}")
 
@@ -57,17 +65,30 @@ def apply_intervention(features: pd.DataFrame, intervention: str,
     config = INTERVENTIONS[intervention]
 
     # Determine target mask
-    if target_cells:
+    if target_cells is not None:
         mask = modified["grid_id"].isin(target_cells)
     else:
         # Default: apply to hotspot cells
         mask = modified["tier"].isin(["critical", "high"])
 
-    if mask.sum() == 0:
+    if mask.sum() == 0 or intensity == 0:
         return modified
+
+    # Transfer vegetation from available impervious and bare land; preserve
+    # original total fraction even where synthetic inputs are not exactly closed.
+    mods = config["feature_mods"]
+    if "frac_vegetation" in mods:
+        growth = np.minimum(mods["frac_vegetation"] * intensity, np.minimum(1-modified.loc[mask,"frac_vegetation"], modified.loc[mask,"frac_impervious"] + modified.loc[mask,"frac_bare_soil"]))
+        growth = np.maximum(0, growth)
+        impervious = np.minimum(modified.loc[mask,"frac_impervious"], growth)
+        modified.loc[mask,"frac_vegetation"] += growth
+        modified.loc[mask,"frac_impervious"] -= impervious
+        modified.loc[mask,"frac_bare_soil"] -= growth - impervious
 
     # Apply feature modifications
     for feature, max_delta in config["feature_mods"].items():
+        if feature in ("frac_vegetation", "frac_impervious") and "frac_vegetation" in mods:
+            continue
         if feature not in modified.columns:
             continue
 
@@ -81,12 +102,21 @@ def apply_intervention(features: pd.DataFrame, intervention: str,
             modified.loc[mask, feature] = np.clip(
                 modified.loc[mask, feature] + delta, 50, 10000
             )
+        elif feature in ("ndvi_mean", "ndbi_mean"):
+            modified.loc[mask, feature] = np.clip(modified.loc[mask, feature] + delta, -1, 1)
         else:
             # Additive modification, clamp to [0, 1] for fractions
             modified.loc[mask, feature] = np.clip(
                 modified.loc[mask, feature] + delta, 0, 1
             )
 
+    # Update dependent model inputs only for targeted rows.
+    if "veg_imperv_ratio" in modified and "frac_vegetation" in mods:
+        modified.loc[mask,"veg_imperv_ratio"] = (modified.loc[mask,"frac_vegetation"] / (modified.loc[mask,"frac_impervious"] + .01)).round(4)
+    if "green_deficit" in modified and "frac_vegetation" in mods:
+        modified.loc[mask,"green_deficit"] = (1-modified.loc[mask,"frac_vegetation"]-modified.loc[mask,"park_area_frac"]).clip(0,1).round(4)
+    if "cooling_potential" in modified and ("frac_vegetation" in mods or "solar_radiation" in mods):
+        modified.loc[mask,"cooling_potential"] = ((1-modified.loc[mask,"frac_vegetation"])*modified.loc[mask,"solar_radiation"]).round(1)
     return modified
 
 
@@ -133,12 +163,14 @@ def simulate_scenario(city_id: str, interventions: dict[str, float],
     # ─── Resolve the target-cell set ONCE, from this same baseline,
     #     so "which cells get modified" and "which cells count as
     #     hotspots" can never disagree with each other ───
-    if target_cells:
+    if target_cells is not None:
         resolved_targets = list(target_cells)
     else:
         resolved_targets = [
             gid for gid, t in zip(grid_ids, tiers_before) if t in ("critical", "high")
         ]
+    if target_cells is not None and set(target_cells) - set(grid_ids):
+        raise ValueError("Unknown target cell ID for this city")
     target_mask = np.isin(grid_ids, resolved_targets)
     n_target = int(target_mask.sum())
 
@@ -171,7 +203,7 @@ def simulate_scenario(city_id: str, interventions: dict[str, float],
     # delta_t == 0) drowns out the real per-cell effect of the
     # intervention, so we report the number that actually answers
     # "how much did the cells we intervened on cool down".
-    delta_t_targeted = delta_t[target_mask] if n_target > 0 else delta_t
+    delta_t_targeted = delta_t[target_mask] if n_target > 0 else np.array([0.0])
 
     # Build cell results (vectorized — avoids 10k+ row-by-row .iloc calls)
     cell_results = [
@@ -200,7 +232,7 @@ def simulate_scenario(city_id: str, interventions: dict[str, float],
             ),
             "cost_estimate_m": round(total_cost, 1),
             "cost_efficiency_c_per_m": round(
-                abs(float(delta_t_targeted.mean())) / max(total_cost, 0.1), 3
+                max(0.0, -float(delta_t_targeted.mean())) / max(total_cost, 0.1), 3
             ) if total_cost > 0 else 0,
         },
         "cell_results": cell_results,

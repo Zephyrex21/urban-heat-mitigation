@@ -33,7 +33,7 @@ export default function LstExplainerModal({ onClose }) {
               asphalt and concrete — heat up far more than the air around
               them.
             </p>
-            <span className="compare-tag">What this map shows</span>
+            <span className="compare-tag">Synthetic estimate or archived observation</span>
           </div>
 
           <div className="compare-card">
@@ -51,10 +51,7 @@ export default function LstExplainerModal({ onClose }) {
         </div>
 
         <p className="modal-footnote">
-          It's normal for LST to run <strong>10–20°C hotter</strong> than air
-          temperature on a sunny afternoon over dense, paved areas — that gap
-          is exactly what drives the urban heat island effect this tool is
-          built to find and reduce.
+          The baseline is generated rather than measured. An archived Landsat scene is a separate surface temperature observation, not current air temperature or an estimate of personal heat exposure.
         </p>
       </div>
     </div>

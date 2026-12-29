@@ -127,3 +127,5 @@
   background: var(--accent-hover);
   box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
 }
+
+@media(max-width:900px){.drivers-layout{grid-template-columns:1fr}.page-content{padding:16px}.chart-card{padding:12px}}

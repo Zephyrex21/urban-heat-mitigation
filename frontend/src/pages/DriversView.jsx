@@ -62,7 +62,7 @@ export default function DriversView({ city, cityInfo }) {
       <div className="page-content">
         <div className="page-header">
           <h1>Heat Drivers Analysis{cityInfo ? ` — ${cityInfo.name}` : ''}</h1>
-          <p>Global feature importance based on SHAP values. Understand what physical factors drive the Urban Heat Island effect.</p>
+          <p>Global feature importance based on SHAP values. Model associations on synthetic data, not measured causal effects.</p>
         </div>
 
         {error && <div className="empty-state" style={{ marginBottom: 16 }}>{error}</div>}
@@ -102,8 +102,8 @@ export default function DriversView({ city, cityInfo }) {
                               <p className="tt-value">Impact: <span>{data.importance.toFixed(3)} °C</span></p>
                               <p className="tt-dir">
                                 Effect: {data.direction === 'positive' ?
-                                  <span className="text-danger">Increases Heat</span> :
-                                  <span className="text-success">Provides Cooling</span>
+                                  <span className="text-danger">Positive association</span> :
+                                  <span className="text-success">Negative association</span>
                                 }
                               </p>
                             </div>
@@ -133,21 +133,21 @@ export default function DriversView({ city, cityInfo }) {
                 <div className="insight-icon heating">↑</div>
                 <div>
                   <strong>Heating Factors</strong>
-                  <p>Features like Impervious Surfaces and Building Density trap heat and raise temperatures.</p>
+                  <p>Positive associations in the generated training data.</p>
                 </div>
               </div>
               <div className="insight-item">
                 <div className="insight-icon cooling">↓</div>
                 <div>
                   <strong>Cooling Factors</strong>
-                  <p>Vegetation (NDVI) and Water Bodies act as natural heat sinks, lowering local temperatures.</p>
+                  <p>Negative associations in the generated training data.</p>
                 </div>
               </div>
             </div>
 
             <div className="action-card glass-panel">
               <h3>Next Steps</h3>
-              <p>Use these insights in the Scenario Simulator to target the most impactful factors for mitigation.</p>
+              <p>Use these insights in the Scenario Simulator to explore hypothetical changes to model inputs.</p>
               <button className="btn-primary" onClick={() => navigate('/scenarios')}>
                 Go to Scenarios →
               </button>

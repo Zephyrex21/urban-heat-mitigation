@@ -1,214 +1,92 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import DeckGL from '@deck.gl/react';
 import { GeoJsonLayer } from '@deck.gl/layers';
 import Map from 'react-map-gl/maplibre';
-import { Info } from 'lucide-react';
+import { Info, Layers, MapPin, RotateCcw } from 'lucide-react';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { API_BASE } from '../api';
 import { useTheme } from '../ThemeContext';
 import LstExplainerModal from '../components/LstExplainerModal';
 import ServerWakingNotice from '../components/ServerWakingNotice';
 import ValidationBadge from '../components/ValidationBadge';
+import { thermalColor, residualColor, formatNumber } from '../analysis';
 import './MapView.css';
 
-// Map basemap styles — switches with the app theme so the map matches
-// the surrounding UI instead of always staying dark.
-const MAP_STYLE_DARK = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
-const MAP_STYLE_LIGHT = 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
-
-// Tier colors matching backend
-const TIER_COLORS = {
-  critical: [255, 23, 68],
-  high: [255, 145, 0],
-  moderate: [255, 214, 0],
-  normal: [0, 200, 83],
-  cool: [41, 121, 255]
+const STYLES = {dark:'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',light:'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json'};
+const TIERS = {critical:[187,36,58],high:[239,108,47],moderate:[245,185,79],normal:[100,168,146],cool:[53,111,192]};
+const MODES = [['synthetic','Synthetic LST'],['observed','Landsat LST'],['residual','Difference'],['tier','Relative tiers']];
+const get = async (path, signal) => {
+  const r=await fetch(API_BASE+path,{signal}); if(!r.ok) throw Error(`Request failed (${r.status})`); return r.json();
 };
 
 export default function MapView({ city, cityInfo }) {
-  const { theme } = useTheme();
-  const [gridData, setGridData] = useState(null);
-  const [overview, setOverview] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [showLstInfo, setShowLstInfo] = useState(false);
-  const [validation, setValidation] = useState(null);
-
-  useEffect(() => {
-    if (!city) return;
-
-    let cancelled = false;
-
-    const fetchData = async () => {
-      try {
-        const [gridRes, overviewRes, validationRes] = await Promise.all([
-          fetch(`${API_BASE}/api/v1/grid?city=${city}`),
-          fetch(`${API_BASE}/api/v1/overview?city=${city}`),
-          fetch(`${API_BASE}/api/v1/validation?city=${city}`).catch(() => null),
-        ]);
-
-        if (cancelled) return;
-
-        if (gridRes.ok) {
-          const data = await gridRes.json();
-          setGridData(data);
-        }
-
-        if (overviewRes.ok) {
-          const data = await overviewRes.json();
-          setOverview(data);
-        }
-
-        // Validation is best-effort — a missing/failed call just means
-        // this city has no real-satellite comparison yet, not an error.
-        if (validationRes && validationRes.ok) {
-          const data = await validationRes.json();
-          setValidation(data);
-        } else {
-          setValidation(null);
-        }
-
-        if (!gridRes.ok || !overviewRes.ok) {
-          setError('Could not load data for this city.');
-        }
-      } catch (err) {
-        if (!cancelled) {
-          console.error('Failed to fetch data', err);
-          setError('Could not reach the server. Is the backend running?');
-        }
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    };
-
-    fetchData();
-    return () => { cancelled = true; };
-  }, [city]);
-
-  const layers = [
-    new GeoJsonLayer({
-      id: 'grid-layer',
-      data: gridData,
-      pickable: true,
-      stroked: true,
-      filled: true,
-      extruded: true,
-      wireframe: true,
-      lineWidthMinPixels: 1,
-      getLineColor: [255, 255, 255, 20],
-      getFillColor: d => {
-        const tier = d.properties.tier;
-        const color = TIER_COLORS[tier] || [128, 128, 128];
-        // Add alpha based on LST intensity to create a glowing effect
-        return [...color, 180];
-      },
-      getElevation: d => {
-        // Extrude based on LST (subtract base to exaggerate differences)
-        return Math.max(0, (d.properties.lst_mean - 35) * 100);
-      },
-      transitions: {
-        getFillColor: 500,
-        getElevation: 500
-      }
-    })
-  ];
-
-  // Recenter the camera on this city. cityInfo.center is [lon, lat].
-  const [centerLon, centerLat] = cityInfo?.center || [77.20, 28.61];
-  const initialViewState = {
-    longitude: centerLon,
-    latitude: centerLat,
-    zoom: 10.5,
-    pitch: 45,
-    bearing: 0
-  };
-
-  return (
-    <div className="map-view-container animate-fade-in">
-      <div className="map-wrapper">
-        {loading && (
-          <div className="loading-overlay">
-            <ServerWakingNotice compact />
-          </div>
-        )}
-
-        {!loading && error && (
-          <div className="loading-overlay">
-            <p>{error}</p>
-          </div>
-        )}
-
-        {/* key={city} forces a clean remount (and camera reset) whenever
-            the selected city changes, since DeckGL's initialViewState
-            only applies once on mount otherwise. */}
-        <DeckGL
-          key={city}
-          initialViewState={initialViewState}
-          controller={true}
-          layers={layers}
-          getTooltip={({object}) => object && (
-            `Cell: ${object.properties.grid_id}
-LST: ${object.properties.lst_mean.toFixed(1)}°C
-Tier: ${object.properties.tier.toUpperCase()}
-Vegetation: ${(object.properties.frac_vegetation * 100).toFixed(1)}%`
-          )}
-        >
-          <Map mapStyle={theme === 'light' ? MAP_STYLE_LIGHT : MAP_STYLE_DARK} />
-        </DeckGL>
-      </div>
-
-      {/* KPI Overlay */}
-      {overview && (
-        <div className="kpi-overlay glass-panel">
-          <div className="kpi-header">
-            <h3>
-              {overview.city}
-              <button
-                className="info-trigger"
-                onClick={() => setShowLstInfo(true)}
-                aria-label="What does LST mean?"
-              >
-                <Info size={12} />
-              </button>
-            </h3>
-            <span className="badge">{overview.analysis_period}</span>
-          </div>
-
-          <div className="kpi-grid">
-            <div className="kpi-card">
-              <span className="kpi-label">Mean LST</span>
-              <span className="kpi-value">{overview.mean_lst_c.toFixed(1)}°C</span>
-            </div>
-            <div className="kpi-card">
-              <span className="kpi-label">Max LST</span>
-              <span className="kpi-value danger">{overview.max_lst_c.toFixed(1)}°C</span>
-            </div>
-            <div className="kpi-card">
-              <span className="kpi-label">Hotspot Area</span>
-              <span className="kpi-value warning">{overview.hotspot_area_km2.toFixed(1)} km²</span>
-            </div>
-            <div className="kpi-card">
-              <span className="kpi-label">UHI Intensity</span>
-              <span className="kpi-value">+{overview.uhi_intensity_c.toFixed(1)}°C</span>
-            </div>
-          </div>
-
-          <div className="legend">
-            <h4>Heat Tiers</h4>
-            <div className="legend-items">
-              <div className="legend-item"><span className="color-box" style={{background: 'rgb(255, 23, 68)'}}></span> Critical</div>
-              <div className="legend-item"><span className="color-box" style={{background: 'rgb(255, 145, 0)'}}></span> High</div>
-              <div className="legend-item"><span className="color-box" style={{background: 'rgb(255, 214, 0)'}}></span> Moderate</div>
-              <div className="legend-item"><span className="color-box" style={{background: 'rgb(0, 200, 83)'}}></span> Normal</div>
-              <div className="legend-item"><span className="color-box" style={{background: 'rgb(41, 121, 255)'}}></span> Cool</div>
-            </div>
-          </div>
-
-          <ValidationBadge validation={validation} />
+  const {theme}=useTheme();
+  const [data,setData]=useState(null),[evidence,setEvidence]=useState(null),[mode,setMode]=useState('synthetic');
+  const [loading,setLoading]=useState(true),[error,setError]=useState(''),[attempt,setAttempt]=useState(0);
+  const [selected,setSelected]=useState(null),[showLstInfo,setShowLstInfo]=useState(false),[observing,setObserving]=useState(false);
+  const [obsError,setObsError]=useState(''),[evidenceAttempt,setEvidenceAttempt]=useState(0),[opacity,setOpacity]=useState(0.8),[onlyHot,setOnlyHot]=useState(false);
+  const [longitude,latitude]=cityInfo?.center || [77.2,28.61];
+  const initial=useMemo(()=>({longitude,latitude,zoom:10.5,pitch:0,bearing:0}),[longitude,latitude]);
+  const [camera,setCamera]=useState(initial);
+  useEffect(()=>{
+    const c=new AbortController();
+    Promise.all([get('/api/v1/grid?city='+city,c.signal),get('/api/v1/overview?city='+city,c.signal),get('/api/v1/validation?city='+city,c.signal).catch(()=>null)])
+      .then(([grid,overview,validation])=>{if(!c.signal.aborted){setData({grid,overview,validation});setError('')}})
+      .catch(e=>{if(!c.signal.aborted)setError(e.message)})
+      .finally(()=>{if(!c.signal.aborted)setLoading(false)});
+    return ()=>c.abort();
+  },[city,attempt]);
+  const needEvidence=mode==='observed'||mode==='residual';
+  useEffect(()=>{
+    if(!needEvidence||evidence||!data?.validation?.available||!data.validation.cells_covered)return;
+    const c=new AbortController();
+    get('/api/v1/evidence/cells?city='+city,c.signal).then(d=>{if(!c.signal.aborted){setEvidence(d);setObsError('')}})
+      .catch(e=>{if(!c.signal.aborted)setObsError(e.message)})
+      .finally(()=>{if(!c.signal.aborted)setObserving(false)});
+    return ()=>c.abort();
+  },[city,needEvidence,evidence,data?.validation,evidenceAttempt]);
+  const mapData=useMemo(()=>{
+    const src=needEvidence?evidence:data?.grid;
+    if(!src)return null;
+    return onlyHot?{...src,features:src.features.filter(f=>['high','critical'].includes(f.properties.tier))}:src;
+  },[needEvidence,evidence,data,onlyHot]);
+  const layers=useMemo(()=>[new GeoJsonLayer({id:'heat-cells',data:mapData,pickable:true,stroked:true,filled:true,
+    getLineColor:[90,90,90,40],lineWidthMinPixels:0.5,opacity,
+    getFillColor:d=>mode==='tier'?(TIERS[d.properties.tier]||[128,128,128]):mode==='residual'?residualColor(d.properties.residual_c):thermalColor(mode==='observed'?d.properties.lst_satellite_c:d.properties.lst_mean),
+    updateTriggers:{getFillColor:mode},onClick:i=>{if(i.object)setSelected(i.object.properties)}
+  })],[mapData,mode,opacity]);
+  const ov=data?.overview, val=data?.validation;
+  const obsAvailable=Boolean(val?.available&&val.cells_covered>0);
+  function choose(m){setSelected(null);setMode(m);if(['observed','residual'].includes(m)&&!evidence){setObserving(true);setObsError('')}}
+  const metric=(label,value)=> <div className="kpi-card" key={label}><span className="kpi-label">{label}</span><strong className="kpi-value">{value}</strong></div>;
+  return <div className="heat-workspace">
+    <header className="heat-header"><div><p className="section-kicker">Spatial explorer</p><h1>{cityInfo?.name||city.replaceAll('_',' ')}</h1><p>Land-surface temperature · not air temperature or live heat risk</p></div><button className="map-action" onClick={()=>setShowLstInfo(true)}><Info size={17}/> LST guide</button></header>
+    <div className="heat-layout">
+      <section className="heat-map-panel glass-panel" aria-label="Interactive heat map">
+        <div className="map-toolbar"><div className="layer-switch" aria-label="Map layer">{MODES.map(([id,label])=><button key={id} aria-pressed={mode===id} disabled={['observed','residual'].includes(id)&&!obsAvailable} onClick={()=>choose(id)}>{label}</button>)}</div><button className="map-action" title="Reset map" aria-label="Reset map" onClick={()=>setCamera(initial)}><RotateCcw size={16}/></button></div>
+        <div className="map-canvas">
+          <DeckGL viewState={camera} onViewStateChange={({viewState})=>setCamera(viewState)} controller layers={layers}
+            getTooltip={({object})=>object?{text:`${object.properties.grid_id}\nSynthetic: ${formatNumber(object.properties.lst_mean)}°C${object.properties.lst_satellite_c!=null?`\nLandsat: ${formatNumber(object.properties.lst_satellite_c)}°C`:''}`}:null}>
+            <Map mapStyle={STYLES[theme]}/>
+          </DeckGL>
+          {(loading|| (needEvidence&&observing&&!evidence))&&<div className="loading-overlay"><ServerWakingNotice compact/></div>}
+          {error&&<div className="loading-overlay"><p>{error}</p><button className="map-action" onClick={()=>{setLoading(true);setError('');setAttempt(a=>a+1)}}>Retry</button></div>}
+          {needEvidence&&obsError&&<div className="loading-overlay"><p>Satellite cells could not be loaded: {obsError}</p><button className="map-action" onClick={()=>{setObserving(true);setObsError('');setEvidenceAttempt(a=>a+1)}}>Retry</button></div>}
+          <div className="map-caption"><Layers size={15}/>{mode==='synthetic'?'Generated baseline':mode==='tier'?'City-relative synthetic tiers':mode==='observed'?'Archived satellite scene · valid cells only':'Synthetic minus Landsat · valid cells only'}</div>
         </div>
-      )}
-
-      {showLstInfo && <LstExplainerModal onClose={() => setShowLstInfo(false)} />}
+        <div className="map-bottom"><label>Overlay opacity <input type="range" min=".15" max="1" step=".05" value={opacity} onChange={e=>setOpacity(+e.target.value)}/></label><label><input type="checkbox" checked={onlyHot} onChange={e=>setOnlyHot(e.target.checked)}/> Synthetic hotspots only</label></div>
+      </section>
+      <aside className="heat-inspector glass-panel">
+        <div className="inspector-title"><span className="section-kicker">Study area</span><h2>{ov?.city||cityInfo?.name||'City overview'}</h2><p>{ov?.analysis_period||'Loading study period'} · synthetic baseline</p></div>
+        {ov&&<div className="kpi-grid">{metric('Mean surface temp',formatNumber(ov.mean_lst_c)+'°C')}{metric('Max synthetic LST',formatNumber(ov.max_lst_c)+'°C')}{metric('Hotspot grid area',formatNumber(ov.hotspot_area_km2)+' km²')}{metric('Max above city mean','+'+formatNumber(ov.uhi_intensity_c)+'°C')}</div>}
+        <div className="legend"><h3>{mode==='tier'?'Relative heat tiers':mode==='residual'?'Difference (°C)':'Surface temperature (°C)'}</h3>
+        {mode==='tier'?<div className="legend-items">{Object.entries(TIERS).map(([t,c])=><span className="legend-item" key={t}><span className="color-box" style={{background:`rgb(${c})`}}/>{t}</span>)}</div>:<><div className={'legend-gradient '+(mode==='residual'?'difference':'temperature')}/><div className="legend-scale">{(mode==='residual'?['−12','0','+12']:['20','35','50','65']).map(x=><span key={x}>{x}</span>)}</div><p>{mode==='residual'?'Blue: synthetic cooler. Red: synthetic warmer. Outside ±12°C saturates.':'Fixed 20–65°C scale across cities and observed/synthetic layers; values outside saturate.'}</p></>}
+        </div>
+        <ValidationBadge validation={val}/>
+        {!obsAvailable&&val&&<p className="evidence-note">No usable satellite cells are available for this city.</p>}
+        <section className="cell-inspector"><h3><MapPin size={16}/> Cell inspection</h3>{selected?<><p className="cell-id">{selected.grid_id}</p><dl><dt>Synthetic LST</dt><dd>{formatNumber(selected.lst_mean)}°C</dd><dt>Observed LST</dt><dd>{selected.lst_satellite_c==null?'Not loaded / unavailable':formatNumber(selected.lst_satellite_c)+'°C'}</dd><dt>Difference</dt><dd>{selected.residual_c==null?'Unavailable':formatNumber(selected.residual_c)+'°C'}</dd><dt>Vegetation fraction (synthetic)</dt><dd>{formatNumber(selected.frac_vegetation==null?null:selected.frac_vegetation*100)}%</dd><dt>Relative tier</dt><dd>{selected.tier}</dd></dl></>:<p>Click a colored cell to inspect its temperature and evidence.</p>}</section>
+      </aside>
     </div>
-  );
+    {showLstInfo&&<LstExplainerModal onClose={()=>setShowLstInfo(false)}/>}
+  </div>
 }

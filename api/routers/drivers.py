@@ -13,7 +13,7 @@ router = APIRouter(prefix="/api/v1/drivers", tags=["drivers"])
 
 
 @router.get("")
-async def get_drivers(
+def get_drivers(
     city_id: str = Depends(get_city_id),
     grid_id: Optional[str] = Query(None, description="Grid cell ID for per-cell explanation"),
 ):
@@ -39,13 +39,13 @@ async def get_drivers(
             if explanation:
                 result["cell_explanation"] = explanation
         except Exception as e:
-            result["cell_explanation_error"] = str(e)
+            result["cell_explanation_error"] = "Explanation unavailable"
 
     return result
 
 
 @router.get("/hotspot-drivers")
-async def get_hotspot_drivers(city_id: str = Depends(get_city_id)):
+def get_hotspot_drivers(city_id: str = Depends(get_city_id)):
     """
     Returns the top heat drivers specifically for this city's hotspot cells.
     """
@@ -53,4 +53,4 @@ async def get_hotspot_drivers(city_id: str = Depends(get_city_id)):
         from models.explain import get_top_drivers_for_hotspots
         return {"hotspot_drivers": get_top_drivers_for_hotspots(city_id)}
     except Exception as e:
-        return {"error": str(e), "hotspot_drivers": []}
+        return {"error": "Hotspot explanations unavailable", "hotspot_drivers": []}
