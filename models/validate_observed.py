@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 from datetime import datetime
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 import numpy as np
@@ -24,6 +25,22 @@ MIN_OBSERVATIONS = 100
 MIN_BLOCKS = 5
 TRANSFER_NEIGHBORS = 5
 DATE_KM_PER_DAY = 10
+
+
+def normalize_number(value, digits):
+    # Exact binary-float to decimal rounding, halfway away from zero;
+    # matches the extraction cache's toFixed and avoids runtime tie drift.
+    return float(Decimal.from_float(float(value)).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP))
+
+
+def centroid(ring):
+    # Explicit left-to-right addition; Python 3.12 sum uses compensated
+    # addition while the extraction cache uses sequential JS addition.
+    x = y = 0.0
+    for lon, lat, *_ in ring:
+        x += lon
+        y += lat
+    return normalize_number(x / len(ring), 8), normalize_number(y / len(ring), 8)
 
 
 def read_observations(path):
@@ -42,14 +59,13 @@ def read_observations(path):
         ring = geometry["coordinates"][0][:-1]
         if not ring:
             raise ValueError("Empty polygon ring")
-        longitude = round(sum(c[0] for c in ring) / len(ring), 8)
-        latitude = round(sum(c[1] for c in ring) / len(ring), 8)
+        longitude, latitude = centroid(ring)
         if not (math.isfinite(longitude) and math.isfinite(latitude)):
             raise ValueError("Nonfinite centroid")
         if p["grid_id"] in seen:
             raise ValueError("Duplicate cell ID")
         seen.add(p["grid_id"])
-        rows.append((p["grid_id"], longitude, latitude, round(value, 6)))
+        rows.append((p["grid_id"], longitude, latitude, normalize_number(value, 6)))
     return rows
 
 

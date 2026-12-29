@@ -8,7 +8,7 @@ from scipy.spatial import cKDTree
 
 from models.validate_observed import (
     BUFFER_M, BLOCK_M, FOLDS, evaluate_spatial, evaluate_transfer,
-    read_observations, spatial_masks, predict_neighbors, verify_report,
+    read_observations, spatial_masks, predict_neighbors, verify_report, normalize_number,
 )
 from api.routers.evidence import report
 
@@ -44,6 +44,9 @@ class ObservedValidationTests(unittest.TestCase):
         self.assertEqual(original["geo_date_idw_c"], changed["geo_date_idw_c"])
         self.assertEqual(original["train_mean_c"], changed["train_mean_c"])
         self.assertEqual(changed["training_cities"], 7)
+
+    def test_cross_runtime_tie_rounding(self):
+        self.assertEqual(normalize_number(32.0078125, 6), 32.007813)
 
     def test_parser_drops_invalid_observation(self):
         def feature(id, value):
