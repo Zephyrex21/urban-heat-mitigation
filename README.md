@@ -107,6 +107,17 @@ A separate [research pipeline](docs/OBSERVED_RESEARCH.md) acquires actual USGS L
 
 The full model reduces pooled RMSE 60.5% and 18.2% respectively relative to the seasonal baseline. Unseen-city error is still substantial; monsoon test observations were absent, and winter/post-monsoon testing is concentrated in Kolkata. No year-round generalization or causal cooling claim is made. See the [actual workflow run](https://github.com/Zephyrex21/urban-heat-mitigation/actions/runs/52472227523), [report](models/artifacts/observed_supervised.json), and [compressed extracted inputs](data/research/pilot).
 
+#### Targeted seasonal expansion (executed)
+
+The [second acquisition run](https://github.com/Zephyrex21/urban-heat-mitigation/actions/runs/52503972306) retained every accepted pilot scene and tried additional candidates for missing windows, without loosening QA. **21,506 real cell dates, 18 city-scenes, 8,660 held-out cell dates across five eligible cities and eight 2025 scenes.** The full model achieved:
+
+| Expanded evaluation | Seasonal baseline RMSE | Geographic + WorldCover | Full optical model RMSE |
+| --- | ---: | ---: | ---: |
+| Known cities, held-out 2025 | 6.985 °C | **2.978 °C** | 3.165 °C |
+| Completely unseen cities, held-out 2025 | 9.109 °C | 7.726 °C | **7.454 °C** |
+
+Full-model reductions versus the respective baseline are 54.7% and 18.2%. Different scene coverage means this is not a like-for-like error reduction against the initial pilot. Monsoon test coverage remains absent; winter and unseen-city transfer remain challenging. Both reports are permanently preserved; the [Evidence Lab](https://urban-heat-mitigation-mu.vercel.app/evidence) presents the expanded report. [Expanded dataset](data/research/expanded) · [Expanded result](models/artifacts/observed_supervised_expanded.json) · [Expanded final model](models/artifacts/observed_model_expanded.joblib).
+
 Independent mitigation validation uses externally measured treated/control sites and a matched difference-in-differences protocol. The [input template](data/research/intervention_evidence_template.csv) is empty pending documented intervention evidence. The synthetic scenario estimates remain hypotheses, not verified cooling impacts.
 
 ### Evidence Lab — original synthetic comparison
@@ -135,7 +146,7 @@ The interactive Evidence Lab presents source scene dates, coverage, errors, hist
 
 ## Quality checks
 
-Run `python -m unittest discover -s tests -v`, `python -m models.validate_observed --verify` and `node --test frontend/tests/*.test.js`. CI also builds the frontend. Both the archived benchmark and observed supervised replay verify the source data identities and computed report against the committed artifacts. Run `OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python -m models.train_observed --data data/research/pilot --verify models/artifacts/observed_supervised.json` in the pinned research environment.
+Run `python -m unittest discover -s tests -v`, `python -m models.validate_observed --verify` and `node --test frontend/tests/*.test.js`. CI also builds the frontend. Both the archived benchmark and observed supervised replay verify the source data identities and computed report against the committed artifacts. Run `OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python -m models.train_observed --data data/research/pilot --verify models/artifacts/observed_supervised.json` in the pinned research environment. Replay the expanded snapshot using `--data data/research/expanded --verify models/artifacts/observed_supervised_expanded.json` instead.
 
 ## Run Locally
 

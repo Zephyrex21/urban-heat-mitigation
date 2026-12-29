@@ -76,9 +76,11 @@ def report():
     observed_path = MODEL_DIR / "observed_validation.json"
     observed = json.loads(observed_path.read_text()) if observed_path.exists() else None
     supervised_path = MODEL_DIR / "observed_supervised.json"
+    expanded_path = MODEL_DIR / "observed_supervised_expanded.json"
     intervention_path = MODEL_DIR / "intervention_validation.json"
     supervised = json.loads(supervised_path.read_text()) if supervised_path.exists() else None
+    expanded = json.loads(expanded_path.read_text()) if expanded_path.exists() else None
     intervention = json.loads(intervention_path.read_text()) if intervention_path.exists() else None
-    return {"observed_supervised": supervised, "intervention_validation": intervention, "observed_validation": observed, "summary": summarize(rows), "cities": rows, "synthetic_cv_folds": cv,
+    return {"observed_supervised": expanded or supervised, "observed_supervised_pilot": supervised, "intervention_validation": intervention, "observed_validation": observed, "summary": summarize(rows), "cities": rows, "synthetic_cv_folds": cv,
             "cv_scope": "Stored historical leave-cities-out scores on generated data; not satellite model accuracy.",
             "comparison_scope": "One archived Landsat scene per available city, compared against synthetic LST; city averages are unweighted."}

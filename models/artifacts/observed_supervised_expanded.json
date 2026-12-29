@@ -1,0 +1,4480 @@
+{
+  "status": "evaluated",
+  "seasonal_scope": "multi_season",
+  "data_rows": 21506,
+  "acquired_rows": 21506,
+  "cities": [
+    "ahmedabad",
+    "bengaluru",
+    "hyderabad",
+    "kolkata",
+    "new_delhi",
+    "pune"
+  ],
+  "scene_count": 18,
+  "years": [
+    2024,
+    2025
+  ],
+  "source_manifest": [
+    {
+      "city": "ahmedabad",
+      "crs": "EPSG:32643",
+      "bbox": [
+        72.520506493054,
+        22.96494443572697,
+        72.63944686997856,
+        23.07503824939464
+      ],
+      "grid_cells": 1600,
+      "cell_m": 300,
+      "worldcover_ids": [
+        "ESA_WorldCover_10m_2021_v200_N21E072"
+      ],
+      "records": 5391,
+      "scene_attempts": [
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC09_L2SP_149044_20240218_02_T1",
+          "date": "2024-02-18T05:39:10.304194+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.02,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_148044_20240203_02_T1",
+          "date": "2024-02-03T05:32:53.269225+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.03,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_149044_20240210_02_T1",
+          "date": "2024-02-10T05:39:05.314795+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.27,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-03-01/2024-05-31",
+          "scene_id": "LC08_L2SP_148044_20240423_02_T1",
+          "date": "2024-04-23T05:32:16.022635+00:00",
+          "valid_cells": 1563,
+          "cloud_cover_pct": 0.0,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC09_L2SP_149044_20240609_02_T1",
+          "date": "2024-06-09T05:38:18.949038+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.45,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC09_L2SP_148044_20240602_02_T1",
+          "date": "2024-06-02T05:32:10.488287+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 6.76,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_149044_20240601_02_T1",
+          "date": "2024-06-01T05:38:02.384729+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 10.26,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_148044_20241101_02_T1",
+          "date": "2024-11-01T05:32:42.346006+00:00",
+          "valid_cells": 1584,
+          "cloud_cover_pct": 0.0,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_148044_20250205_02_T1",
+          "date": "2025-02-05T05:32:52.557447+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.04,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_148044_20250221_02_T1",
+          "date": "2025-02-21T05:32:44.577027+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.05,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_148044_20250213_02_T1",
+          "date": "2025-02-13T05:32:59.185765+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.05,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "scene_id": "LC08_L2SP_148044_20250309_02_T1",
+          "date": "2025-03-09T05:32:39.440199+00:00",
+          "valid_cells": 719,
+          "cloud_cover_pct": 0.0,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_149044_20250612_02_T1",
+          "date": "2025-06-12T05:38:30.917686+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 1.89,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_149044_20250604_02_T1",
+          "date": "2025-06-04T05:38:26.594347+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 7.99,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_149044_20250706_02_T2",
+          "date": "2025-07-06T05:38:45.028201+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 8.24,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_148044_20251128_02_T1",
+          "date": "2025-11-28T05:33:09.925470+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.01,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_148044_20251011_02_T1",
+          "date": "2025-10-11T05:33:09.924878+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.05,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_148044_20251214_02_T1",
+          "date": "2025-12-14T05:33:09.208326+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.05,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_148044_20240118_02_T1",
+          "date": "2024-01-18T05:32:55.083124+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.71
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC09_L2SP_149044_20240202_02_T1",
+          "date": "2024-02-02T05:39:17.343642+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 1.87
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC09_L2SP_149044_20240117_02_T1",
+          "date": "2024-01-17T05:39:15.720888+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 2.72
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_148044_20240219_02_T1",
+          "date": "2024-02-19T05:32:52.328598+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 3.2
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_149044_20240109_02_T1",
+          "date": "2024-01-09T05:39:05.625175+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 6.65
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_148044_20240930_02_T1",
+          "date": "2024-09-30T05:32:36.744135+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 21.99
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_149044_20240617_02_T1",
+          "date": "2024-06-17T05:38:08.768245+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 23.52
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_149044_20240905_02_T2",
+          "date": "2024-09-05T05:38:52.605827+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 26.37
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC09_L2SP_148044_20240618_02_T1",
+          "date": "2024-06-18T05:31:57.671963+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 31.49
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_148044_20240914_02_T1",
+          "date": "2024-09-14T05:32:42.973475+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 33.06
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_149044_20250212_02_T1",
+          "date": "2025-02-12T05:38:59.133312+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.09
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_148044_20250104_02_T1",
+          "date": "2025-01-04T05:32:51.342706+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.1
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_148044_20250120_02_T1",
+          "date": "2025-01-20T05:32:50.770774+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.3
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_149044_20250103_02_T1",
+          "date": "2025-01-03T05:39:03.391714+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.63
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_148044_20250128_02_T1",
+          "date": "2025-01-28T05:32:55.867461+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.75
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_148044_20250605_02_T1",
+          "date": "2025-06-05T05:32:12.868338+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 21.85
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_148044_20250925_02_T1",
+          "date": "2025-09-25T05:33:04.826709+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 23.18
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_149044_20250807_02_T1",
+          "date": "2025-08-07T05:38:58.091665+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 26.54
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_148044_20250917_02_T1",
+          "date": "2025-09-17T05:33:00.179920+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 31.66
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_149044_20250916_02_T1",
+          "date": "2025-09-16T05:39:12.289422+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 34.79
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC08_L2SP_148044_20251019_02_T1",
+          "date": "2025-10-19T05:33:03.349584+00:00",
+          "valid_cells": 1525,
+          "cloud_cover_pct": 0.06,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        }
+      ],
+      "sha256": "b27be2c5ae3039e2b5cfda30f27b5572a15df4219a085377c35039daaf668c61"
+    },
+    {
+      "city": "bengaluru",
+      "crs": "EPSG:32643",
+      "bbox": [
+        77.53418487924826,
+        12.915245475987295,
+        77.64583900108119,
+        13.024747317634947
+      ],
+      "grid_cells": 1600,
+      "cell_m": 300,
+      "worldcover_ids": [
+        "ESA_WorldCover_10m_2021_v200_N12E075"
+      ],
+      "records": 4713,
+      "scene_attempts": [
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_144051_20240207_02_T1",
+          "date": "2024-02-07T05:10:58.567090+00:00",
+          "valid_cells": 21,
+          "cloud_cover_pct": 0.0,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC09_L2SP_144051_20240114_02_T1",
+          "date": "2024-01-14T05:11:09.335815+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.46,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_144051_20240122_02_T1",
+          "date": "2024-01-22T05:10:56.555874+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.68,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-03-01/2024-05-31",
+          "scene_id": "LC08_L2SP_144051_20240427_02_T1",
+          "date": "2024-04-27T05:10:17.518059+00:00",
+          "valid_cells": 1576,
+          "cloud_cover_pct": 0.0,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_144051_20240918_02_T1",
+          "date": "2024-09-18T05:10:48.177720+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 4.24,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_144051_20240817_02_T1",
+          "date": "2024-08-17T05:10:34.846879+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 46.42,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC09_L2SP_144051_20240910_02_T1",
+          "date": "2024-09-10T05:10:39.882170+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 53.62,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_144051_20241231_02_T1",
+          "date": "2024-12-31T05:10:59.975397+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.12,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_144051_20241028_02_T1",
+          "date": "2024-10-28T05:11:01.843255+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 4.48,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_144051_20241215_02_T1",
+          "date": "2024-12-15T05:11:00.958120+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 8.08,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_144051_20250217_02_T1",
+          "date": "2025-02-17T05:11:03.740016+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.0,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_144051_20250209_02_T1",
+          "date": "2025-02-09T05:10:54.784381+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.18,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_144051_20250225_02_T1",
+          "date": "2025-02-25T05:10:44.034132+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.53,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "scene_id": "LC08_L2SP_144051_20250329_02_T1",
+          "date": "2025-03-29T05:10:31.714411+00:00",
+          "valid_cells": 37,
+          "cloud_cover_pct": 0.28,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "scene_id": "LC08_L2SP_144051_20250414_02_T1",
+          "date": "2025-04-14T05:10:26.023386+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.92,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "scene_id": "LC08_L2SP_144051_20250313_02_T1",
+          "date": "2025-03-13T05:10:41.298849+00:00",
+          "valid_cells": 1576,
+          "cloud_cover_pct": 1.18,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_144051_20250601_02_T1",
+          "date": "2025-06-01T05:10:20.736302+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 33.93,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_144051_20250609_02_T1",
+          "date": "2025-06-09T05:10:20.854291+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 52.58,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_144051_20250711_02_T1",
+          "date": "2025-07-11T05:10:35.823437+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 55.3,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC08_L2SP_144051_20251210_02_T1",
+          "date": "2025-12-10T05:11:08.908595+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.1,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC08_L2SP_144051_20251007_02_T1",
+          "date": "2025-10-07T05:11:07.626550+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 13.42,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_144051_20251116_02_T1",
+          "date": "2025-11-16T05:11:13.922871+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 13.56,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_144051_20240223_02_T1",
+          "date": "2024-02-23T05:10:55.339419+00:00",
+          "valid_cells": 1561,
+          "cloud_cover_pct": 0.71,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_144051_20240902_02_T1",
+          "date": "2024-09-02T05:10:43.246570+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 72.31
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_144051_20240614_02_T1",
+          "date": "2024-06-14T05:09:58.431077+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 73.86
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC09_L2SP_144051_20240809_02_T1",
+          "date": "2024-08-09T05:10:24.262509+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 74.1
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC09_L2SP_144051_20240622_02_T1",
+          "date": "2024-06-22T05:09:55.062129+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 78.03
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_144051_20241105_02_T1",
+          "date": "2024-11-05T05:10:52.184927+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 11.05
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_144051_20241207_02_T1",
+          "date": "2024-12-07T05:10:57.903618+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 18.76
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_144051_20241121_02_T1",
+          "date": "2024-11-21T05:10:59.788576+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 43.13
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_144051_20241004_02_T1",
+          "date": "2024-10-04T05:10:44.553862+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 67.85
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_144051_20241012_02_T1",
+          "date": "2024-10-12T05:10:50.279966+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 69.64
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_144051_20250108_02_T1",
+          "date": "2025-01-08T05:10:57.386411+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 2.67
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_144051_20250124_02_T1",
+          "date": "2025-01-24T05:10:51.061736+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 7.96
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_144051_20250116_02_T1",
+          "date": "2025-01-16T05:11:04.147931+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 12.78
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_144051_20250201_02_T1",
+          "date": "2025-02-01T05:10:58.977313+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 16.56
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_144051_20250804_02_T1",
+          "date": "2025-08-04T05:10:49.188257+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 59.4
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_144051_20250929_02_T1",
+          "date": "2025-09-29T05:11:09.051842+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 59.75
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_144051_20250820_02_T1",
+          "date": "2025-08-20T05:10:55.647374+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 65.83
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_144051_20250905_02_T1",
+          "date": "2025-09-05T05:10:59.586117+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 69.27
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_144051_20250828_02_T1",
+          "date": "2025-08-28T05:10:59.499946+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 79.37
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_144051_20251031_02_T1",
+          "date": "2025-10-31T05:11:08.966992+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 17.45
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_144051_20251218_02_T1",
+          "date": "2025-12-18T05:11:15.585292+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 19.17
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_144051_20251202_02_T1",
+          "date": "2025-12-02T05:11:14.455866+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 40.53
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC08_L2SP_144051_20251108_02_T1",
+          "date": "2025-11-08T05:11:09.744967+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 52.42
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC08_L2SP_144051_20251124_02_T1",
+          "date": "2025-11-24T05:11:10.729934+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 64.37
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "status": "no_eligible_scene"
+        }
+      ],
+      "sha256": "d62c51a0f6bed81f5ef382dfe3bdda474c308922acf1263e927f47975ec3b855"
+    },
+    {
+      "city": "hyderabad",
+      "crs": "EPSG:32644",
+      "bbox": [
+        78.43281235168284,
+        17.33510149920211,
+        78.54715448854373,
+        17.44488695184656
+      ],
+      "grid_cells": 1600,
+      "cell_m": 300,
+      "worldcover_ids": [
+        "ESA_WorldCover_10m_2021_v200_N15E078"
+      ],
+      "records": 875,
+      "scene_attempts": [
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_144048_20240207_02_T1",
+          "date": "2024-02-07T05:09:46.855845+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.14,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC09_L2SP_144048_20240114_02_T1",
+          "date": "2024-01-14T05:09:57.624645+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.29,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_144048_20240106_02_T1",
+          "date": "2024-01-06T05:09:45.361568+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 2.32,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-03-01/2024-05-31",
+          "scene_id": "LC08_L2SP_144048_20240427_02_T1",
+          "date": "2024-04-27T05:09:05.806815+00:00",
+          "valid_cells": 875,
+          "cloud_cover_pct": 0.01,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_144048_20240918_02_T1",
+          "date": "2024-09-18T05:09:36.453766+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 2.48,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC09_L2SP_144048_20240606_02_T1",
+          "date": "2024-06-06T05:09:02.148635+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 35.52,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_144048_20240817_02_T1",
+          "date": "2024-08-17T05:09:23.131398+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 52.96,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_144048_20241215_02_T1",
+          "date": "2024-12-15T05:09:49.238477+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.36,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_144048_20241121_02_T1",
+          "date": "2024-11-21T05:09:48.073095+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.98,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_144048_20241105_02_T1",
+          "date": "2024-11-05T05:09:40.473683+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 2.77,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_144048_20250217_02_T1",
+          "date": "2025-02-17T05:09:52.020373+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.0,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_144048_20250225_02_T1",
+          "date": "2025-02-25T05:09:32.322886+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.13,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_144048_20250209_02_T1",
+          "date": "2025-02-09T05:09:43.073136+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.16,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "scene_id": "LC08_L2SP_144048_20250313_02_T1",
+          "date": "2025-03-13T05:09:29.587605+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.04,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "scene_id": "LC08_L2SP_144048_20250329_02_T1",
+          "date": "2025-03-29T05:09:20.003166+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.06,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "scene_id": "LC09_L2SP_144048_20250422_02_T1",
+          "date": "2025-04-22T05:09:27.080336+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.19,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_144048_20250601_02_T1",
+          "date": "2025-06-01T05:09:09.020820+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 14.65,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_144048_20250929_02_T1",
+          "date": "2025-09-29T05:09:57.332199+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 22.02,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_144048_20250711_02_T1",
+          "date": "2025-07-11T05:09:24.108030+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 48.15,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC08_L2SP_144048_20251108_02_T1",
+          "date": "2025-11-08T05:09:58.025250+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.04,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC08_L2SP_144048_20251210_02_T1",
+          "date": "2025-12-10T05:09:57.197349+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.14,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_144048_20251218_02_T1",
+          "date": "2025-12-18T05:10:03.869886+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.26,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_144048_20240223_02_T1",
+          "date": "2024-02-23T05:09:43.632411+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 3.03
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC09_L2SP_144048_20240130_02_T1",
+          "date": "2024-01-30T05:09:57.552924+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 6.86
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_144048_20240122_02_T1",
+          "date": "2024-01-22T05:09:44.840395+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 11.83
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC09_L2SP_144048_20240215_02_T1",
+          "date": "2024-02-15T05:09:55.346679+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 26.05
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC09_L2SP_144048_20240809_02_T1",
+          "date": "2024-08-09T05:09:12.534395+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 62.84
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_144048_20240614_02_T1",
+          "date": "2024-06-14T05:08:46.702889+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 63.46
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_144048_20241028_02_T1",
+          "date": "2024-10-28T05:09:50.123611+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 6.41
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_144048_20241231_02_T1",
+          "date": "2024-12-31T05:09:48.259990+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 6.48
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_144048_20241129_02_T1",
+          "date": "2024-11-29T05:09:56.735757+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 19.26
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_144048_20241004_02_T1",
+          "date": "2024-10-04T05:09:32.838380+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 19.97
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_144048_20241113_02_T1",
+          "date": "2024-11-13T05:09:41.443290+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 32.31
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_144048_20250201_02_T1",
+          "date": "2025-02-01T05:09:47.261906+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 1.35
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_144048_20250108_02_T1",
+          "date": "2025-01-08T05:09:45.679402+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 3.13
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_144048_20250124_02_T1",
+          "date": "2025-01-24T05:09:39.346256+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 6.59
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_144048_20250116_02_T1",
+          "date": "2025-01-16T05:09:52.432526+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 50.47
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "scene_id": "LC09_L2SP_144048_20250321_02_T1",
+          "date": "2025-03-21T05:09:31.784560+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 1.37
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "scene_id": "LC08_L2SP_144048_20250430_02_T1",
+          "date": "2025-04-30T05:09:05.842594+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 1.49
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "scene_id": "LC09_L2SP_144048_20250406_02_T1",
+          "date": "2025-04-06T05:09:31.490994+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 7,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 4.31
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "scene_id": "LC09_L2SP_144048_20250305_02_T1",
+          "date": "2025-03-05T05:09:45.058022+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 6.52
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "scene_id": "LC09_L2SP_144048_20250508_02_T1",
+          "date": "2025-05-08T05:09:20.157681+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 10.43
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_144048_20250804_02_T1",
+          "date": "2025-08-04T05:09:37.472777+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 53.64
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_144048_20250921_02_T1",
+          "date": "2025-09-21T05:09:54.382036+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 62.03
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_144048_20250719_02_T2",
+          "date": "2025-07-19T05:09:31.890758+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 75.04
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_144048_20250617_02_T1",
+          "date": "2025-06-17T05:09:20.098884+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 76.18
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_144048_20250727_02_T1",
+          "date": "2025-07-27T05:09:33.147828+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 77.19
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_144048_20251116_02_T1",
+          "date": "2025-11-16T05:10:02.211700+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.63
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_144048_20251031_02_T1",
+          "date": "2025-10-31T05:09:57.247349+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 7.6
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_144048_20251202_02_T1",
+          "date": "2025-12-02T05:10:02.736223+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 7.7
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_144048_20251015_02_T1",
+          "date": "2025-10-15T05:10:03.447212+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 31.55
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC08_L2SP_144048_20251007_02_T1",
+          "date": "2025-10-07T05:09:55.911069+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 38.74
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "status": "no_eligible_scene"
+        }
+      ],
+      "sha256": "55193cf29360e8918902be8c733f23a054ed603784c130a105a7a39c47b66b4e"
+    },
+    {
+      "city": "kolkata",
+      "crs": "EPSG:32645",
+      "bbox": [
+        88.30114371898625,
+        22.515308540978527,
+        88.41890186632246,
+        22.62467253862761
+      ],
+      "grid_cells": 1600,
+      "cell_m": 300,
+      "worldcover_ids": [
+        "ESA_WorldCover_10m_2021_v200_N21E087"
+      ],
+      "records": 5333,
+      "scene_attempts": [
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC09_L2SP_138044_20240104_02_T1",
+          "date": "2024-01-04T04:31:14.878240+00:00",
+          "valid_cells": 1077,
+          "cloud_cover_pct": 0.05,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-03-01/2024-05-31",
+          "scene_id": "LC08_L2SP_138044_20240401_02_T1",
+          "date": "2024-04-01T04:30:36.794153+00:00",
+          "valid_cells": 46,
+          "cloud_cover_pct": 0.13,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-03-01/2024-05-31",
+          "scene_id": "LC09_L2SP_138044_20240308_02_T1",
+          "date": "2024-03-08T04:31:11.271679+00:00",
+          "valid_cells": 4,
+          "cloud_cover_pct": 0.36,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-03-01/2024-05-31",
+          "scene_id": "LC09_L2SP_138044_20240425_02_T1",
+          "date": "2024-04-25T04:30:37.536240+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 2.27,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-03-01/2024-05-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_138044_20240908_02_T1",
+          "date": "2024-09-08T04:30:54.176762+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 37.47,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_138044_20240604_02_T1",
+          "date": "2024-06-04T04:30:04.831563+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 47.61,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC09_L2SP_138044_20240714_02_T1",
+          "date": "2024-07-14T04:30:25.806752+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 49.25,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_138044_20241205_02_T1",
+          "date": "2024-12-05T04:31:11.259029+00:00",
+          "valid_cells": 154,
+          "cloud_cover_pct": 0.01,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_138044_20250215_02_T1",
+          "date": "2025-02-15T04:30:59.582490+00:00",
+          "valid_cells": 1573,
+          "cloud_cover_pct": 0.01,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "scene_id": "LC09_L2SP_138044_20250327_02_T1",
+          "date": "2025-03-27T04:30:52.556850+00:00",
+          "valid_cells": 1118,
+          "cloud_cover_pct": 0.02,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_138044_20250607_02_T1",
+          "date": "2025-06-07T04:30:30.280738+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 8.46,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_138044_20250826_02_T1",
+          "date": "2025-08-26T04:31:03.013742+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 14.15,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_138044_20250927_02_T1",
+          "date": "2025-09-27T04:31:14.197086+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 40.42,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC08_L2SP_138044_20251216_02_T1",
+          "date": "2025-12-16T04:31:15.680483+00:00",
+          "valid_cells": 1411,
+          "cloud_cover_pct": 0.0,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-03-01/2024-05-31",
+          "scene_id": "LC08_L2SP_138044_20240417_02_T1",
+          "date": "2024-04-17T04:30:30.219425+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 7.32
+        },
+        {
+          "period": "2024-03-01/2024-05-31",
+          "scene_id": "LC09_L2SP_138044_20240324_02_T1",
+          "date": "2024-03-24T04:31:06.575767+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 14.7
+        },
+        {
+          "period": "2024-03-01/2024-05-31",
+          "scene_id": "LC09_L2SP_138044_20240527_02_T2",
+          "date": "2024-05-27T04:30:23.158439+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 34.35
+        },
+        {
+          "period": "2024-03-01/2024-05-31",
+          "scene_id": "LC08_L2SP_138044_20240316_02_T1",
+          "date": "2024-03-16T04:30:49.092966+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 35.18
+        },
+        {
+          "period": "2024-03-01/2024-05-31",
+          "scene_id": "LC09_L2SP_138044_20240511_02_T1",
+          "date": "2024-05-11T04:30:35.855657+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 42.61
+        },
+        {
+          "period": "2024-03-01/2024-05-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC09_L2SP_138044_20240831_02_T1",
+          "date": "2024-08-31T04:30:46.308004+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 49.95
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_138044_20240807_02_T2",
+          "date": "2024-08-07T04:30:32.362214+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 53.82
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC09_L2SP_138044_20240730_02_T2",
+          "date": "2024-07-30T04:30:28.448064+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 54.67
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC09_L2SP_138044_20240815_02_T2",
+          "date": "2024-08-15T04:30:35.444007+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 69.05
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC09_L2SP_138044_20240612_02_T1",
+          "date": "2024-06-12T04:30:17.268129+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 74.92
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_138044_20250709_02_T2",
+          "date": "2025-07-09T04:30:45.762081+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 42.45
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_138044_20250919_02_T1",
+          "date": "2025-09-19T04:31:13.172928+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 53.59
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_138044_20250802_02_T1",
+          "date": "2025-08-02T04:30:54.323083+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 56.4
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_138044_20250903_02_T1",
+          "date": "2025-09-03T04:31:10.811511+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 56.54
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_138044_20250911_02_T1",
+          "date": "2025-09-11T04:31:07.690559+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 61.77
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "status": "no_eligible_scene"
+        }
+      ],
+      "sha256": "8230008a5c0b85bebea7f57aa150aa6db32477bde6e068d22ed072e800870cd6"
+    },
+    {
+      "city": "new_delhi",
+      "crs": "EPSG:32643",
+      "bbox": [
+        77.1375758995399,
+        28.55487376032561,
+        77.2624868732491,
+        28.66510251249158
+      ],
+      "grid_cells": 1600,
+      "cell_m": 300,
+      "worldcover_ids": [
+        "ESA_WorldCover_10m_2021_v200_N27E075"
+      ],
+      "records": 3195,
+      "scene_attempts": [
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC09_L2SP_146040_20240229_02_T1",
+          "date": "2024-02-29T05:19:00.143582+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.25,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_147040_20240127_02_T1",
+          "date": "2024-01-27T05:25:01.953336+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.38,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC09_L2SP_147040_20240220_02_T1",
+          "date": "2024-02-20T05:25:10.233789+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 6.13,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-03-01/2024-05-31",
+          "scene_id": "LC08_L2SP_147040_20240518_02_T1",
+          "date": "2024-05-18T05:24:09.118920+00:00",
+          "valid_cells": 1496,
+          "cloud_cover_pct": 0.0,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_147040_20240603_02_T1",
+          "date": "2024-06-03T05:24:06.216170+00:00",
+          "valid_cells": 1533,
+          "cloud_cover_pct": 0.0,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_147040_20241102_02_T1",
+          "date": "2024-11-02T05:25:05.964662+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.01,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_147040_20241025_02_T1",
+          "date": "2024-10-25T05:25:05.145386+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.02,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_147040_20241009_02_T1",
+          "date": "2024-10-09T05:24:57.085436+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.15,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_147040_20250206_02_T1",
+          "date": "2025-02-06T05:25:08.504622+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.03,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_146040_20250223_02_T1",
+          "date": "2025-02-23T05:18:45.321883+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.11,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_146040_20250130_02_T1",
+          "date": "2025-01-30T05:18:56.780472+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.18,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "scene_id": "LC08_L2SP_147040_20250521_02_T1",
+          "date": "2025-05-21T05:24:28.719489+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.0,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "scene_id": "LC09_L2SP_146040_20250404_02_T1",
+          "date": "2025-04-04T05:18:40.272344+00:00",
+          "valid_cells": 166,
+          "cloud_cover_pct": 0.01,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_147040_20250926_02_T1",
+          "date": "2025-09-26T05:25:16.186764+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.0,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_147040_20250614_02_T1",
+          "date": "2025-06-14T05:24:35.579808+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.47,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_146040_20250607_02_T1",
+          "date": "2025-06-07T05:18:17.183098+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.66,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC08_L2SP_147040_20251012_02_T1",
+          "date": "2025-10-12T05:25:18.427762+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.01,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC08_L2SP_147040_20251129_02_T1",
+          "date": "2025-11-29T05:25:18.871542+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.01,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_146040_20251114_02_T1",
+          "date": "2025-11-14T05:19:13.775400+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.15,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_146040_20240221_02_T1",
+          "date": "2024-02-21T05:18:54.744368+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 14.47
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_146040_20240205_02_T2",
+          "date": "2024-02-05T05:18:56.837050+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 66.35
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_146040_20241010_02_T1",
+          "date": "2024-10-10T05:18:45.973870+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.18
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_146040_20241205_02_T1",
+          "date": "2024-12-05T05:18:59.136366+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.2
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_146040_20241213_02_T1",
+          "date": "2024-12-13T05:18:58.473374+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.22
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_147040_20241001_02_T1",
+          "date": "2024-10-01T05:24:57.316326+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.29
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_146040_20241103_02_T1",
+          "date": "2024-11-03T05:18:48.639637+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.5
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_147040_20250121_02_T1",
+          "date": "2025-01-21T05:25:14.374127+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.42
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_146040_20250122_02_T1",
+          "date": "2025-01-22T05:18:51.489930+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 11.9
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_146040_20250207_02_T1",
+          "date": "2025-02-07T05:18:54.610993+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 3,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 15.22
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_146040_20250114_02_T1",
+          "date": "2025-01-14T05:19:01.764758+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 53.09
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_146040_20250215_02_T1",
+          "date": "2025-02-15T05:19:02.475132+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 67.6
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_147040_20250606_02_T1",
+          "date": "2025-06-06T05:24:30.927444+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 1.42
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_146040_20250927_02_T1",
+          "date": "2025-09-27T05:19:07.896436+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 6.39
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_147040_20250910_02_T1",
+          "date": "2025-09-10T05:25:09.129405+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 12.97
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_147040_20250708_02_T1",
+          "date": "2025-07-08T05:24:47.666846+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 13.02
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC09_L2SP_146040_20250911_02_T1",
+          "date": "2025-09-11T05:19:04.314944+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 23.13
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_146040_20251013_02_T1",
+          "date": "2025-10-13T05:19:13.464976+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.16
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC08_L2SP_146040_20251106_02_T1",
+          "date": "2025-11-06T05:19:09.011683+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.27
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_147040_20251207_02_T1",
+          "date": "2025-12-07T05:25:22.477134+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.55
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_147040_20251105_02_T1",
+          "date": "2025-11-05T05:25:22.876254+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 2.08
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC08_L2SP_146040_20251208_02_T1",
+          "date": "2025-12-08T05:19:07.251206+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 2.25
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "status": "no_eligible_scene"
+        }
+      ],
+      "sha256": "02c9d233e248ccd8627d1baaeff4804c7788c440061cad83766e4d17e79b1ae4"
+    },
+    {
+      "city": "pune",
+      "crs": "EPSG:32643",
+      "bbox": [
+        73.80278797768884,
+        18.465431600561903,
+        73.91717622131175,
+        18.574553153318007
+      ],
+      "grid_cells": 1600,
+      "cell_m": 300,
+      "worldcover_ids": [
+        "ESA_WorldCover_10m_2021_v200_N18E072"
+      ],
+      "records": 1999,
+      "scene_attempts": [
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC09_L2SP_147047_20240220_02_T1",
+          "date": "2024-02-20T05:27:57.496313+00:00",
+          "valid_cells": 61,
+          "cloud_cover_pct": 0.0,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC09_L2SP_147047_20240204_02_T1",
+          "date": "2024-02-04T05:28:07.916105+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.04,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_147047_20240228_02_T1",
+          "date": "2024-02-28T05:27:49.169001+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.11,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-03-01/2024-05-31",
+          "scene_id": "LC08_L2SP_147047_20240315_02_T1",
+          "date": "2024-03-15T05:27:38.740358+00:00",
+          "valid_cells": 1427,
+          "cloud_cover_pct": 0.0,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC09_L2SP_147047_20240814_02_T1",
+          "date": "2024-08-14T05:27:24.672915+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 65.05,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_147047_20240603_02_T1",
+          "date": "2024-06-03T05:26:53.512755+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 71.54,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_147047_20240923_02_T2",
+          "date": "2024-09-23T05:27:43.333331+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 74.0,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_147047_20241212_02_T1",
+          "date": "2024-12-12T05:27:47.955919+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.02,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_147047_20241118_02_T1",
+          "date": "2024-11-18T05:27:58.263341+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.06,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_147047_20241102_02_T1",
+          "date": "2024-11-02T05:27:53.261073+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 2.54,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_147047_20250214_02_T1",
+          "date": "2025-02-14T05:27:48.737556+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.0,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_147047_20250222_02_T1",
+          "date": "2025-02-22T05:27:58.212750+00:00",
+          "valid_cells": 25,
+          "cloud_cover_pct": 0.0,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_147047_20250206_02_T1",
+          "date": "2025-02-06T05:27:55.788327+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.04,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-03-01/2025-05-31",
+          "scene_id": "LC09_L2SP_147047_20250310_02_T1",
+          "date": "2025-03-10T05:27:52.864370+00:00",
+          "valid_cells": 572,
+          "cloud_cover_pct": 0.0,
+          "status": "accepted",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_147047_20250606_02_T1",
+          "date": "2025-06-06T05:27:18.224031+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 33.98,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_147047_20250910_02_T1",
+          "date": "2025-09-10T05:27:56.417521+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 39.88,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "scene_id": "LC08_L2SP_147047_20250622_02_T1",
+          "date": "2025-06-22T05:27:31.577001+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 78.65,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC08_L2SP_147047_20251012_02_T1",
+          "date": "2025-10-12T05:28:05.711641+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.01,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC08_L2SP_147047_20251113_02_T1",
+          "date": "2025-11-13T05:28:04.310194+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.01,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC08_L2SP_147047_20251215_02_T1",
+          "date": "2025-12-15T05:28:05.076409+00:00",
+          "valid_cells": 0,
+          "cloud_cover_pct": 0.03,
+          "status": "insufficient_cells",
+          "asset_names": [
+            "lwir11",
+            "qa_pixel",
+            "qa_radsat",
+            "qa",
+            "cdist",
+            "red",
+            "nir08",
+            "swir16",
+            "green"
+          ]
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_147047_20240111_02_T1",
+          "date": "2024-01-11T05:27:56.485469+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.23
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC09_L2SP_147047_20240119_02_T1",
+          "date": "2024-01-19T05:28:04.963177+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.76
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC09_L2SP_147047_20240103_02_T1",
+          "date": "2024-01-03T05:28:04.831681+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 2.14
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_147047_20240212_02_T1",
+          "date": "2024-02-12T05:27:54.832263+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 2.83
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "scene_id": "LC08_L2SP_147047_20240127_02_T1",
+          "date": "2024-01-27T05:27:49.249920+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 13.93
+        },
+        {
+          "period": "2024-01-01/2024-02-29",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC08_L2SP_147047_20240822_02_T1",
+          "date": "2024-08-22T05:27:34.640730+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 77.74
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "scene_id": "LC09_L2SP_147047_20240830_02_T1",
+          "date": "2024-08-30T05:27:35.752977+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 78.68
+        },
+        {
+          "period": "2024-06-01/2024-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_147047_20241025_02_T1",
+          "date": "2024-10-25T05:27:52.437737+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 5.08
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_147047_20241110_02_T1",
+          "date": "2024-11-10T05:27:50.259951+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 7.33
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_147047_20241126_02_T1",
+          "date": "2024-11-26T05:28:00.655093+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 10.88
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC08_L2SP_147047_20241228_02_T1",
+          "date": "2024-12-28T05:27:51.356374+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 15.77
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "scene_id": "LC09_L2SP_147047_20241001_02_T1",
+          "date": "2024-10-01T05:27:44.608503+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 19.34
+        },
+        {
+          "period": "2024-10-01/2024-12-31",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_147047_20250121_02_T1",
+          "date": "2025-01-21T05:28:01.662068+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.05
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_147047_20250129_02_T1",
+          "date": "2025-01-29T05:27:52.377031+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 2.53
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC09_L2SP_147047_20250105_02_T1",
+          "date": "2025-01-05T05:27:54.921927+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 16.97
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "scene_id": "LC08_L2SP_147047_20250113_02_T1",
+          "date": "2025-01-13T05:27:54.872445+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 25.73
+        },
+        {
+          "period": "2025-01-01/2025-02-28",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-06-01/2025-09-30",
+          "status": "no_eligible_scene"
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_147047_20251121_02_T1",
+          "date": "2025-11-21T05:28:07.173403+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.05
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_147047_20251223_02_T1",
+          "date": "2025-12-23T05:28:14.253096+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 0.27
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_147047_20251207_02_T1",
+          "date": "2025-12-07T05:28:09.760839+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 2.91
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_147047_20251105_02_T1",
+          "date": "2025-11-05T05:28:10.172666+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 27.95
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "scene_id": "LC09_L2SP_147047_20251004_02_T1",
+          "date": "2025-10-04T05:28:05.627125+00:00",
+          "status": "insufficient_cells",
+          "valid_cells_upper_bound": 0,
+          "stage": "thermal_qa",
+          "cloud_cover_pct": 35.56
+        },
+        {
+          "period": "2025-10-01/2025-12-31",
+          "status": "no_eligible_scene"
+        }
+      ],
+      "sha256": "9801eacc15ccaea2b170323a58c410138796e76eda21e0372f4a8ddb65244041"
+    }
+  ],
+  "features": {
+    "geography_date": [
+      "latitude",
+      "longitude",
+      "day_sin",
+      "day_cos"
+    ],
+    "land_cover": [
+      "latitude",
+      "longitude",
+      "day_sin",
+      "day_cos",
+      "tree",
+      "built",
+      "crop",
+      "grass_shrub",
+      "water",
+      "bare"
+    ],
+    "land_cover_optical": [
+      "latitude",
+      "longitude",
+      "day_sin",
+      "day_cos",
+      "tree",
+      "built",
+      "crop",
+      "grass_shrub",
+      "water",
+      "bare",
+      "ndvi",
+      "ndbi",
+      "mndwi"
+    ]
+  },
+  "scope": "Multi-season benchmark, limited to eligible observed clear scenes. Same-scene optical predictors, static WorldCover 2021, future-year holdout. Not forecasts or intervention effects.",
+  "sklearn_version": "1.7.2",
+  "summary": {
+    "future_year_seen_cities": {
+      "tested_rows": 8660,
+      "cities": 5,
+      "scenes": 8,
+      "pooled_metrics": {
+        "season_mean": {
+          "rmse_c": 6.985464401310748,
+          "mae_c": 5.2293841077095236,
+          "bias_c": 4.708856007234195
+        },
+        "geography_date": {
+          "rmse_c": 3.20589565239824,
+          "mae_c": 2.3819815262343127,
+          "bias_c": 1.0792589919795164
+        },
+        "land_cover": {
+          "rmse_c": 2.977895963875066,
+          "mae_c": 2.1906475883039755,
+          "bias_c": 1.3182792455900691
+        },
+        "land_cover_optical": {
+          "rmse_c": 3.1651360332313936,
+          "mae_c": 2.27847516485913,
+          "bias_c": 1.7941637512657445
+        }
+      },
+      "mean_scene_rmse_c": {
+        "season_mean": 5.7920577490820655,
+        "geography_date": 2.7592313838067355,
+        "land_cover": 2.223576003662391,
+        "land_cover_optical": 2.2669346208841064
+      },
+      "by_season": {
+        "post_monsoon": {
+          "rows": 2936,
+          "metrics": {
+            "season_mean": {
+              "rmse_c": 9.700462997950906,
+              "mae_c": 7.379131287671827,
+              "bias_c": 6.536427292937214
+            },
+            "geography_date": {
+              "rmse_c": 1.8468549775608947,
+              "mae_c": 1.4233255297441856,
+              "bias_c": 1.1698081893563008
+            },
+            "land_cover": {
+              "rmse_c": 1.5956417928092557,
+              "mae_c": 1.382173990064305,
+              "bias_c": 1.2523534858541487
+            },
+            "land_cover_optical": {
+              "rmse_c": 1.7123803343049864,
+              "mae_c": 1.5289441770040755,
+              "bias_c": 1.4799063663312313
+            }
+          }
+        },
+        "pre_monsoon": {
+          "rows": 4151,
+          "metrics": {
+            "season_mean": {
+              "rmse_c": 5.778769613067153,
+              "mae_c": 5.118816468631368,
+              "bias_c": 5.0673568537750215
+            },
+            "geography_date": {
+              "rmse_c": 2.793004693904915,
+              "mae_c": 2.055155722040293,
+              "bias_c": -0.48257843254060856
+            },
+            "land_cover": {
+              "rmse_c": 1.999401049829438,
+              "mae_c": 1.47469173955657,
+              "bias_c": -0.25345975346713767
+            },
+            "land_cover_optical": {
+              "rmse_c": 1.5496589846043476,
+              "mae_c": 1.219056648766771,
+              "bias_c": 0.24334914946943167
+            }
+          }
+        },
+        "winter": {
+          "rows": 1573,
+          "metrics": {
+            "season_mean": {
+              "rmse_c": 2.21043120313488,
+              "mae_c": 1.5086648130140996,
+              "bias_c": 0.35164919934161104
+            },
+            "geography_date": {
+              "rmse_c": 5.443444681879303,
+              "mae_c": 5.0337729559255955,
+              "bias_c": 5.031792180590323
+            },
+            "land_cover": {
+              "rmse_c": 5.789614054181797,
+              "mae_c": 5.589001823893394,
+              "bias_c": 5.589001823893394
+            },
+            "land_cover_optical": {
+              "rmse_c": 6.583570087251115,
+              "mae_c": 6.473179068636516,
+              "bias_c": 6.473179068636516
+            }
+          }
+        }
+      }
+    },
+    "future_year_unseen_city": {
+      "tested_rows": 8660,
+      "cities": 5,
+      "scenes": 8,
+      "pooled_metrics": {
+        "season_mean": {
+          "rmse_c": 9.10921391086627,
+          "mae_c": 7.878071464865205,
+          "bias_c": 3.7927625817288626
+        },
+        "geography_date": {
+          "rmse_c": 8.857929632451597,
+          "mae_c": 7.485369050709488,
+          "bias_c": 2.3985020101252608
+        },
+        "land_cover": {
+          "rmse_c": 7.72571241131034,
+          "mae_c": 6.128131057266812,
+          "bias_c": 2.361319928767805
+        },
+        "land_cover_optical": {
+          "rmse_c": 7.4544868526000805,
+          "mae_c": 5.941823944700111,
+          "bias_c": 2.0559432041979786
+        }
+      },
+      "mean_scene_rmse_c": {
+        "season_mean": 7.567575849195452,
+        "geography_date": 6.739732787632516,
+        "land_cover": 5.168730146112039,
+        "land_cover_optical": 4.9540193441804785
+      },
+      "by_season": {
+        "post_monsoon": {
+          "rows": 2936,
+          "metrics": {
+            "season_mean": {
+              "rmse_c": 13.32663464777581,
+              "mae_c": 13.095564485497041,
+              "bias_c": 1.1778016309511876
+            },
+            "geography_date": {
+              "rmse_c": 13.237763665538633,
+              "mae_c": 13.080355835150595,
+              "bias_c": 0.43221666403170284
+            },
+            "land_cover": {
+              "rmse_c": 11.683651130015408,
+              "mae_c": 11.37916608062418,
+              "bias_c": 1.8012259199466893
+            },
+            "land_cover_optical": {
+              "rmse_c": 11.365081041462185,
+              "mae_c": 11.133822606614487,
+              "bias_c": 1.3489728785419495
+            }
+          }
+        },
+        "pre_monsoon": {
+          "rows": 4151,
+          "metrics": {
+            "season_mean": {
+              "rmse_c": 5.959667081088466,
+              "mae_c": 5.209047411656921,
+              "bias_c": 5.116076143309178
+            },
+            "geography_date": {
+              "rmse_c": 4.344426515137743,
+              "mae_c": 3.6765036773375206,
+              "bias_c": 2.010078246103041
+            },
+            "land_cover": {
+              "rmse_c": 2.276049437349203,
+              "mae_c": 1.858334084314542,
+              "bias_c": 0.7743176880118975
+            },
+            "land_cover_optical": {
+              "rmse_c": 2.1226714689573263,
+              "mae_c": 1.8093882702693007,
+              "bias_c": 0.6233105995568244
+            }
+          }
+        },
+        "winter": {
+          "rows": 1573,
+          "metrics": {
+            "season_mean": {
+              "rmse_c": 5.6222835628635695,
+              "mae_c": 5.182940718706594,
+              "bias_c": 5.181478892830806
+            },
+            "geography_date": {
+              "rmse_c": 7.421674642806533,
+              "mae_c": 7.093581997783825,
+              "bias_c": 7.093581997783825
+            },
+            "land_cover": {
+              "rmse_c": 7.754816091650195,
+              "mae_c": 7.594684398746549,
+              "bias_c": 7.594684398746549
+            },
+            "land_cover_optical": {
+              "rmse_c": 7.2770459824465155,
+              "mae_c": 7.156084855813705,
+              "bias_c": 7.156084855813705
+            }
+          }
+        }
+      }
+    }
+  },
+  "folds": [
+    {
+      "protocol": "future_year_seen_cities",
+      "test_city": "all",
+      "train_rows": 11971,
+      "test_rows": 8660,
+      "train_scenes": 9,
+      "test_scenes": 8,
+      "metrics": {
+        "season_mean": {
+          "rmse_c": 6.985464401310748,
+          "mae_c": 5.2293841077095236,
+          "bias_c": 4.708856007234195
+        },
+        "geography_date": {
+          "rmse_c": 3.20589565239824,
+          "mae_c": 2.3819815262343127,
+          "bias_c": 1.0792589919795164
+        },
+        "land_cover": {
+          "rmse_c": 2.977895963875066,
+          "mae_c": 2.1906475883039755,
+          "bias_c": 1.3182792455900691
+        },
+        "land_cover_optical": {
+          "rmse_c": 3.1651360332313936,
+          "mae_c": 2.27847516485913,
+          "bias_c": 1.7941637512657445
+        }
+      },
+      "by_season": {
+        "post_monsoon": {
+          "season_mean": {
+            "rmse_c": 9.700462997950906,
+            "mae_c": 7.379131287671827,
+            "bias_c": 6.536427292937214
+          },
+          "geography_date": {
+            "rmse_c": 1.8468549775608947,
+            "mae_c": 1.4233255297441856,
+            "bias_c": 1.1698081893563008
+          },
+          "land_cover": {
+            "rmse_c": 1.5956417928092557,
+            "mae_c": 1.382173990064305,
+            "bias_c": 1.2523534858541487
+          },
+          "land_cover_optical": {
+            "rmse_c": 1.7123803343049864,
+            "mae_c": 1.5289441770040755,
+            "bias_c": 1.4799063663312313
+          }
+        },
+        "pre_monsoon": {
+          "season_mean": {
+            "rmse_c": 5.778769613067153,
+            "mae_c": 5.118816468631368,
+            "bias_c": 5.0673568537750215
+          },
+          "geography_date": {
+            "rmse_c": 2.793004693904915,
+            "mae_c": 2.055155722040293,
+            "bias_c": -0.48257843254060856
+          },
+          "land_cover": {
+            "rmse_c": 1.999401049829438,
+            "mae_c": 1.47469173955657,
+            "bias_c": -0.25345975346713767
+          },
+          "land_cover_optical": {
+            "rmse_c": 1.5496589846043476,
+            "mae_c": 1.219056648766771,
+            "bias_c": 0.24334914946943167
+          }
+        },
+        "winter": {
+          "season_mean": {
+            "rmse_c": 2.21043120313488,
+            "mae_c": 1.5086648130140996,
+            "bias_c": 0.35164919934161104
+          },
+          "geography_date": {
+            "rmse_c": 5.443444681879303,
+            "mae_c": 5.0337729559255955,
+            "bias_c": 5.031792180590323
+          },
+          "land_cover": {
+            "rmse_c": 5.789614054181797,
+            "mae_c": 5.589001823893394,
+            "bias_c": 5.589001823893394
+          },
+          "land_cover_optical": {
+            "rmse_c": 6.583570087251115,
+            "mae_c": 6.473179068636516,
+            "bias_c": 6.473179068636516
+          }
+        }
+      }
+    },
+    {
+      "protocol": "future_year_unseen_city",
+      "test_city": "ahmedabad",
+      "train_rows": 8824,
+      "test_rows": 2244,
+      "train_scenes": 7,
+      "test_scenes": 2,
+      "metrics": {
+        "season_mean": {
+          "rmse_c": 9.79676707210881,
+          "mae_c": 8.729280078335512,
+          "bias_c": -6.991128109460642
+        },
+        "geography_date": {
+          "rmse_c": 10.268125054085221,
+          "mae_c": 8.7688223688785,
+          "bias_c": -8.516404425179346
+        },
+        "land_cover": {
+          "rmse_c": 7.796004627525593,
+          "mae_c": 6.714435315995533,
+          "bias_c": -6.181974368674311
+        },
+        "land_cover_optical": {
+          "rmse_c": 7.90089881236027,
+          "mae_c": 6.739937705913755,
+          "bias_c": -6.3102443397058385
+        }
+      },
+      "by_season": {
+        "post_monsoon": {
+          "season_mean": {
+            "rmse_c": 11.661474092517098,
+            "mae_c": 11.472312046212009,
+            "bias_c": -11.472312046212009
+          },
+          "geography_date": {
+            "rmse_c": 12.353790223037777,
+            "mae_c": 12.175389051280352,
+            "bias_c": -12.175389051280352
+          },
+          "land_cover": {
+            "rmse_c": 9.36873060415899,
+            "mae_c": 9.219945020245612,
+            "bias_c": -9.219945020245612
+          },
+          "land_cover_optical": {
+            "rmse_c": 9.534853954001829,
+            "mae_c": 9.419120918564252,
+            "bias_c": -9.419120918564252
+          }
+        },
+        "pre_monsoon": {
+          "season_mean": {
+            "rmse_c": 3.332913175710406,
+            "mae_c": 2.9113054594041383,
+            "bias_c": 2.513469252911865
+          },
+          "geography_date": {
+            "rmse_c": 2.315567830456849,
+            "mae_c": 1.5434896975811045,
+            "bias_c": -0.755692944227977
+          },
+          "land_cover": {
+            "rmse_c": 1.8762607020637068,
+            "mae_c": 1.4002457485666429,
+            "bias_c": 0.2615656085805381
+          },
+          "land_cover_optical": {
+            "rmse_c": 1.4136791977535454,
+            "mae_c": 1.0573863856188934,
+            "bias_c": 0.2836872079423946
+          }
+        }
+      }
+    },
+    {
+      "protocol": "future_year_unseen_city",
+      "test_city": "bengaluru",
+      "train_rows": 8834,
+      "test_rows": 1576,
+      "train_scenes": 7,
+      "test_scenes": 1,
+      "metrics": {
+        "season_mean": {
+          "rmse_c": 6.847383098591624,
+          "mae_c": 6.651311220397594,
+          "bias_c": 6.651311220397594
+        },
+        "geography_date": {
+          "rmse_c": 5.5178779986995865,
+          "mae_c": 5.2731069041622485,
+          "bias_c": 5.2725954956019185
+        },
+        "land_cover": {
+          "rmse_c": 2.3983856653440117,
+          "mae_c": 2.1381800872619823,
+          "bias_c": 2.0919327075156113
+        },
+        "land_cover_optical": {
+          "rmse_c": 2.359754228983244,
+          "mae_c": 2.1205987671482838,
+          "bias_c": 2.0711955405566793
+        }
+      },
+      "by_season": {
+        "pre_monsoon": {
+          "season_mean": {
+            "rmse_c": 6.847383098591624,
+            "mae_c": 6.651311220397594,
+            "bias_c": 6.651311220397594
+          },
+          "geography_date": {
+            "rmse_c": 5.5178779986995865,
+            "mae_c": 5.2731069041622485,
+            "bias_c": 5.2725954956019185
+          },
+          "land_cover": {
+            "rmse_c": 2.3983856653440117,
+            "mae_c": 2.1381800872619823,
+            "bias_c": 2.0919327075156113
+          },
+          "land_cover_optical": {
+            "rmse_c": 2.359754228983244,
+            "mae_c": 2.1205987671482838,
+            "bias_c": 2.0711955405566793
+          }
+        }
+      }
+    },
+    {
+      "protocol": "future_year_unseen_city",
+      "test_city": "kolkata",
+      "train_rows": 10740,
+      "test_rows": 4102,
+      "train_scenes": 7,
+      "test_scenes": 3,
+      "metrics": {
+        "season_mean": {
+          "rmse_c": 9.756713610109744,
+          "mae_c": 8.05157124056114,
+          "bias_c": 8.026661695328048
+        },
+        "geography_date": {
+          "rmse_c": 9.682403761471017,
+          "mae_c": 8.393452194480558,
+          "bias_c": 7.148115451235456
+        },
+        "land_cover": {
+          "rmse_c": 9.483971280939008,
+          "mae_c": 8.169167766592393,
+          "bias_c": 7.353436156086784
+        },
+        "land_cover_optical": {
+          "rmse_c": 8.97160234316482,
+          "mae_c": 7.772209455563538,
+          "bias_c": 6.748881555995733
+        }
+      },
+      "by_season": {
+        "post_monsoon": {
+          "season_mean": {
+            "rmse_c": 14.918785773912646,
+            "mae_c": 14.849965598119065,
+            "bias_c": 14.849965598119065
+          },
+          "geography_date": {
+            "rmse_c": 14.1311138233471,
+            "mae_c": 14.058438291140758,
+            "bias_c": 14.058438291140758
+          },
+          "land_cover": {
+            "rmse_c": 13.754262804635339,
+            "mae_c": 13.712838736242409,
+            "bias_c": 13.712838736242409
+          },
+          "land_cover_optical": {
+            "rmse_c": 13.057840064252959,
+            "mae_c": 12.987061496959353,
+            "bias_c": 12.987061496959353
+          }
+        },
+        "pre_monsoon": {
+          "season_mean": {
+            "rmse_c": 4.888234062153067,
+            "mae_c": 3.507583201529813,
+            "bias_c": 3.4182455428146636
+          },
+          "geography_date": {
+            "rmse_c": 3.801309445206119,
+            "mae_c": 3.0727012436902315,
+            "bias_c": -1.4965038732967202
+          },
+          "land_cover": {
+            "rmse_c": 2.57775582220774,
+            "mae_c": 1.980923222268013,
+            "bias_c": -1.0120383754904958
+          },
+          "land_cover_optical": {
+            "rmse_c": 2.370822962097445,
+            "mae_c": 2.057547349120778,
+            "bias_c": -1.697095802960741
+          }
+        },
+        "winter": {
+          "season_mean": {
+            "rmse_c": 5.6222835628635695,
+            "mae_c": 5.182940718706594,
+            "bias_c": 5.181478892830806
+          },
+          "geography_date": {
+            "rmse_c": 7.421674642806533,
+            "mae_c": 7.093581997783825,
+            "bias_c": 7.093581997783825
+          },
+          "land_cover": {
+            "rmse_c": 7.754816091650195,
+            "mae_c": 7.594684398746549,
+            "bias_c": 7.594684398746549
+          },
+          "land_cover_optical": {
+            "rmse_c": 7.2770459824465155,
+            "mae_c": 7.156084855813705,
+            "bias_c": 7.156084855813705
+          }
+        }
+      }
+    },
+    {
+      "protocol": "future_year_unseen_city",
+      "test_city": "new_delhi",
+      "train_rows": 8942,
+      "test_rows": 166,
+      "train_scenes": 7,
+      "test_scenes": 1,
+      "metrics": {
+        "season_mean": {
+          "rmse_c": 5.6018472130495685,
+          "mae_c": 5.39928643159951,
+          "bias_c": 5.39928643159951
+        },
+        "geography_date": {
+          "rmse_c": 5.153053526428088,
+          "mae_c": 4.932095134761322,
+          "bias_c": 4.932095134761322
+        },
+        "land_cover": {
+          "rmse_c": 1.7691521682244702,
+          "mae_c": 1.3974998197145523,
+          "bias_c": 1.1445677669137293
+        },
+        "land_cover_optical": {
+          "rmse_c": 1.9631690905934853,
+          "mae_c": 1.805216980748316,
+          "bias_c": 1.805216980748316
+        }
+      },
+      "by_season": {
+        "pre_monsoon": {
+          "season_mean": {
+            "rmse_c": 5.6018472130495685,
+            "mae_c": 5.39928643159951,
+            "bias_c": 5.39928643159951
+          },
+          "geography_date": {
+            "rmse_c": 5.153053526428088,
+            "mae_c": 4.932095134761322,
+            "bias_c": 4.932095134761322
+          },
+          "land_cover": {
+            "rmse_c": 1.7691521682244702,
+            "mae_c": 1.3974998197145523,
+            "bias_c": 1.1445677669137293
+          },
+          "land_cover_optical": {
+            "rmse_c": 1.9631690905934853,
+            "mae_c": 1.805216980748316,
+            "bias_c": 1.805216980748316
+          }
+        }
+      }
+    },
+    {
+      "protocol": "future_year_unseen_city",
+      "test_city": "pune",
+      "train_rows": 10544,
+      "test_rows": 572,
+      "train_scenes": 8,
+      "test_scenes": 1,
+      "metrics": {
+        "season_mean": {
+          "rmse_c": 7.667685814765642,
+          "mae_c": 7.393883094709521,
+          "bias_c": 7.393883094709521
+        },
+        "geography_date": {
+          "rmse_c": 3.22347481107807,
+          "mae_c": 2.774429035474599,
+          "bias_c": 2.503375984930713
+        },
+        "land_cover": {
+          "rmse_c": 1.8504773106118557,
+          "mae_c": 1.5572362599250174,
+          "bias_c": 1.17255552065397
+        },
+        "land_cover_optical": {
+          "rmse_c": 1.6549892733148057,
+          "mae_c": 1.4133606407009403,
+          "bias_c": 1.2532764217453811
+        }
+      },
+      "by_season": {
+        "pre_monsoon": {
+          "season_mean": {
+            "rmse_c": 7.667685814765642,
+            "mae_c": 7.393883094709521,
+            "bias_c": 7.393883094709521
+          },
+          "geography_date": {
+            "rmse_c": 3.22347481107807,
+            "mae_c": 2.774429035474599,
+            "bias_c": 2.503375984930713
+          },
+          "land_cover": {
+            "rmse_c": 1.8504773106118557,
+            "mae_c": 1.5572362599250174,
+            "bias_c": 1.17255552065397
+          },
+          "land_cover_optical": {
+            "rmse_c": 1.6549892733148057,
+            "mae_c": 1.4133606407009403,
+            "bias_c": 1.2532764217453811
+          }
+        }
+      }
+    }
+  ]
+}

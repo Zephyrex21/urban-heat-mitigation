@@ -70,3 +70,20 @@ Exact evaluated report replay:
 pip install -r requirements-research.txt
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python -m models.train_observed --data data/research/pilot --verify models/artifacts/observed_supervised.json
 ```
+
+
+## Targeted seasonal expansion (executed)
+
+[Actions run 52503972306](https://github.com/Zephyrex21/urban-heat-mitigation/actions/runs/52503972306) completed all six resumed acquisition jobs and the training job. Two additional qualifying scenes contributed 3,086 cell dates (Bengaluru winter 2024 and Ahmedabad post-monsoon 2025). The expanded snapshot has 21,506 cell dates and 18 city-scenes; five cities, eight 2025 scenes and 8,660 rows were scored. The initial pilot is preserved, not overwritten.
+
+| Seasonal subset | Test cell dates | Known city full model RMSE | Unseen city full model RMSE |
+| --- | ---: | ---: | ---: |
+| Pre-monsoon | 4,151 | 1.550°C | 2.123°C |
+| Winter | 1,573 | 6.584°C | 7.277°C |
+| Post-monsoon | 2,936 | 1.712°C | 11.365°C |
+
+Overall known-city/full-model RMSE 3.165°C against 6.985°C seasonal baseline; unseen-city/full-model RMSE 7.454°C against 9.109°C seasonal baseline. The known-city land-cover-only model scores 2.978°C, an ablation and not a test-selected deployment decision. Monsoon test coverage remains absent despite additional searches. Changed test support makes cross-run error improvements non-comparable. The pipeline replays the [expanded snapshot](../data/research/expanded) and [expanded report](../models/artifacts/observed_supervised_expanded.json) separately; the original pilot remains available. The trained expanded artifact is not used by the synthetic scenario engine.
+
+## Independent evidence candidates and non-equivalence
+
+A [multi-season Delhi urban park study](https://link.springer.com/article/10.1186/s12982-024-00368-7) supplies relevant observational context but not independently documented before/after intervention pairs for this model. The [Ahmedabad Mahila Housing Trust cool-roof study](https://www.mahilahousingtrust.org/wp-content/uploads/2022/09/MHT_Combating-Climate-Change%E2%80%91induced-Heatstress-2.pdf) studies indoor air and roof-scale measurements, not equivalent to 300 m land-surface temperature. The [Hyderabad cool roof study](https://www.orfonline.org/public/uploads/posts/pdf/20240716154535.pdf) reports roof and indoor sensors before and after installation; the available report is not a matched cell-level intervention dataset with a frozen model prediction. These studies are plausible contextual references, not direct validation evidence.
